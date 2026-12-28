@@ -1,0 +1,305 @@
+@import 'tokens';
+@import 'connector-setup-panel';
+
+/*
+ * F021 Phase 9 — AI Connectors shared card shell.
+ *
+ * Applies to every card rendered by AbstractConnectorProfile::render_default_card.
+ * Companion plugins get this look for free.
+ *
+ * Class-name contract is PUBLIC API — marked @experimental until 1.0.0.
+ * Any breaking change requires a memory entry.
+ */
+
+$card-radius:      4px;
+$card-border:      devxpert-token('border');
+$card-hint:        devxpert-token('subtle');
+$card-muted:       devxpert-token('muted');
+$accent:           devxpert-token('brand');
+$accent-hover:     devxpert-token('brand-strong');
+$accent-bg:        devxpert-token('brand-tint');
+$accent-callout:   devxpert-token('brand-tint');
+$accent-callout-b: devxpert-token('brand-tint-border');
+
+.devxpert-mcp-ai-connectors {
+	> .description {
+		margin: 0 0 20px;
+		color: $card-muted;
+	}
+}
+
+// Narrow panels get the 720px cap. Connections and Approved Users panels
+// intentionally omit it so their multi-column tables have room to breathe.
+// Per-connector Generate panels (ChatGPT / Claude / Grok / Others) also get
+// the cap; their tab id is the connector slug itself, so we can't enumerate
+// them here without coupling to the profile list — instead, the cap is
+// applied on the settings tab and the connector tabs match via :not().
+.devxpert-mcp-ai-connectors__panel--settings,
+.devxpert-mcp-ai-connectors__panel--other,
+.devxpert-mcp-ai-connectors__panel:not(.devxpert-mcp-ai-connectors__panel--connections):not(.devxpert-mcp-ai-connectors__panel--approved-users):not(.devxpert-mcp-ai-connectors__panel--settings) {
+	max-width: 720px;
+}
+
+.devxpert-mcp-connector {
+	// Chrome removed. The setup panel inside renders its own card — border,
+	// padding and shadow — so styling this element too produced a card inside
+	// a card with doubled insets. This is now a plain grouping element that
+	// carries the connector slug for JS and nothing visual.
+	background: none;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+	margin: 0;
+	box-shadow: none;
+}
+
+// ---- Body -------------------------------------------------------------
+
+.devxpert-mcp-connector__body {
+	display: flex;
+	flex-direction: column;
+	gap: 0;
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+
+.devxpert-mcp-connector__label {
+	margin: 0 0 6px;
+	font-size: 13px;
+	font-weight: 500;
+	color: devxpert-token('ink');
+}
+
+.devxpert-mcp-connector__hint,
+.devxpert-mcp-connector__description {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.5;
+	color: $card-hint;
+}
+
+// ---- Copy row (input + button inline) ---------------------------------
+
+.devxpert-mcp-connector__copy-row {
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+}
+
+.devxpert-mcp-connector__input {
+	flex: 1;
+	min-width: 0;
+	padding: 6px 10px;
+	font-family: Consolas, Monaco, "Andale Mono", "DejaVu Sans Mono", monospace;
+	font-size: 13px;
+	line-height: 1.4;
+	background: devxpert-token('surface');
+	border: 1px solid $card-border;
+	border-radius: 4px;
+	color: devxpert-token('ink');
+
+	&:focus {
+		outline: 2px solid $accent;
+		outline-offset: 1px;
+		border-color: $accent;
+	}
+}
+
+.devxpert-mcp-connector__copy-btn {
+	flex-shrink: 0;
+	min-width: 64px;
+
+	&--copied {
+		background: devxpert-token('success-text') !important;
+		border-color: devxpert-token('success-text') !important;
+		color: #fff !important;
+	}
+}
+
+// ---- Credentials block (already exists) -------------------------------
+
+.devxpert-mcp-connector__credentials {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	&--fresh {
+		padding: 16px;
+		background: $accent-callout;
+		border: 1px solid $accent-callout-b;
+		border-radius: 4px;
+	}
+}
+
+.devxpert-mcp-connector__actions {
+	margin: 8px 0 0;
+}
+
+// ---- Generate row -----------------------------------------------------
+
+.devxpert-mcp-connector__generate-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 4px 0 0;
+	flex-wrap: wrap;
+
+	.description {
+		margin: 0;
+		color: $card-hint;
+		font-size: 13px;
+		flex: 1 1 240px;
+		min-width: 200px;
+	}
+}
+
+.devxpert-mcp-connector__generate-btn,
+.devxpert-mcp-connector__regenerate-btn {
+	white-space: nowrap;
+}
+
+// ---- AJAX result block ------------------------------------------------
+
+.devxpert-mcp-connector__result:empty {
+	display: none;
+}
+
+.devxpert-mcp-connector__result[data-status="pending"] .devxpert-mcp-connector__result-message {
+	color: $card-hint;
+	font-style: italic;
+}
+
+.devxpert-mcp-connector__result[data-status="error"] .devxpert-mcp-connector__result-message {
+	color: devxpert-token('danger-text');
+	background: devxpert-token('danger-bg');
+	border-left: 4px solid devxpert-token('danger-text');
+	padding: 10px 12px;
+	border-radius: 3px;
+}
+
+.devxpert-mcp-connector__result-title {
+	margin: 12px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: devxpert-token('success-text');
+}
+
+// ---- Setup instructions (returned by generate/regenerate) -------------
+
+.devxpert-mcp-connector__setup {
+	margin-top: 16px;
+	padding: 16px;
+	background: devxpert-token('surface');
+	border-left: 4px solid $accent;
+	border-radius: 3px;
+}
+
+.devxpert-mcp-connector__setup-title {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 600;
+	color: devxpert-token('ink');
+}
+
+// Companions may nest their own <ol> / <ul> / <code> — style neutrally.
+
+.devxpert-mcp-connector__setup ol,
+.devxpert-mcp-connector__setup ul {
+	margin: 0;
+	padding-left: 22px;
+	color: devxpert-token('ink');
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.devxpert-mcp-connector__setup li {
+	margin-bottom: 6px;
+}
+
+.devxpert-mcp-connector__setup code {
+	background: $accent-bg;
+	padding: 1px 6px;
+	border-radius: 3px;
+	font-size: 12px;
+}
+
+// ---- Top-level tab bar (unified, with per-connector vs cross-connector groups) --
+
+
+
+// Visual separator between the connector tabs (ChatGPT | Claude | Grok | Others)
+// and the cross-connector tabs (Connections | Approved Users | Settings).
+// Sits inline within the .nav-tab-wrapper — no floats, no positioning tricks —
+// so it wraps cleanly with the tabs on narrow screens.
+
+
+.devxpert-mcp-ai-connectors__panel {
+	background: transparent;
+}
+
+.devxpert-mcp-ai-connectors__panel--connections .devxpert-mcp-connector-panel__table {
+	width: 100%;
+}
+
+.devxpert-mcp-connector-panel {
+	padding: 0;
+}
+
+.devxpert-mcp-connector-panel__title {
+	margin: 0 0 20px;
+	font-size: 16px;
+	font-weight: 600;
+	color: devxpert-token('ink');
+}
+
+.devxpert-mcp-connector-panel__table {
+	margin-top: 8px;
+
+	td, th {
+		vertical-align: middle;
+	}
+
+	code {
+		font-size: 12px;
+	}
+}
+
+.devxpert-mcp-connector-panel__empty {
+	margin: 0 0 24px;
+}
+
+.devxpert-mcp-connector-panel__settings-form {
+	margin-bottom: 20px;
+
+	label {
+		display: inline-block;
+		padding: 4px 0;
+	}
+
+	.description {
+		margin: 2px 0 12px 24px;
+		color: $card-hint;
+	}
+}
+
+.devxpert-mcp-connector-panel__nuclear-btn {
+	color: devxpert-token('danger-text') !important;
+	border-color: devxpert-token('danger-text') !important;
+}
+
+.devxpert-mcp-connector-panel__nuclear-btn:hover {
+	background: devxpert-token('danger-text') !important;
+	color: #fff !important;
+}
+
+// ---- Responsive collapse ----------------------------------------------
+
+@media (max-width: 560px) {
+	.devxpert-mcp-connector__copy-row {
+		flex-direction: column;
+	}
+	.devxpert-mcp-connector__copy-btn {
+		width: 100%;
+	}
+}

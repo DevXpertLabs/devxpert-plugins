@@ -1,0 +1,74 @@
+/**
+ * Shared "default policy" panel — pill + counter on the left, policy-level
+ * actions on the right, in a bordered strip above the list it governs.
+ *
+ * Extracted from `abilities.scss` at its second use (Constitution §VI). The
+ * Abilities tab (F082) and the Tools tab (F090) present the SAME idea — a
+ * standing rule that overrides individual selection — and an operator who has
+ * learned one must recognise the other instantly. Two hand-maintained copies is
+ * precisely how that recognition erodes.
+ *
+ * Exposed as a mixin rather than a class so each screen keeps its own BEM root
+ * (`…-abilities-policy`, `…-tools-policy`) and no existing markup has to change.
+ *
+ * @since 0.1.0
+ * @package Devxpert_MCP
+ */
+
+@import 'tokens';
+
+@mixin acmcp-policy-panel {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 0 0 16px;
+	padding: 12px 0;
+	border-top: 1px solid $acmcp-border;
+	border-bottom: 1px solid $acmcp-border;
+
+	&__status {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		min-width: 240px;
+	}
+
+	// The policy badge. Neutral gray for the per-item default; modifier
+	// classes recolor it per policy (WP admin notice palette family).
+	&__pill {
+		display: inline-block;
+		align-self: flex-start;
+		color: $acmcp-text-secondary;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1.5;
+
+		// "everything on": green. Both screens store `expose`, so one selector
+		// serves both; an earlier pass needed an `is-policy-all` alias because
+		// the Tools column used a different vocabulary.
+		&.is-policy-expose {
+			color: devxpert-token('success-text');
+		}
+
+		// "everything off": red.
+		&.is-policy-hide {
+			color: devxpert-token('danger-strong');
+		}
+	}
+
+	&__counter {
+		margin: 0;
+		color: $acmcp-text-secondary;
+		font-size: 13px;
+		line-height: 1.4;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px;
+	}
+}

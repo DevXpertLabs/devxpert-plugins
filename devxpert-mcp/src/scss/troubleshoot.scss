@@ -1,0 +1,169 @@
+@import 'tokens';
+
+/*
+ * Connection troubleshooter — screen styling.
+ *
+ * A list of verdicts. The only job the colour does is let the operator find
+ * the red rows without reading, so the status colour lives on a left border
+ * and a small badge rather than tinting whole blocks — a page of five tinted
+ * panels is harder to scan than a page of five white ones with one red edge.
+ *
+ * Status is never carried by colour alone: every row states its verdict in
+ * words in the badge.
+ */
+
+$ink: devxpert-token('ink');
+$muted: devxpert-token('subtle');
+$line: devxpert-token('border');
+$hair: devxpert-token('hairline');
+$band: devxpert-token('surface');
+$ok: devxpert-token('success-text');
+$warn: devxpert-token('warning-text');
+$bad: devxpert-token('danger-text');
+
+.devxpert-mcp-troubleshoot {
+
+	.description {
+		max-width: 46rem;
+		font-size: 13.5px;
+		line-height: 1.6;
+		color: $muted;
+		text-wrap: pretty;
+	}
+
+
+	&__summary {
+		margin: 24px 0 0;
+		padding: 0 0 14px;
+		border-bottom: 2px solid $ink;
+		font-size: 15px;
+		font-weight: 600;
+		line-height: 1.5;
+		color: $ink;
+
+		&--ok {
+			border-left-color: $ok;
+		}
+
+		&--fail {
+			border-left-color: $bad;
+		}
+	}
+
+	&__pending {
+		margin: 0;
+		color: $muted;
+		font-size: 13.5px;
+	}
+
+	&__row {
+		margin: 0;
+		padding: 16px 0;
+		border-bottom: 1px solid $line;
+	}
+
+	&__head {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
+		flex-wrap: wrap;
+	}
+
+	// A coloured word in front of the check's name, not a box.
+	&__badge {
+		flex: none;
+		min-width: 76px;
+		font-size: 13px;
+		font-weight: 600;
+
+		&--ok {
+			color: $ok;
+		}
+
+		&--warning {
+			color: $warn;
+		}
+
+		&--fail {
+			color: $bad;
+		}
+
+		&--info,
+		&--skipped {
+			color: $muted;
+		}
+	}
+
+	&__label {
+		font-size: 14px;
+		font-weight: 600;
+		color: $ink;
+	}
+
+	&__message {
+		max-width: 72ch;
+		margin: 6px 0 0 86px;
+		font-size: 13.5px;
+		line-height: 1.6;
+		color: $ink;
+		text-wrap: pretty;
+	}
+
+	// The remedy is set apart from the observation: one describes the site,
+	// the other tells the operator what to do, and running them together as
+	// one paragraph is how a wall of text gets skimmed past.
+	&__remedy {
+		max-width: 72ch;
+		margin: 10px 0 0 86px;
+		padding: 10px 12px;
+		background: $band;
+		border-radius: 3px;
+		font-size: 13px;
+		line-height: 1.6;
+		color: $ink;
+		text-wrap: pretty;
+	}
+
+	&__copy {
+		margin: 12px 0 0 86px;
+		border: 1px solid $line;
+		border-radius: 3px;
+		overflow: hidden;
+	}
+
+	&__copy-bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 8px 10px;
+		background: $band;
+		border-bottom: 1px solid $hair;
+		font-size: 12px;
+		font-weight: 600;
+		color: $muted;
+	}
+
+	&__copy-text {
+		display: block;
+		width: 100%;
+		box-sizing: border-box;
+		border: 0;
+		padding: 10px;
+		font-family: Consolas, Monaco, "Andale Mono", "DejaVu Sans Mono", monospace;
+		font-size: 12px;
+		line-height: 1.55;
+		color: $ink;
+		background: devxpert-token('panel');
+		resize: vertical;
+	}
+
+	@media (max-width: 600px) {
+
+		&__message,
+		&__remedy,
+		&__copy {
+			margin-left: 0;
+		}
+	}
+}

@@ -1,0 +1,12 @@
+# This repo lives in wp-content/plugins and tracks only the Devxpert AI/MCP plugins.
+/*
+!/.gitignore
+!/README.md
+!/.github/
+!/devxpert-mcp/
+!/devxpert-abilities-manager/
+
+node_modules/
+.DS_Store
+*.log
+/dist/

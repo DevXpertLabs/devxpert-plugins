@@ -1,0 +1,229 @@
+/**
+ * Feature 090 — per-server Tools tab styles.
+ *
+ * Bundled by webpack alongside `src/js/tools.js`. `@wordpress/scripts` emits it
+ * as `build/js/tools.css`, which `admin/Main.php` auto-enqueues when present —
+ * it already guards on `file_exists`, and before F090 no such file was produced.
+ *
+ * @since 0.1.0
+ * @package Devxpert_MCP
+ */
+
+@import 'tokens';
+@import 'policy-panel';
+
+// The standing tool-rule panel. Deliberately IDENTICAL to the Abilities tab's
+// default-policy panel: it is the same idea — a standing rule that overrides
+// individual selection — and an operator who has learned one should recognise
+// the other without re-reading it. Shared mixin, so the two cannot drift.
+.devxpert-mcp-tools-policy {
+
+	@include acmcp-policy-panel;
+}
+
+// The server-type selector.
+//
+// Sits directly above the panel, so it takes the SAME border, radius and
+// horizontal inset — unaligned edges were most of why the bare row read as
+// unfinished. It keeps a white background rather than the panel's grey,
+// because this strip is an INPUT and the panel below it is a STATUS: matching
+// them exactly would suggest the two do the same kind of thing.
+.devxpert-mcp-tools-type {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0 0 16px;
+
+	&__label {
+		margin: 0;
+		color: $acmcp-text-primary;
+		font-weight: 600;
+	}
+
+	// `min-width: 0` lets the select shrink inside the flex row instead of
+	// forcing the help text to wrap on a narrow admin column.
+	&__select {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	// Pushed to the far end while it fits beside the select.
+	&__help {
+		margin: 0;
+		flex-basis: 100%;
+		color: $acmcp-text-tertiary;
+		font-size: 13px;
+	}
+
+	// Once it wraps onto its own line, drop the auto margin so it starts at the
+	// left edge. Without this it stays hugging the right while the panel below
+}
+
+// Two panes: what can be added, and what this server serves.
+.devxpert-mcp-tools-panes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 20px 40px;
+	align-items: start;
+	margin-top: 28px;
+}
+
+.devxpert-mcp-tools-pane {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	// Not a box: each pane sits under the heavy ink rule, like every section.
+	border-top: 2px solid devxpert-token('ink');
+
+	&__head {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+		padding: 12px 0 10px;
+	}
+
+	&__title {
+		margin: 0;
+		color: $acmcp-text-primary;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	&__count {
+		color: $acmcp-text-tertiary;
+		font-size: 13px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__search {
+		padding: 0 0 12px;
+		border-bottom: 1px solid devxpert-token('border');
+	}
+
+	&__list {
+		max-height: 560px;
+		overflow: auto;
+	}
+
+	&__empty {
+		padding: 40px 24px;
+		color: $acmcp-text-tertiary;
+		text-align: center;
+	}
+
+	&__warning {
+		padding: 20px 24px;
+		border-left: 4px solid devxpert-token('warning-border');
+		background: devxpert-token('warning-bg');
+		color: $acmcp-text-primary;
+
+		strong {
+			font-size: 14px;
+		}
+
+		p {
+			margin: 6px 0 12px;
+			line-height: 1.55;
+		}
+	}
+}
+
+.devxpert-mcp-tools-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 0;
+	border-bottom: 1px solid devxpert-token('hairline');
+
+	&:last-child {
+		border-bottom: 0;
+	}
+
+	&__tick {
+		flex: none;
+		width: 18px;
+		color: devxpert-token('success-text');
+		font-weight: 700;
+		text-align: center;
+	}
+
+	&__main {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__titlerow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 9px;
+	}
+
+	&__title {
+		color: $acmcp-text-primary;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	// Plain mono text, no grey chip.
+	&__slug {
+		display: inline-block;
+		margin-top: 2px;
+		padding: 0;
+		background: none;
+		color: $acmcp-text-tertiary;
+		font-size: 12px;
+		word-break: break-all;
+	}
+
+	// Three lines at most, so a long description does not make the list a
+	// wall of text.
+	&__desc {
+		display: -webkit-box;
+		margin-top: 6px;
+		overflow: hidden;
+		color: $acmcp-text-tertiary;
+		font-size: 13px;
+		line-height: 1.55;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+	}
+}
+
+// Tool, Prompt, Resource and Built-in are kinds, not states. The word tells
+// them apart; four hues only added colours that had to be learned.
+.devxpert-mcp-tools-type-badge {
+	// A plain word after the name, no box.
+	display: inline;
+	color: devxpert-token('muted');
+	font-size: 12px;
+	font-weight: 400;
+
+	&--builtin {
+		color: devxpert-token('ink');
+		font-weight: 600;
+	}
+}
+
+.devxpert-mcp-tools-pending {
+	margin: 4px 0 0;
+	color: $acmcp-text-tertiary;
+}
+
+.devxpert-mcp-tools-about {
+	margin: 20px 0 0;
+	color: $acmcp-text-tertiary;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.devxpert-mcp-tools-saving {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 24px;
+	color: $acmcp-text-tertiary;
+	font-size: 13px;
+}

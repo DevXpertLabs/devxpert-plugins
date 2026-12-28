@@ -1,0 +1,443 @@
+@import 'tokens';
+
+// Connector setup panel — shared by the AI Connectors tab and Quick Connect step 10.
+//
+// Until F095 T078 this lived twice: as 128 lines echoed from
+// `AbstractConnectorProfile::print_setup_styles()` for the PHP tab, and again
+// in `quick-connect.scss` for the wizard. D51 justified the copy as spanning a
+// plugin boundary; F095 dissolved that boundary, so D50's intra-plugin rule
+// applies and constitution §I:50 forbids the duplication outright.
+//
+// Imported by BOTH `ai-connectors.scss` and `quick-connect.scss`. Editing it
+// changes both surfaces — that is the point.
+
+.devxpert-mcp-ai-connectors__panel--chatgpt,
+.devxpert-mcp-ai-connectors__panel--claude,
+.devxpert-mcp-ai-connectors__panel--cursor,
+.devxpert-mcp-ai-connectors__panel--gemini,
+.devxpert-mcp-ai-connectors__panel--grok {
+	max-width: none !important;
+}
+// The F024 rules for the old panel markup stood here: `__setup-title`,
+// `__setup-lead`, `__setup-section`, `__setup-steps`, `__setup-cmd`,
+// `__setup-footnote`, plus blanket `__setup code` and `__setup a`.
+//
+// Nothing emits that markup any more — every profile now renders through
+// AbstractConnectorProfile::render_setup_panel(). The two blanket
+// descendant rules were actively harmful once it did: being one level more
+// specific than the new single-class rules, `__setup code` repainted the URL
+// and command blocks, and `__setup a` would have turned the blue one-click
+// button blue-on-blue on any site where it is actually offered.
+
+.devxpert-mcp-connector-panel__setup {
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	color: devxpert-token('ink');
+}
+
+.devxpert-mcp-setup__lead {
+	margin: 0;
+	max-width: 720px;
+	font-size: 13.5px;
+	line-height: 1.6;
+	color: devxpert-token('subtle');
+	text-wrap: pretty;
+}
+
+/* --- one-click --------------------------------------------------------- */
+.devxpert-mcp-setup__oneclick {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+.devxpert-mcp-setup__oneclick.is-blocked {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 12px;
+}
+.devxpert-mcp-setup__oneclick-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+.devxpert-mcp-setup__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 44px;
+	padding: 0 20px;
+	background: devxpert-token('brand');
+	color: #fff;
+	border: 1px solid devxpert-token('brand');
+	border-radius: 2px;
+	font-size: 14.5px;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+
+	&:hover,
+	&:focus {
+		background: devxpert-token('brand-strong');
+		border-color: devxpert-token('brand-strong');
+		color: #fff;
+	}
+}
+.devxpert-mcp-setup__cta.is-disabled {
+	background: devxpert-token('hairline');
+	color: devxpert-token('control');
+	border-color: devxpert-token('border');
+	cursor: not-allowed;
+}
+.devxpert-mcp-setup__oneclick-help {
+	max-width: 460px;
+	font-size: 13px;
+	line-height: 1.55;
+	color: devxpert-token('subtle');
+	text-wrap: pretty;
+}
+.devxpert-mcp-setup__warn {
+	margin: 0;
+	padding: 12px 16px;
+	background: devxpert-token('warning-bg');
+	border-left: 3px solid devxpert-token('warning-border');
+	font-size: 13px;
+	line-height: 1.6;
+	color: devxpert-token('ink');
+	text-wrap: pretty;
+}
+
+/* --- manual steps ------------------------------------------------------ */
+.devxpert-mcp-setup__manual {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+.devxpert-mcp-setup__rule {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+
+	> span {
+		flex: none;
+		font-size: 13px;
+		font-weight: 600;
+		color: devxpert-token('subtle');
+		white-space: nowrap;
+	}
+
+	&::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: devxpert-token('border');
+	}
+}
+.devxpert-mcp-setup__steps {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	margin: 0;
+	padding: 0;
+	/* Numbers are drawn below, so the native marker must go. */
+	list-style: none;
+	counter-reset: devxpert-step;
+}
+.devxpert-mcp-setup__step {
+	display: grid;
+	grid-template-columns: 16px minmax(0, 1fr);
+	gap: 10px 12px;
+	align-items: start;
+	margin: 0;
+	counter-increment: devxpert-step;
+
+	&::before {
+		content: counter(devxpert-step);
+		grid-row: 1;
+		grid-column: 1;
+		padding-top: 3px;
+		color: devxpert-token('subtle');
+		font-size: 14.5px;
+		line-height: 1.5;
+	}
+
+	> * {
+		grid-column: 2;
+	}
+}
+.devxpert-mcp-setup__step-text {
+	padding-top: 3px;
+	font-size: 14.5px;
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+.devxpert-mcp-setup__urlrow {
+	display: flex;
+	gap: 8px;
+	max-width: 720px;
+}
+.devxpert-mcp-setup__url {
+	flex: 1;
+	min-width: 0;
+	/* The admin does not set border-box here, so without this the 1px border
+	   is added to the height and the field renders 42px against the design's 40. */
+	box-sizing: border-box;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	padding: 0 14px;
+	background: devxpert-token('surface');
+	border: 1px solid devxpert-token('border');
+	border-radius: 2px;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 13px;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+.devxpert-mcp-setup__cmdrow {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: 720px;
+	padding: 6px 6px 6px 14px;
+	background: devxpert-token('code-dark');
+	border-radius: 2px;
+}
+.devxpert-mcp-setup__cmd {
+	flex: 1;
+	min-width: 0;
+	padding: 6px 0;
+	background: none;
+	color: devxpert-token('code-dark-text');
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12.5px;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+.devxpert-mcp-setup__copy {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	height: 40px;
+	padding: 0 14px;
+	background: devxpert-token('panel');
+	border: 1px solid devxpert-token('control');
+	border-radius: 2px;
+	color: devxpert-token('ink');
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+
+	&:hover,
+	&:focus {
+		border-color: devxpert-token('ink');
+		background: devxpert-token('surface');
+	}
+}
+.devxpert-mcp-setup__copy.is-dark {
+	height: 30px;
+	padding: 0 12px;
+	border-color: #fff;
+	color: devxpert-token('ink');
+	font-size: 12.5px;
+
+	&:hover,
+	&:focus {
+		background: devxpert-token('hairline');
+	}
+}
+.devxpert-mcp-setup__open {
+	/* A grid item fills its column unless justify-self says otherwise;
+	   align-self governs the other axis and does nothing here. */
+	justify-self: start;
+	align-self: flex-start;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 36px;
+	padding: 0 14px;
+	background: devxpert-token('panel');
+	border: 1px solid devxpert-token('control');
+	border-radius: 2px;
+	color: devxpert-token('ink');
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+
+	&:hover,
+	&:focus {
+		border-color: devxpert-token('ink');
+		background: devxpert-token('surface');
+		color: devxpert-token('ink');
+	}
+}
+.devxpert-mcp-setup__plan {
+	margin: 0;
+	padding-left: 28px;
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: devxpert-token('subtle');
+}
+
+/* --- "Connection failing?" --------------------------------------------- */
+.devxpert-mcp-setup__alert {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+	padding: 14px 18px;
+	background: devxpert-token('warning-bg');
+	border-left: 3px solid devxpert-token('warning-border');
+	color: devxpert-token('warning-text');
+
+	> strong {
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	> span {
+		font-size: 13.5px;
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+}
+
+/* --- disclosures ------------------------------------------------------- */
+.devxpert-mcp-setup__more {
+	display: flex;
+	flex-direction: column;
+	border-top: 1px solid devxpert-token('border');
+}
+.devxpert-mcp-setup__disclosure {
+	border-bottom: 1px solid devxpert-token('border');
+
+	> summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 14px 0;
+		font-size: 14px;
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		/* Chevron, rotated by the open state — no JS needed. */
+		&::after {
+			content: "";
+			flex: none;
+			width: 9px;
+			height: 9px;
+			margin-right: 4px;
+			border-right: 2px solid devxpert-token('ink');
+			border-bottom: 2px solid devxpert-token('ink');
+			transform: rotate(45deg) translate(-2px, -2px);
+			transition: transform 0.15s;
+		}
+	}
+
+	&[open] > summary::after {
+		transform: rotate(225deg) translate(-2px, -2px);
+	}
+}
+.devxpert-mcp-setup__disclosure-body {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 0 0 18px;
+
+	> p {
+		margin: 0;
+		font-size: 13.5px;
+		line-height: 1.55;
+		color: devxpert-token('ink-soft');
+	}
+}
+
+/* --- docs link --------------------------------------------------------- */
+.devxpert-mcp-setup__docs {
+	margin: 0;
+
+	> a {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 13.5px;
+		font-weight: 500;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			text-decoration: underline;
+		}
+	}
+}
+
+/* Credential controls, now inside the manual-OAuth disclosure. The card used
+   to place these at the top; the shared card styles still target the old
+   class names, so neutralise the spacing they assumed. */
+.devxpert-mcp-setup__creds {
+	.devxpert-mcp-connector__generate-row {
+		margin: 0;
+		gap: 12px;
+	}
+
+	.devxpert-mcp-connector__generate-btn,
+	.devxpert-mcp-connector__regenerate-btn {
+		height: 36px;
+		padding: 0 14px;
+		font-size: 13px;
+		font-weight: 600;
+		line-height: 1;
+	}
+
+	.devxpert-mcp-connector__description,
+	.devxpert-mcp-connector__hint {
+		font-size: 13px;
+		line-height: 1.55;
+		color: devxpert-token('subtle');
+	}
+
+	/* The disclosure already says what the button does, and says it with the
+	   condition that matters ("only if X asks for a client ID"). The button's
+	   own trailing description repeats it without that condition, so it is
+	   hidden here rather than deleted — other surfaces still render it. */
+	.devxpert-mcp-connector__generate-row > .description {
+		display: none;
+	}
+
+	.devxpert-mcp-connector__result:empty {
+		display: none;
+	}
+}
+
+/* A hint under a step — why a value is suggested, not what to do with it. */
+.devxpert-mcp-setup__step-note {
+	font-size: 12.5px;
+	line-height: 1.55;
+	color: devxpert-token('subtle');
+	text-wrap: pretty;
+}
+
+.devxpert-mcp-setup__cta,
+.devxpert-mcp-setup__copy,
+.devxpert-mcp-setup__open,
+.devxpert-mcp-setup__disclosure > summary {
+
+	&:focus-visible {
+		@include devxpert-focus-ring;
+	}
+}

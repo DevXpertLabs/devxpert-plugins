@@ -1,0 +1,434 @@
+@import 'tokens';
+
+/*
+ * MCP Activity Log — screen styling.
+ *
+ * There was no stylesheet for this screen at all: the entry imported no SCSS,
+ * so webpack never emitted `build/js/activity-log.css` and the `file_exists`
+ * guard in ActivityLogPage silently enqueued nothing. The screen ran on
+ * @wordpress/components defaults, which is why the stat tiles floated as four
+ * separate cards and the table had no header band or row rules.
+ *
+ * Values come from the "MCP Activity Log" design file rather than being
+ * approximated, so a later diff against it means something.
+ *
+ * The one deliberate departure: the design draws the stats as a borderless
+ * grid inside the card. That reads well in a mock at a fixed width, but the
+ * admin menu can collapse and the sidebar reflows, so the cells here wrap and
+ * drop their divider on the wrapped edge instead of leaving a hanging rule.
+ */
+
+$ink: devxpert-token('ink');
+$muted: devxpert-token('subtle');
+$dim: devxpert-token('ink-soft');
+$line: devxpert-token('border');
+$hair: devxpert-token('hairline');
+$band: devxpert-token('surface');
+$brand: devxpert-token('brand');
+$ok: devxpert-token('success-text');
+$bad: devxpert-token('danger-text');
+
+// The per-server Logs tab prints no heading above the card any more, so the
+// card sat flush against the tab bar's bottom border. The global Activity page
+// takes its spacing from the page's own <h1> and lead, which is why this is
+// scoped to the tab's mount point rather than put on the card: a Notice can
+// render above the card there, so the card is not reliably the first child.
+.mcp-tab-panel > #devxpert-mcp-activity-root {
+	margin-top: 20px;
+}
+
+.devxpert-mcp-activity {
+	color: $ink;
+
+	// ---- the card everything sits in ------------------------------------
+	// The design wraps the controls, stats, table and footer in one white
+	// card. Without it the stat tiles read as four unrelated widgets.
+	&__card {
+		display: flex;
+		flex-direction: column;
+		// Room between the page's intro line and the controls.
+		margin-top: 24px;
+	}
+
+	&__controls {
+		// The <Flex> this lands on is emotion-styled and content-box, so the
+		// 28px side padding was added on top of width:100% and pushed the row
+		// 56px wider than the card — the whole page scrolled sideways for it.
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		flex-wrap: wrap;
+		width: 100%;
+		padding: 0 0 20px;
+	}
+
+	// ---- stats ----------------------------------------------------------
+	&__stats {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		border-top: 2px solid $ink;
+		border-bottom: 1px solid $line;
+	}
+
+	&__tile {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		// Room on both sides of each divider; the first figure lines up with
+		// the page's left edge.
+		padding: 18px 20px;
+		border-right: 1px solid $hair;
+
+		&:first-child {
+			padding-left: 0;
+		}
+
+		&:last-child {
+			border-right: 0;
+		}
+	}
+
+	&__tile-label {
+		font-size: 12.5px;
+		line-height: 1.4;
+		color: $muted;
+	}
+
+	&__tile-value {
+		font-size: 26px;
+		font-weight: 600;
+		line-height: 1.15;
+		font-variant-numeric: tabular-nums;
+	}
+
+	// The context line sits under the tiles, not in one: it describes the
+	// whole period rather than being a fifth metric of the same kind.
+	&__context {
+		margin: 0;
+		padding: 14px 0;
+		border-bottom: 1px solid $hair;
+		font-size: 12.5px;
+		line-height: 1.5;
+		color: $muted;
+	}
+
+	&__footnote {
+		margin: 0;
+		padding: 14px 0;
+		font-size: 12.5px;
+		line-height: 1.5;
+		color: $muted;
+	}
+
+	// Replaces the table's own "No results" line (hidden below).
+	&__empty {
+		margin: 0;
+		padding: 24px 0 8px;
+		color: $dim;
+		font-size: 14px;
+	}
+
+	/* stylelint-disable-next-line selector-class-pattern -- DataViews' own class name. */
+	.dataviews-no-results {
+		display: none;
+	}
+
+	// A section like every other: heading under the heavy ink rule.
+	&__manage {
+		margin-top: 48px;
+		padding-top: 16px;
+		border-top: 2px solid $ink;
+
+		h2 {
+			margin: 0 0 6px;
+			font-size: 16px;
+		}
+
+		.description {
+			margin: 0 0 16px;
+		}
+	}
+
+	// ---- DataViews toolbar ----------------------------------------------
+	// The search / filter / view-options row ships with no padding of its own,
+	// so it was a bare 32px strip pressed flush against the card's left edge
+	// and wedged between the context line above and the table's header band
+	// below, with nothing separating the three. Same 28px gutter as every
+	// other block in this card, and room to breathe above and below.
+	/* stylelint-disable-next-line selector-class-pattern -- DataViews' own class name. */
+	.dataviews__view-actions {
+		padding: 14px 0;
+		align-items: center;
+	}
+
+	// Filters render in their own row once one is added. Top padding is zero
+	// so the filter chips sit under the search box rather than a gap away.
+	/* stylelint-disable-next-line selector-class-pattern -- DataViews' own class name. */
+	.dataviews-filters__container {
+		padding: 0 0 14px;
+	}
+
+	// The default search box is 182px, which reads as a stub against a table
+	// this wide. Capped at 100% so it still collapses on a narrow screen.
+	.dataviews-search {
+		width: 260px;
+		max-width: 100%;
+	}
+
+	// ---- table ----------------------------------------------------------
+	// DataViews owns this markup, so these reach into its classes. Scoped
+	// under the screen's own root so no other DataViews table is touched.
+	// On narrow screens the table scrolls inside its own box. Without this it
+	// pushes the whole admin page sideways once the log has rows.
+	.dataviews-wrapper,
+	.dataviews-layout__container {
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
+	.dataviews-view-table {
+		// DataViews leaves the table at its content width. Inside a full-width
+		// card that left ~740px of empty white to the right of the last column,
+		// which read as a broken layout rather than a roomy one.
+		width: 100%;
+		font-size: 13.5px;
+
+		// The table is border-collapse: separate, so the UA default 2px
+		// border-spacing pushed every cell 2px off the card's 28px gutter.
+		border-spacing: 0;
+
+		// DataViews ships `padding: 1px` on th and td and puts the only real
+		// inset on the header BUTTON (4px 12px). So header labels sat 12px in
+		// while the values under them sat flush against the column edge, and
+		// the first column touched the card border while every other block in
+		// this card is inset 28px. Both insets are set here instead: equal
+		// padding on th and td, the button's own padding zeroed so the two line
+		// up, and a 28px gutter on the outer edges to meet the rest of the card.
+		th,
+		td {
+			padding: 9px 12px;
+		}
+
+		thead th {
+			border-top: 1px solid $line;
+			border-bottom: 1px solid $line;
+			font-size: 12px;
+			font-weight: 600;
+			color: $dim;
+			white-space: nowrap;
+			// DataViews centres the header cell, which left every label
+			// floating over the middle of its column instead of sitting above
+			// the first character of the values beneath it.
+			text-align: start;
+			padding-top: 10px;
+			padding-bottom: 10px;
+		}
+
+		tbody td {
+			border-bottom: 1px solid $hair;
+			line-height: 1.45;
+		}
+
+		th:first-child,
+		td:first-child {
+			padding-left: 0;
+		}
+
+		th:last-child,
+		td:last-child {
+			padding-right: 0;
+		}
+
+		// Header labels are plain text in the header colour, not violet links.
+		.dataviews-view-table-header-button {
+			padding: 0;
+			min-height: 0;
+			height: auto;
+			color: inherit;
+			font-size: inherit;
+			font-weight: inherit;
+		}
+
+		// Give the slack to the prose columns. The table's auto layout shared
+		// it out in proportion to content, which blew Connection out to 508px
+		// of mostly empty space while the figures stayed cramped. `width: 1%`
+		// is the standard way to ask a cell for its content width and no more;
+		// the last five are Status through Actions on both surfaces, with or
+		// without the Server column, so this does not depend on the count.
+		th:first-child,
+		td:first-child,
+		th:nth-last-child(-n + 5),
+		td:nth-last-child(-n + 5) {
+			width: 1%;
+			white-space: nowrap;
+		}
+
+		tbody tr:hover td {
+			background: $band;
+		}
+	}
+
+	// Numeric columns line up on the decimal, and never wrap mid-value.
+	// Requests or abilities: two joined buttons, the chosen one in ink.
+	&__switch {
+		display: inline-flex;
+		border: 1px solid devxpert-token('control');
+		border-radius: 2px;
+
+		.components-button {
+			height: 32px;
+			border-radius: 0;
+			box-shadow: none;
+			color: $ink;
+
+			+ .components-button {
+				border-left: 1px solid devxpert-token('control');
+			}
+
+			&[aria-pressed="true"] {
+				background: $ink;
+				color: #fff;
+			}
+		}
+	}
+
+	&__num {
+		display: inline-block;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	// ---- cell internals -------------------------------------------------
+	&__stamp {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+		white-space: nowrap;
+	}
+
+	&__clock {
+		font-family: Consolas, Monaco, monospace;
+		font-size: 12.5px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__date {
+		font-size: 11.5px;
+		color: $muted;
+	}
+
+	&__conn {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+
+	&__conn-name {
+		font-weight: 500;
+	}
+
+	&__conn-version {
+		font-size: 12px;
+		color: $muted;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__chip {
+		font-size: 12px;
+		color: devxpert-token('muted');
+		white-space: nowrap;
+	}
+
+	&__status {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 12.5px;
+
+		&::before {
+			content: "";
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: currentcolor;
+			flex: none;
+		}
+
+		&--success {
+			color: $ok;
+		}
+
+		&--error,
+		&--denied,
+		&--invalid_input {
+			color: $bad;
+		}
+	}
+
+	// Duration as a bar plus the figure. The bar is comparative only — it is
+	// scaled against the slowest row on the page, so it answers "which of
+	// these was slow" and deliberately not "how slow in absolute terms".
+	&__dur {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		white-space: nowrap;
+	}
+
+	&__dur-track {
+		width: 44px;
+		height: 4px;
+		background: $hair;
+		border-radius: 2px;
+		overflow: hidden;
+		display: flex;
+		flex: none;
+	}
+
+	&__dur-fill {
+		background: devxpert-token('control');
+	}
+
+	&__dur-value {
+		min-width: 44px;
+		font-variant-numeric: tabular-nums;
+	}
+
+	&__detail {
+		padding: 8px 0;
+		font-size: 13px;
+	}
+
+	&__detail-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 12px;
+		padding: 2px 0;
+	}
+
+	&__detail-label {
+		min-width: 160px;
+		color: $muted;
+	}
+
+	&__detail-value {
+		word-break: break-word;
+	}
+
+	&__detail-heading {
+		margin: 12px 0 4px;
+		font-weight: 600;
+	}
+
+	&__detail pre {
+		margin: 0;
+		padding: 8px;
+		overflow-x: auto;
+		background: $band;
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+}

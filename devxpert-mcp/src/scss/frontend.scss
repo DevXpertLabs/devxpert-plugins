@@ -1,0 +1,219 @@
+@import 'tokens';
+
+/*
+ * FrontendAuth branded card styling.
+ *
+ * Consumed by `public/Partials/FrontendAuth.php::render_branded_card`.
+ * Applies to the four public-facing FrontendAuth screens:
+ *   .devxpert-mcp-frontend--consent  (Authorize CLI Access)
+ *   .devxpert-mcp-frontend--success  (CLI Authorization Approved)
+ *   .devxpert-mcp-frontend--warning  (CLI Login Not Enabled — kill switch)
+ *   .devxpert-mcp-frontend--info     (Missing Authentication Parameters)
+ *
+ * Visual language mirrors the admin AI Connectors tab (F021 constitution
+ * exception) — same accent color, card radius, and callout patterns — but
+ * scoped under `.devxpert-mcp-frontend__*` so admin styles don't collide.
+ *
+ * Class-name contract is PUBLIC API for the render_branded_card output.
+ * Any breaking change requires updating render_branded_card in sync.
+ */
+
+// -----------------------------------------------------------------------
+// Palette — reuses ai-connectors.scss values so the admin + frontend
+// share the same brand look. Duplicated here (not imported) because the
+// frontend is enqueued as a standalone stylesheet with no shared partials.
+// -----------------------------------------------------------------------
+
+$card-radius:      4px;
+$card-border:      devxpert-token('border');
+$card-hint:        devxpert-token('subtle');
+$card-muted:       devxpert-token('muted');
+
+$accent:      devxpert-token('brand');
+$accent-hover: devxpert-token('brand-strong');
+
+$accent-green:     devxpert-token('success-text');
+
+$accent-amber:     devxpert-token('warning-border');
+
+$accent-grey:      devxpert-token('control');
+$accent-grey-bg:   devxpert-token('surface');
+
+$page-bg:          devxpert-token('hairline');
+$text-primary:     devxpert-token('ink');
+
+// -----------------------------------------------------------------------
+// Page shell — the render_page_shell body context.
+// The `<main>` element created by render_branded_card is the top-level
+// centred container. All parent-level layout lives on `body` (see the
+// inline safety-net <style> in render_page_shell for fallback).
+// -----------------------------------------------------------------------
+
+:root {
+	@include devxpert-token-properties;
+}
+
+body {
+	background: $page-bg;
+	color: $text-primary;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+	             "Oxygen-Sans", Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	line-height: 1.5;
+	margin: 0;
+	min-height: 100vh;
+	padding: 0;
+}
+
+// -----------------------------------------------------------------------
+// Card container
+// -----------------------------------------------------------------------
+
+.devxpert-mcp-frontend {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	padding: 40px 20px;
+	box-sizing: border-box;
+}
+
+.devxpert-mcp-frontend__card {
+	background: devxpert-token('panel');
+	border: 1px solid $card-border;
+	border-radius: $card-radius;
+	max-width: 480px;
+	overflow: hidden;
+	position: relative;
+	width: 100%;
+}
+
+// -----------------------------------------------------------------------
+// Accent stripe — 4px band along the top of the card. Variant modifiers
+// on the parent .devxpert-mcp-frontend swap the color.
+// -----------------------------------------------------------------------
+
+.devxpert-mcp-frontend__stripe {
+	height: 4px;
+	width: 100%;
+
+	.devxpert-mcp-frontend--consent & { background: $accent; }
+	.devxpert-mcp-frontend--success & { background: $accent-green; }
+	.devxpert-mcp-frontend--warning & { background: $accent-amber; }
+	.devxpert-mcp-frontend--info    & { background: $accent-grey; }
+}
+
+// -----------------------------------------------------------------------
+// Brand header
+// -----------------------------------------------------------------------
+
+.devxpert-mcp-frontend__brand {
+	padding: 20px 32px 0;
+}
+
+.devxpert-mcp-frontend__brand-name {
+	color: $card-muted;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+// -----------------------------------------------------------------------
+// Body — title + description + inline code
+// -----------------------------------------------------------------------
+
+.devxpert-mcp-frontend__body {
+	padding: 12px 32px 8px;
+}
+
+.devxpert-mcp-frontend__title {
+	color: $text-primary;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin: 0 0 16px;
+}
+
+.devxpert-mcp-frontend__lede {
+	color: $text-primary;
+	font-size: 15px;
+	line-height: 1.55;
+	margin: 0 0 12px;
+}
+
+.devxpert-mcp-frontend__hint {
+	color: $card-hint;
+	font-size: 13px;
+	line-height: 1.55;
+	margin: 0 0 8px;
+}
+
+.devxpert-mcp-frontend__code {
+	background: $accent-grey-bg;
+	border: 1px solid $card-border;
+	border-radius: 3px;
+	color: $text-primary;
+	font-family: Consolas, Monaco, "Andale Mono", "DejaVu Sans Mono", monospace;
+	font-size: 13px;
+	padding: 2px 6px;
+	word-break: break-all;
+}
+
+// -----------------------------------------------------------------------
+// CTA footer
+// -----------------------------------------------------------------------
+
+.devxpert-mcp-frontend__cta {
+	padding: 8px 32px 28px;
+}
+
+.devxpert-mcp-frontend__button {
+	background: $accent;
+	border: 1px solid $accent;
+	border-radius: 4px;
+	color: #fff;
+	display: inline-block;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+	padding: 10px 20px;
+	text-decoration: none;
+	transition: background 0.15s ease, border-color 0.15s ease;
+
+	&:hover,
+	&:focus {
+		background: $accent-hover;
+		border-color: $accent-hover;
+		color: #fff;
+	}
+
+	&:focus-visible {
+		@include devxpert-focus-ring;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.devxpert-mcp-frontend__button {
+		transition: none;
+	}
+}
+
+@media (max-width: 480px) {
+	.devxpert-mcp-frontend {
+		padding: 16px 12px;
+	}
+
+	.devxpert-mcp-frontend__brand,
+	.devxpert-mcp-frontend__body {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+	.devxpert-mcp-frontend__cta {
+		padding-left: 20px;
+		padding-right: 20px;
+		padding-bottom: 20px;
+	}
+
+	.devxpert-mcp-frontend__title {
+		font-size: 20px;
+	}
+}
