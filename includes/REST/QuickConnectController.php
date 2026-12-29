@@ -18,6 +18,7 @@ use Devxpert_MCP\Includes\Database\MCPServer\NonConnectableServers;
 use Devxpert_MCP\Includes\Database\MCPServer\ServerTypes;
 use Devxpert_MCP\Includes\Database\MCPServer\ToolPolicy;
 use Devxpert_MCP\Includes\Database\MCPServerAbility\ExposureResolver as MCPServerAbilityExposureResolver;
+use Devxpert_MCP\Includes\Database\MCPServerAbility\Query as MCPServerAbilityQuery;
 use Devxpert_MCP\Includes\Utilities\MCPServerFieldSanitizer;
 use Devxpert_MCP\Public\Discovery\ConnectionMethodRegistry;
 use WP_Error;
@@ -617,7 +618,19 @@ final class QuickConnectController {
 		}
 
 		if ( ! is_plugin_active( $plugin_file ) ) {
-			$activate = activate_plugin( $plugin_file );
+			// The plugin's own activation hook runs inside activate_plugin(), and that is someone
+			// else's code. When it throws, the Error unwinds through the REST dispatcher and PHP's
+			// fatal output replaces the JSON body, so the wizard reported "The response is not a
+			// valid JSON response" instead of a failed activation. Core writes `active_plugins`
+			// after the hook, so a throw leaves the plugin inactive either way; the cause goes to
+			// the log. Ported from upstream MCP Manager 0.4.10.
+			try {
+				$activate = activate_plugin( $plugin_file );
+			} catch ( \Throwable $e ) {
+				error_log( sprintf( '[devxpert-mcp] activation hook for %s threw: %s in %s:%d', $plugin_file, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Deliberate diagnostics per file-header error-hygiene policy (internal log only, never surfaced to the client).
+				$activate = new WP_Error( 'devxpert_mcp_quick_connect_activate_threw', 'Activation hook threw.' );
+			}
+
 			if ( is_wp_error( $activate ) ) {
 				error_log( sprintf( '[devxpert-mcp] activate_plugin failed for %s: %s', $plugin_file, $activate->get_error_message() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Deliberate diagnostics per file-header error-hygiene policy (internal log only, never surfaced to the client).
 				return new WP_Error(
@@ -840,7 +853,17 @@ final class QuickConnectController {
 		// response via collect_abilities_summary(), which must see the new
 		// policy), and the `devxpert_mcp_server_policy_changed` fire with
 		// the FR-011 was/now diff all live inside PolicyTransition::apply().
-		PolicyTransition::apply( $server_id, 'expose' );
+		$transition = PolicyTransition::apply( $server_id, 'expose' );
+
+		// Setting a policy the server already holds changes nothing, which is right for the policy
+		// endpoint and wrong here. A server can sit on 'expose' while rows pin single abilities
+		// off; those rows beat the policy, so "Enable all" returned success, changed nothing, and
+		// step 5 never advanced. Clearing them makes the button do what it says. Ported from
+		// upstream MCP Manager 0.4.10.
+		if ( empty( $transition['changed'] ) ) {
+			MCPServerAbilityQuery::instance()->delete_items_for_server( $server_id );
+			MCPServerAbilityExposureResolver::reset_request_cache();
+		}
 
 		$scratchpad['abilities_saved'] = true;
 		return $scratchpad;
