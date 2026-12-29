@@ -302,6 +302,61 @@ class Test_Boot_Resilience extends WP_UnitTestCase {
 	}
 
 	// =========================================================================
+	// Activation must load the tree it is about to use
+	// =========================================================================
+
+	/**
+	 * `devxpert_abilities_manager_activate()` must require the Composer
+	 * autoloader before it requires the activator.
+	 *
+	 * The bootstrap runs on `plugins_loaded`, which has long since fired by the
+	 * time WordPress dispatches an activation request, so nothing else has
+	 * registered the autoloader. Without this require the activator fatals on
+	 * its first autoloaded class; core writes `active_plugins` after the hook,
+	 * so the plugin stays installed, inactive and without its tables. That hits
+	 * WP-CLI, Quick Connect and setup scripts every time. Ported from upstream
+	 * Abilities Manager 0.0.47, which shipped the same fix.
+	 *
+	 * The order is the contract, not merely the presence of both requires.
+	 *
+	 * @return void
+	 */
+	public function test_activation_callback_loads_autoloader_before_activator(): void {
+		$this->assertSame(
+			1,
+			preg_match(
+				'/function\s+devxpert_abilities_manager_activate\s*\(\s*\)\s*\{.*?'
+					. 'require_once\s+__DIR__\s*\.\s*\'\/vendor\/autoload_packages\.php\'.*?'
+					. 'require_once\s+plugin_dir_path\s*\(\s*__FILE__\s*\)\s*\.\s*\'includes\/Devxpert_Activator\.php\'/s',
+				$this->entry_source
+			),
+			'devxpert_abilities_manager_activate() must require vendor/autoload_packages.php BEFORE includes/Devxpert_Activator.php.'
+		);
+	}
+
+	/**
+	 * The autoloader require must sit behind the load gate, not in front of it.
+	 *
+	 * A plugin carrying this tree itself already owns the tables and the
+	 * migrations; loading a second copy of the autoloader into that request is
+	 * exactly what the gate exists to prevent.
+	 *
+	 * @return void
+	 */
+	public function test_activation_autoloader_require_sits_behind_the_load_gate(): void {
+		$this->assertSame(
+			1,
+			preg_match(
+				'/function\s+devxpert_abilities_manager_activate\s*\(\s*\)\s*\{.*?'
+					. 'if\s*\(\s*!\s*devxpert_abilities_manager_should_load\s*\(\s*\)\s*\)\s*\{\s*return;\s*\}.*?'
+					. 'require_once\s+__DIR__\s*\.\s*\'\/vendor\/autoload_packages\.php\'/s',
+				$this->entry_source
+			),
+			'The autoloader require must come AFTER the should_load() gate returns early.'
+		);
+	}
+
+	// =========================================================================
 	// T012 — Activation guard at priority 1 (SEC-002 ordering contract)
 	// =========================================================================
 

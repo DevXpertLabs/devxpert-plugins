@@ -15,8 +15,8 @@ mkdir -p "$CACHE"
 
 # upstream repo | last reviewed commit (update both here and in docs/memory/UPSTREAM.md)
 UPSTREAMS=(
-	"acrossai-mcp-manager|2f3246b"
-	"acrossai-abilities-manager|7274306"
+	"acrossai-mcp-manager|13f3874"
+	"acrossai-abilities-manager|8bb2b9f"
 )
 
 # Rename map: upstream spelling -> ours. Longest and most specific first.

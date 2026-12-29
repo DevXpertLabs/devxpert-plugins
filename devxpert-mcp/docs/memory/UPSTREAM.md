@@ -11,12 +11,12 @@ The advanced features (`devxpert-mcp/pro/`) came from a paid upstream plugin wit
 
 ## Last reviewed
 
-2026-12-29. Upstream changes not yet ported:
+2026-12-29, up to MCP Manager 0.4.10 (`13f3874`) and Abilities Manager 0.0.47 (`8bb2b9f`). Nothing is waiting to be ported.
 
-- MCP Manager 0.4.10 (`13f3874`): two Quick Connect fixes. "Enable all and continue" now clears per-ability rules that kept it from advancing. A failed Abilities Manager activation is reported as "Activation failed" instead of "not a valid JSON response". Touches `includes/REST/QuickConnectController.php`.
-- Abilities Manager 0.0.47 (`8bb2b9f`): activation now loads the plugin's own code first, so activating from WP-CLI, Quick Connect or a script no longer fails and leaves the tables uncreated. Touches the main plugin file.
+## Ported
 
-Neither is a security fix.
+- MCP Manager 0.4.10 (`13f3874`), ported in feature 114: Quick Connect "Enable all and continue" clears per-ability rules that kept it from advancing, and a throwing activation hook is reported as "Activation failed" instead of "not a valid JSON response". `includes/REST/QuickConnectController.php`, with upstream's two regression tests.
+- Abilities Manager 0.0.47 (`8bb2b9f`): we already had this fix (activation loads the autoloader first), added in the rebrand. Feature 114 added upstream's two tests that pin it.
 
 ## How to review
 

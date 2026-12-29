@@ -508,3 +508,16 @@ around the users/usermeta denylist (admin-only, not MCP-public by default). OWAS
 - Upstream tracking: `docs/memory/UPSTREAM.md` records the fork points (MCP Manager 0.4.9 `2f3246b`, Abilities
   Manager 0.0.46 `7274306`); `bin/upstream-diff.sh` shows upstream changes since then with our names. Not yet
   ported: MCP Manager 0.4.10 (Quick Connect fixes) and Abilities Manager 0.0.47 (activation fix). Neither is security.
+
+## 2026-12-29 — F114 Port upstream fixes (MCP Manager 0.4.10, Abilities Manager 0.0.47)
+
+- Quick Connect step 5 "Enable all": when the server was already on 'expose', per-ability rows pinning abilities off
+  stayed, so the step never advanced. Now cleared when the policy transition changed nothing.
+- Quick Connect plugin install: `activate_plugin()` wrapped in try/catch(\Throwable); a throwing activation hook joins
+  the existing "Activation failed" path instead of breaking the JSON response.
+- Abilities Manager activation-order fix was already in our copy; ported upstream's two tests that pin it.
+- Tests: QuickConnectControllerTest 31 OK (both new tests fail without the fix); Abilities Manager Test_Boot_Resilience
+  14 OK. Other suites unchanged from before. PHPStan clean, PHPCS clean on changed files.
+- Pre-existing, not touched: `oauth-discovery` suite cannot load (missing `ServerFixtureTrait`);
+  `activity-log-db` has 6 failures on unchanged code.
+- UPSTREAM.md and bin/upstream-diff.sh now record 13f3874 / 8bb2b9f as last reviewed.
