@@ -18,14 +18,6 @@ return array(
 		'version' => '3.2.0.0',
 		'path'    => array( $vendorDir . '/wpboilerplate/wpb-access-control/src' )
 	),
-	'Devxpert_Pro\\Includes\\' => array(
-		'version' => 'dev-main',
-		'path'    => array( $baseDir . '/pro/includes' )
-	),
-	'Devxpert_Pro\\Admin\\' => array(
-		'version' => 'dev-main',
-		'path'    => array( $baseDir . '/pro/admin' )
-	),
 	'Devxpert_Main_Menu\\' => array(
 		'version' => 'dev-main',
 		'path'    => array( $baseDir . '/lib/main-menu/src' )
@@ -41,6 +33,14 @@ return array(
 	'Devxpert_MCP\\Admin\\' => array(
 		'version' => 'dev-main',
 		'path'    => array( $baseDir . '/admin' )
+	),
+	'Devxpert_Advanced\\Includes\\' => array(
+		'version' => 'dev-main',
+		'path'    => array( $baseDir . '/advanced/includes' )
+	),
+	'Devxpert_Advanced\\Admin\\' => array(
+		'version' => 'dev-main',
+		'path'    => array( $baseDir . '/advanced/admin' )
 	),
 	'BerlinDB\\' => array(
 		'version' => '3.0.1.0',

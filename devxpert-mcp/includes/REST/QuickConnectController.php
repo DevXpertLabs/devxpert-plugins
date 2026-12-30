@@ -92,8 +92,8 @@ final class QuickConnectController {
 	 *   - Step 4  (abilities-manager gate) — skipped when the plugin is active
 	 *   - Step 5  (abilities picker) — skipped when all abilities are enabled
 	 *   - Step 6  (enable endpoint) — skipped when the server is already enabled
-	 *   - Step 8  (Pro pitch) — only shown when method=connectors AND pro is missing
-	 *   - Step 9  (Pro activate) — only shown when method=connectors AND pro is inactive
+	 *   - Step 8  (retired upsell step, no longer shown)
+	 *   - Step 9  (retired activation step, no longer shown)
 	 *   - Step 10 (Connectors detail) — only shown when method=connectors AND pro is active
 	 *   - Step 11 (MCP Client detail) — only shown when method=client
 	 *   - Step 12 (npm detail) — only shown when method=npm
@@ -1004,7 +1004,7 @@ final class QuickConnectController {
 	 * @return array<string,mixed>
 	 */
 	private function collect_plugin_states(): array {
-		// F095 — no Pro state is reported any more. Connectors is a free
+		// F095 — no advanced-features state is reported any more. Connectors is a free
 		// capability, so the wizard has nothing to gate on and the steps that
 		// consumed `devxpertPro`, `devxpertProLicensed` and `trialEndDate`
 		// are gone. The abilities-manager entries stay: that plugin is still a

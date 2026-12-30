@@ -3,7 +3,7 @@
  * Groups the server tabs into the six sections shown on a server's page.
  *
  * Sections are presentation only. Every tab keeps its slug and its `?tab=`
- * address, because scripts here, in Devxpert Abilities Manager and in Pro
+ * address, because scripts here, in the bundled Abilities Manager and in the advanced features
  * decide what to load from that value.
  *
  * @package Devxpert_MCP

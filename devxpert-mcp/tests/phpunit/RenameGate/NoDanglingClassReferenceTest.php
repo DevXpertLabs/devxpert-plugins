@@ -3,7 +3,7 @@
  * Every in-plugin class reference must resolve to a file on disk.
  *
  * F095 moved ~15,700 lines across a plugin boundary by rewriting namespaces.
- * A rewrite turns `\Devxpert_Pro\Includes\Foo` into
+ * A rewrite turns `\Devxpert_Advanced\Includes\Foo` into
  * `\Devxpert_MCP\Includes\Foo` whether or not `Foo` came along — and
  * the companion-only classes deliberately did NOT come along. The result is a
  * reference that is syntactically perfect, passes `php -l`, passes phpcs, and

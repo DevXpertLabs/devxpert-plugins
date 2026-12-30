@@ -52,6 +52,13 @@ require_once $wp_tests_dir . '/includes/functions.php';
 tests_add_filter(
 	'muplugins_loaded',
 	static function () {
+		// These suites test the core plugin on its own, as they did while the
+		// advanced features were off by default. The advanced module's own
+		// "already loaded" guard makes it skip itself when this is defined.
+		if ( ! getenv( 'DEVXPERT_TEST_ADVANCED' ) && ! defined( 'DEVXPERT_ADVANCED_PLUGIN_FILE' ) ) {
+			define( 'DEVXPERT_ADVANCED_PLUGIN_FILE', dirname( __DIR__ ) . '/advanced/devxpert-advanced.php' );
+		}
+
 		$plugin = dirname( __DIR__ ) . '/devxpert-mcp.php';
 		if ( file_exists( $plugin ) ) {
 			require_once $plugin;

@@ -11,73 +11,73 @@ class ComposerStaticInit2945edf0da068cd194ffdb11e75d6980
     );
 
     public static $prefixLengthsPsr4 = array (
-        'W' =>
+        'W' => 
         array (
             'WP\\McpSchema\\' => 13,
             'WP\\MCP\\' => 7,
             'WPBoilerplate\\AccessControl\\' => 28,
         ),
-        'D' =>
+        'D' => 
         array (
-            'Devxpert_Pro\\Includes\\' => 22,
-            'Devxpert_Pro\\Admin\\' => 19,
             'Devxpert_Main_Menu\\' => 19,
             'Devxpert_MCP\\Public\\' => 20,
             'Devxpert_MCP\\Includes\\' => 22,
             'Devxpert_MCP\\Admin\\' => 19,
+            'Devxpert_Advanced\\Includes\\' => 27,
+            'Devxpert_Advanced\\Admin\\' => 24,
         ),
-        'B' =>
+        'B' => 
         array (
             'BerlinDB\\' => 9,
         ),
-        'A' =>
+        'A' => 
         array (
             'Automattic\\Jetpack\\Autoloader\\' => 30,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'WP\\McpSchema\\' =>
+        'WP\\McpSchema\\' => 
         array (
             0 => __DIR__ . '/..' . '/wordpress/php-mcp-schema/src',
         ),
-        'WP\\MCP\\' =>
+        'WP\\MCP\\' => 
         array (
             0 => __DIR__ . '/..' . '/wordpress/mcp-adapter/includes',
         ),
-        'WPBoilerplate\\AccessControl\\' =>
+        'WPBoilerplate\\AccessControl\\' => 
         array (
             0 => __DIR__ . '/..' . '/wpboilerplate/wpb-access-control/src',
         ),
-        'Devxpert_Pro\\Includes\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/pro/includes',
-        ),
-        'Devxpert_Pro\\Admin\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/pro/admin',
-        ),
-        'Devxpert_Main_Menu\\' =>
+        'Devxpert_Main_Menu\\' => 
         array (
             0 => __DIR__ . '/../..' . '/lib/main-menu/src',
         ),
-        'Devxpert_MCP\\Public\\' =>
+        'Devxpert_MCP\\Public\\' => 
         array (
             0 => __DIR__ . '/../..' . '/public',
         ),
-        'Devxpert_MCP\\Includes\\' =>
+        'Devxpert_MCP\\Includes\\' => 
         array (
             0 => __DIR__ . '/../..' . '/includes',
         ),
-        'Devxpert_MCP\\Admin\\' =>
+        'Devxpert_MCP\\Admin\\' => 
         array (
             0 => __DIR__ . '/../..' . '/admin',
         ),
-        'BerlinDB\\' =>
+        'Devxpert_Advanced\\Includes\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/advanced/includes',
+        ),
+        'Devxpert_Advanced\\Admin\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/advanced/admin',
+        ),
+        'BerlinDB\\' => 
         array (
             0 => __DIR__ . '/..' . '/berlindb/core/src',
         ),
-        'Automattic\\Jetpack\\Autoloader\\' =>
+        'Automattic\\Jetpack\\Autoloader\\' => 
         array (
             0 => __DIR__ . '/..' . '/automattic/jetpack-autoloader/src',
         ),

@@ -37,8 +37,8 @@
             "Devxpert_MCP\\Admin\\": "admin/",
             "Devxpert_MCP\\Public\\": "public/",
             "Devxpert_Main_Menu\\": "lib/main-menu/src/",
-            "Devxpert_Pro\\Includes\\": "pro/includes/",
-            "Devxpert_Pro\\Admin\\": "pro/admin/"
+            "Devxpert_Advanced\\Includes\\": "advanced/includes/",
+            "Devxpert_Advanced\\Admin\\": "advanced/admin/"
         },
         "exclude-from-classmap": [
             "/tests/"

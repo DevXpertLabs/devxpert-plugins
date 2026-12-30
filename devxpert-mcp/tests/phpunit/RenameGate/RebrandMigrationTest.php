@@ -27,7 +27,7 @@ final class RebrandMigrationTest extends TestCase {
 
 	private const PLUGIN_ROOT = __DIR__ . '/../../..';
 
-	private const SCAN_DIRS = array( 'includes', 'admin', 'public', 'pro', 'templates', 'lib' );
+	private const SCAN_DIRS = array( 'includes', 'admin', 'public', 'advanced', 'templates', 'lib' );
 
 	/**
 	 * Concatenated PHP source of the plugin, minus the migration itself.

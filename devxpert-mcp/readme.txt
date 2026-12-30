@@ -231,9 +231,9 @@ The Troubleshoot screen and the Site Health check send test requests to your own
 
 == Development ==
 
-The JavaScript and CSS in `build/` and `pro/build/` are compiled. The readable source is public at https://github.com/DevXpertLabs/devxpert-ai-plugins/tree/main/devxpert-mcp, in `src/` and `pro/src/`.
+The JavaScript and CSS in `build/` and `advanced/build/` are compiled. The readable source is public at https://github.com/DevXpertLabs/devxpert-ai-plugins/tree/main/devxpert-mcp, in `src/` and `advanced/src/`.
 
-To build, use Node 18 or newer and run `npm install` and then `npm run build` in the `devxpert-mcp` folder. This compiles `src/` into `build/` and `pro/src/` into `pro/build/`. PHP libraries in `vendor/` are installed with `composer install --no-dev`.
+To build, use Node 18 or newer and run `npm install` and then `npm run build` in the `devxpert-mcp` folder. This compiles `src/` into `build/` and `advanced/src/` into `advanced/build/`. PHP libraries in `vendor/` are installed with `composer install --no-dev`.
 
 == Support ==
 

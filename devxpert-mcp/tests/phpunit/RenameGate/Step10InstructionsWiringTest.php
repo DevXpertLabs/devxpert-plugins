@@ -142,7 +142,7 @@ final class Step10InstructionsWiringTest extends TestCase {
 	 * The empty states are where this leaks: before F095 an empty connector
 	 * list WAS the unlicensed state, so the copy sold the add-on. Both strings
 	 * survived the namespace sweep because they say "Devxpert Pro" with a
-	 * space, which the `devxpert-pro` / `Devxpert_Pro` patterns do not match.
+	 * space, which the `devxpert-pro` / `Devxpert_Advanced` patterns do not match.
 	 *
 	 * @dataProvider provideConnectorSurfaces
 	 */

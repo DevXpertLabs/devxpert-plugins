@@ -67,13 +67,14 @@ function devxpert_mcp_activate() {
 
 	Includes\Activator::activate();
 
-	// Devxpert Pro module (bundled in pro/), only when switched on.
-	if ( get_option( 'devxpert_pro_active' ) ) {
-		require_once __DIR__ . '/pro/devxpert-pro.php';
-		if ( function_exists( '\Devxpert_Pro\devxpert_pro_activate' ) ) {
-			\Devxpert_Pro\devxpert_pro_activate();
-		}
+	// Advanced features (bundled in advanced/): always on.
+	require_once __DIR__ . '/advanced/devxpert-advanced.php';
+	if ( function_exists( '\Devxpert_Advanced\devxpert_advanced_activate' ) ) {
+		\Devxpert_Advanced\devxpert_advanced_activate();
 	}
+
+	// The on/off switch for the advanced features is gone: they are always on.
+	delete_option( 'devxpert_pro_active' );
 
 	// F069 T014 — Set the one-shot redirect signal so the very next admin
 	// page load lands the activating admin on the Quick Connect via Devxpert wizard step 1.
@@ -97,8 +98,8 @@ function devxpert_mcp_deactivate() {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/Deactivator.php';
 	Includes\Deactivator::deactivate();
 
-	if ( function_exists( '\Devxpert_Pro\devxpert_pro_deactivate' ) ) {
-		\Devxpert_Pro\devxpert_pro_deactivate();
+	if ( function_exists( '\Devxpert_Advanced\devxpert_advanced_deactivate' ) ) {
+		\Devxpert_Advanced\devxpert_advanced_deactivate();
 	}
 }
 
@@ -201,11 +202,7 @@ add_action(
 devxpert_mcp_run();
 
 /**
- * Devxpert Pro module: Fleet, n8n, MCP embeds, membership access-control
- * providers and the extra integration abilities. Formerly a separate plugin.
- * Loads only after an administrator presses "Activate Pro" on the Devxpert
- * dashboard (see Admin\Partials\ProActivation).
+ * Advanced features: Fleet, n8n, MCP embeds, membership access-control
+ * providers and the extra integration abilities. Free and always on.
  */
-if ( get_option( 'devxpert_pro_active' ) ) {
-	require_once __DIR__ . '/pro/devxpert-pro.php';
-}
+require_once __DIR__ . '/advanced/devxpert-advanced.php';

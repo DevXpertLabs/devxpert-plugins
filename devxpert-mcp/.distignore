@@ -78,13 +78,13 @@ phpunit.xml.dist
 /ai-policy.yml
 .aiignore
 .claudeignore
-/pro/src
+/advanced/src
 phpstan-baseline.neon
 phpstan-bootstrap.php
 
 # Developer notes for the bundled modules; the plugin readme is readme.txt
-/pro/README.txt
+/advanced/README.txt
 
 # Design notes for contributors
 /DESIGN.md
-/pro/webpack.config.js
+/advanced/webpack.config.js

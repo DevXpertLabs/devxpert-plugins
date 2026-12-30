@@ -101,6 +101,9 @@ foreach ( $devxpert_mcp_tables as $devxpert_mcp_table ) {
 // the vendor's version tracking option must be cleaned up explicitly.
 delete_option( 'wpb_ac_mcp_db_version' );
 
+// The retired on/off switch for the advanced features.
+delete_option( 'devxpert_pro_active' );
+
 // Delete every `devxpert_mcp_*` option.
 //
 // This sweep used to exclude `devxpert_mcp_connector_%` because F040 had
