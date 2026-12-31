@@ -28,13 +28,16 @@ How it works: every push to `main` that changes a plugin runs **Actions → Rele
 
 Use the ZIP from **Releases**, not GitHub's "Download ZIP" button on a branch: that one names the folder after the repo and branch, and WordPress would install it under the wrong folder name.
 
-Build a ZIP locally:
+Build a ZIP locally, ready for **Plugins → Add New Plugin → Upload Plugin**:
 
 ```bash
-.github/scripts/build-release.sh devxpert-mcp            # package committed vendor/ and build/
-.github/scripts/build-release.sh devxpert-mcp --build    # rebuild Composer + JS first
-# → dist/devxpert-mcp-<version>.zip
+cd devxpert-mcp
+npm run release         # package the committed vendor/ and build/
+npm run release:fresh   # rebuild Composer and all scripts first
+# → dist/devxpert-mcp-<version>.zip (in the repo root)
 ```
+
+The ZIP is about 6 MB. If the upload is refused as too large, raise the host's `upload_max_filesize` and `post_max_size`, or unzip it into `wp-content/plugins/` instead. Uploading it over an installed copy offers "Replace current with uploaded".
 
 Files left out of a package are listed in each plugin's `.distignore`.
 
