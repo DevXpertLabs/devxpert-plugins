@@ -49,7 +49,7 @@ final class List_Community_Taxonomies extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-community-taxonomies',
 			'args'           => array(
 				'label'               => __( 'List the profile types, group types and role vocabularies', 'devxpert-mcp' ),
-				'description'         => __( 'Returns the slugs other abilities accept as strings: profile (member) types, group types, the group privacy statuses, and the group roles. Call this before passing any of them — an unrecognised type slug is usually ignored rather than rejected, so a filtered list can come back looking correct while having applied no filter at all. Sections whose component is switched off are reported as unavailable rather than returned empty, so an absent vocabulary is never mistaken for an unconfigured one.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the slugs other abilities accept as strings: profile (member) types, group types, the group privacy statuses, and the group roles. Call this before passing any of them: an unrecognised type slug is usually ignored rather than rejected, so a filtered list can come back looking correct while having applied no filter at all. Sections whose component is switched off are reported as unavailable rather than returned empty, so an absent vocabulary is never mistaken for an unconfigured one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

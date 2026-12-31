@@ -29,7 +29,7 @@ final class List_Content_Type_Settings extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every public post type and taxonomy on the site with a summary of its Yoast SEO configuration: whether it is indexed, whether it shows in the admin, and whether it has a title and description template. The orientation call before tuning any single type. Yoast keys its per-content-type settings by suffix — title-{type}, metadesc-{type}, noindex-{type}, schema-page-type-{type} and so on — spread across several settings areas. This gathers the ones belonging to a single post type or taxonomy into one view, which is how the admin presents them and how a caller thinks about them.',
+			'Every public post type and taxonomy on the site with a summary of its Yoast SEO configuration: whether it is indexed, whether it shows in the admin, and whether it has a title and description template. The orientation call before tuning any single type. Yoast keys its per-content-type settings by suffix (title-{type}, metadesc-{type}, noindex-{type}, schema-page-type-{type} and so on) spread across several settings areas. This gathers the ones belonging to a single post type or taxonomy into one view, which is how the admin presents them and how a caller thinks about them.',
 			'devxpert-mcp'
 		);
 	}

@@ -29,7 +29,7 @@ final class List_Cornerstone_Content extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every post marked as cornerstone content — the pages you consider most important, which Yoast holds to a stricter analysis and expects to be well linked internally. Returns each with its SEO score and incoming link count, so an under-linked cornerstone is visible immediately.',
+			'Every post marked as cornerstone content: the pages you consider most important, which Yoast holds to a stricter analysis and expects to be well linked internally. Returns each with its SEO score and incoming link count, so an under-linked cornerstone is visible immediately.',
 			'devxpert-mcp'
 		);
 	}

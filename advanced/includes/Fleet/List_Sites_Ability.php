@@ -141,7 +141,7 @@ final class List_Sites_Ability {
 		return array(
 			'count' => count( $sites ),
 			'sites' => $sites,
-			'hint'  => __( 'Call "fleet/site-tools" with one of these site keys to see what that site can do — this hub does not know, and the tools differ between sites. Then "fleet/tool-info" for a tool\'s schema, and "fleet/call-site" to run it on one site or "fleet/ask-sites" across several.', 'devxpert-mcp' ),
+			'hint'  => __( 'Call "fleet/site-tools" with one of these site keys to see what that site can do: this hub does not know, and the tools differ between sites. Then "fleet/tool-info" for a tool\'s schema, and "fleet/call-site" to run it on one site or "fleet/ask-sites" across several.', 'devxpert-mcp' ),
 		);
 	}
 }

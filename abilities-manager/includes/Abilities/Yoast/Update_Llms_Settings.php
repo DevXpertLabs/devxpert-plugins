@@ -27,7 +27,7 @@ final class Update_Llms_Settings extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Yoast\'s llms.txt output — the file that tells AI crawlers which pages describe the site. Selects the About, Contact, Terms, Privacy and Shop pages, plus any other pages to include.',
+			'Yoast\'s llms.txt output: the file that tells AI crawlers which pages describe the site. Selects the About, Contact, Terms, Privacy and Shop pages, plus any other pages to include.',
 			'devxpert-mcp'
 		);
 	}

@@ -33,7 +33,7 @@ final class Set_Default_List extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/set-default-list',
 			'args'           => array(
 				'label'               => __( 'Set a MailerPress list as the site default', 'devxpert-mcp' ),
-				'description'         => __( 'Mark the given list as the site default — every subsequent opt-in that arrives without an explicit list target gets added here. Only one list can be the default at a time; the previous default is demoted automatically by MailerPress.', 'devxpert-mcp' ),
+				'description'         => __( 'Mark the given list as the site default: every subsequent opt-in that arrives without an explicit list target gets added here. Only one list can be the default at a time; the previous default is demoted automatically by MailerPress.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

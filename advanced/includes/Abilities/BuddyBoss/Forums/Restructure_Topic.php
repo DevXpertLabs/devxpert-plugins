@@ -41,7 +41,7 @@ final class Restructure_Topic extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/restructure-topic',
 			'args'           => array(
 				'label'               => __( 'Merge or split discussion topics (irreversible)', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE AND IRREVERSIBLE. Merges one topic into another, or splits a topic at a chosen reply. Merging moves every reply out of the source topic and the source stops existing as a topic; splitting moves a reply and all replies after it into a different topic. Neither can be undone by re-running this. Both require confirm_title to exactly match the title of the topic being restructured, which this checks against the live record — call get-topic first for the title and the reply count. Use act-on-topic for close, sticky, spam and trash, all of which are reversible.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND IRREVERSIBLE. Merges one topic into another, or splits a topic at a chosen reply. Merging moves every reply out of the source topic and the source stops existing as a topic; splitting moves a reply and all replies after it into a different topic. Neither can be undone by re-running this. Both require confirm_title to exactly match the title of the topic being restructured, which this checks against the live record: call get-topic first for the title and the reply count. Use act-on-topic for close, sticky, spam and trash, all of which are reversible.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -188,7 +188,7 @@ final class Restructure_Topic extends Ability_Definition {
 
 				if ( $destination <= 0 ) {
 					return BuddyBoss_Guard::failure(
-						__( 'merge needs destination_id — the topic that will receive the replies.', 'devxpert-mcp' ),
+						__( 'merge needs destination_id: the topic that will receive the replies.', 'devxpert-mcp' ),
 						'devxpert_missing_destination'
 					);
 				}

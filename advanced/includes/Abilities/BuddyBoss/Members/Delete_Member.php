@@ -49,7 +49,7 @@ final class Delete_Member extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-member',
 			'args'           => array(
 				'label'               => __( 'Permanently delete a member and their account', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a WordPress user account along with their profile, memberships, activity, messages and uploads. There is no trash and no undo. Requires TWO confirmations checked against the live record: confirm_user_login must equal their user_login exactly — NOT their display name, because display names are not unique and confirming against one could delete the wrong person — and confirm_content_deletion must equal the count of items they have produced, which this reports if you get it wrong. Deleting the account you are signed in as is refused. Consider suspending or removing them from groups instead; deletion is rarely reversible in any sense that matters.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a WordPress user account along with their profile, memberships, activity, messages and uploads. There is no trash and no undo. Requires TWO confirmations checked against the live record: confirm_user_login must equal their user_login exactly (NOT their display name, because display names are not unique and confirming against one could delete the wrong person) and confirm_content_deletion must equal the count of items they have produced, which this reports if you get it wrong. Deleting the account you are signed in as is refused. Consider suspending or removing them from groups instead; deletion is rarely reversible in any sense that matters.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -138,7 +138,7 @@ final class Delete_Member extends Ability_Definition {
 					'display_name'      => $user->display_name,
 					'content_count'     => $content['total'],
 					'content_breakdown' => $content['breakdown'],
-					'note'              => __( 'Confirm against user_login, not the display name — display names are not unique.', 'devxpert-mcp' ),
+					'note'              => __( 'Confirm against user_login, not the display name: display names are not unique.', 'devxpert-mcp' ),
 				);
 
 				return $mismatch;

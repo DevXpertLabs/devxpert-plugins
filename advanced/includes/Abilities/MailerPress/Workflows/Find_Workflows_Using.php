@@ -55,7 +55,7 @@ final class Find_Workflows_Using extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/find-workflows-using',
 			'args'           => array(
 				'label'               => __( 'Find MailerPress workflows using a tag or list', 'devxpert-mcp' ),
-				'description'         => __( 'Returns every automation that references a given tag or list — in a trigger, an action, or a condition — with the exact steps involved. Call this before renaming or deleting a tag or list: nothing else surfaces the dependency, and the id is stored under four different JSON shapes, so scanning by eye reliably misses cases. Pass `name` as well as `id` to also catch conditions that reference the tag or list by name.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns every automation that references a given tag or list (in a trigger, an action, or a condition) with the exact steps involved. Call this before renaming or deleting a tag or list: nothing else surfaces the dependency, and the id is stored under four different JSON shapes, so scanning by eye reliably misses cases. Pass `name` as well as `id` to also catch conditions that reference the tag or list by name.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -77,7 +77,7 @@ final class Find_Workflows_Using extends Ability_Definition {
 						),
 						'name' => array(
 							'type'        => 'string',
-							'description' => 'Optional. The tag or list NAME, to also catch condition rules that reference it by name rather than id — MailerPress resolves those at read time, so both forms occur in practice.',
+							'description' => 'Optional. The tag or list NAME, to also catch condition rules that reference it by name rather than id: MailerPress resolves those at read time, so both forms occur in practice.',
 						),
 					),
 				),
@@ -197,7 +197,7 @@ final class Find_Workflows_Using extends Ability_Definition {
 			}
 
 			if ( '' === $name ) {
-				$data['note'] = __( 'Searched by id only. Condition rules can also reference a tag or list by name — pass `name` to cover those too.', 'devxpert-mcp' );
+				$data['note'] = __( 'Searched by id only. Condition rules can also reference a tag or list by name: pass `name` to cover those too.', 'devxpert-mcp' );
 			}
 
 			return array(

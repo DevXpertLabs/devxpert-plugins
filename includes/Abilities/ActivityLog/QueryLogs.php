@@ -114,7 +114,7 @@ final class QueryLogs {
 			array(
 				'label'               => __( 'Query activity log', 'devxpert-mcp' ),
 				'description'         => __(
-					'Read this site\'s MCP activity log: which client called, what it ran, whether it worked, how long it took and how much context it returned. Filter by server to scope it to one MCP server, or leave server_id out to read every server at once. Also filters on event type, status, connection type, client, connector, fleet peer, component and a date range — call mcp-manager/get-log-filters first for the values this site actually holds. Returns 200 rows by default, paging internally at 100 a time; when more exists it hands back next_cursor rather than continuing, so ask the operator before fetching further. Reads only; changes nothing.',
+					'Read this site\'s MCP activity log: which client called, what it ran, whether it worked, how long it took and how much context it returned. Filter by server to scope it to one MCP server, or leave server_id out to read every server at once. Also filters on event type, status, connection type, client, connector, fleet peer, component and a date range: call mcp-manager/get-log-filters first for the values this site actually holds. Returns 200 rows by default, paging internally at 100 a time; when more exists it hands back next_cursor rather than continuing, so ask the operator before fetching further. Reads only; changes nothing.',
 					'devxpert-mcp'
 				),
 				'category'            => self::CATEGORY,
@@ -203,7 +203,7 @@ final class QueryLogs {
 				'parent_id'        => array(
 					'type'        => 'integer',
 					'minimum'     => 0,
-					'description' => __( 'Only events whose parent is this id — the ability runs inside one request. Prefer mcp-manager/get-log, which returns a request with its children already assembled.', 'devxpert-mcp' ),
+					'description' => __( 'Only events whose parent is this id: the ability runs inside one request. Prefer mcp-manager/get-log, which returns a request with its children already assembled.', 'devxpert-mcp' ),
 				),
 				'date_from'        => $text( __( 'Only events at or after this time. Site timezone, "YYYY-MM-DD" or "YYYY-MM-DD HH:MM:SS".', 'devxpert-mcp' ) ),
 				'date_to'          => $text( __( 'Only events at or before this time. Same format as date_from.', 'devxpert-mcp' ) ),
@@ -221,7 +221,7 @@ final class QueryLogs {
 					'maximum'     => self::DEFAULT_PER_PAGE,
 					'default'     => self::DEFAULT_PER_PAGE,
 					/* translators: %d: rows per page. */
-					'description' => sprintf( __( 'Rows per database page while this call pages internally. Defaults to and is capped at %d; it changes cost, never the number of rows you get back — that is limit.', 'devxpert-mcp' ), self::DEFAULT_PER_PAGE ),
+					'description' => sprintf( __( 'Rows per database page while this call pages internally. Defaults to and is capped at %d; it changes cost, never the number of rows you get back: that is limit.', 'devxpert-mcp' ), self::DEFAULT_PER_PAGE ),
 				),
 				'cursor'           => $text( __( 'Resume from a previous answer. Pass next_cursor back unchanged; do not construct one.', 'devxpert-mcp' ) ),
 				'include_previews' => array(
@@ -329,7 +329,7 @@ final class QueryLogs {
 
 		return sprintf(
 			/* translators: 1: rows returned, 2: rows requested. */
-			__( 'Returned %1$d of a requested %2$d, and more events match. Show these to the person first and ask whether to continue before calling again with cursor set to next_cursor — each further page costs them context. Narrowing by server_id, date_from or status is usually better than paging.', 'devxpert-mcp' ),
+			__( 'Returned %1$d of a requested %2$d, and more events match. Show these to the person first and ask whether to continue before calling again with cursor set to next_cursor: each further page costs them context. Narrowing by server_id, date_from or status is usually better than paging.', 'devxpert-mcp' ),
 			$count,
 			$limit
 		);

@@ -32,7 +32,7 @@ class Audit_Native_Widget_Opportunities extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Spot hand-built patterns that a native Elementor widget already does — stacks of repeated icon-and-text pairs that are an Icon List, repeated heading-and-text blocks that are an Accordion or Nested Tabs, a heading-text-button trio that is a Call to Action. Native widgets carry their own responsive behaviour and accessibility, which hand-built stacks do not.', 'devxpert-mcp' );
+		return __( 'Spot hand-built patterns that a native Elementor widget already does: stacks of repeated icon-and-text pairs that are an Icon List, repeated heading-and-text blocks that are an Accordion or Nested Tabs, a heading-text-button trio that is a Call to Action. Native widgets carry their own responsive behaviour and accessibility, which hand-built stacks do not.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -78,7 +78,7 @@ class Audit_Native_Widget_Opportunities extends Base_Audit_Ability {
 					'severity' => 'low',
 					'message'  => sprintf(
 						/* translators: 1: lane id, 2: icon count */
-						__( 'Lane %1$s stacks %2$d icon elements in a single column, which the Icon List widget does in one — with its own spacing and list semantics.', 'devxpert-mcp' ),
+						__( 'Lane %1$s stacks %2$d icon elements in a single column, which the Icon List widget does in one: with its own spacing and list semantics.', 'devxpert-mcp' ),
 						(string) ( $lane['id'] ?? '' ),
 						$icons
 					),

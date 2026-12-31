@@ -27,7 +27,7 @@ final class Update_Social_Profiles extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The social accounts this site belongs to — Facebook, X/Twitter, Instagram, LinkedIn, Pinterest, YouTube, Wikipedia, Mastodon and others. Yoast publishes these as sameAs links in its schema so search engines can connect the site to its profiles.',
+			'The social accounts this site belongs to: Facebook, X/Twitter, Instagram, LinkedIn, Pinterest, YouTube, Wikipedia, Mastodon and others. Yoast publishes these as sameAs links in its schema so search engines can connect the site to its profiles.',
 			'devxpert-mcp'
 		);
 	}

@@ -30,7 +30,7 @@ class Update_Widget extends Ability_Definition {
 			'name' => 'widgets/update-widget',
 			'args' => array(
 				'label'               => __( 'Update Widget', 'devxpert-mcp' ),
-				'description'         => __( 'Change a widget instance\'s settings. Only the keys supplied are changed; the rest are kept. Settings go through the widget type\'s own update handler, which is what the widgets screen uses — so a type that validates or rejects input does so here too, and a rejection is reported rather than written.', 'devxpert-mcp' ),
+				'description'         => __( 'Change a widget instance\'s settings. Only the keys supplied are changed; the rest are kept. Settings go through the widget type\'s own update handler, which is what the widgets screen uses: so a type that validates or rejects input does so here too, and a rejection is reported rather than written.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-widgets',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -41,7 +41,7 @@ class Update_Widget extends Ability_Definition {
 					'properties'           => array(
 						'widget_id' => array(
 							'type'        => 'string',
-							'description' => __( 'The widget instance id, e.g. "text-3" — a type followed by its instance number.', 'devxpert-mcp' ),
+							'description' => __( 'The widget instance id, e.g. "text-3": a type followed by its instance number.', 'devxpert-mcp' ),
 						),
 						'settings' => array(
 							'type'        => 'object',
@@ -92,7 +92,7 @@ class Update_Widget extends Ability_Definition {
 		return array(
 			array(
 				'slug'   => 'widgets/get-widget',
-				'reason' => __( 'Read the current settings first — the accepted keys depend on the widget type.', 'devxpert-mcp' ),
+				'reason' => __( 'Read the current settings first: the accepted keys depend on the widget type.', 'devxpert-mcp' ),
 			),
 		);
 	}

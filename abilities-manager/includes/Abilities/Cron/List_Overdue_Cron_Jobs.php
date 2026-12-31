@@ -32,7 +32,7 @@ class List_Overdue_Cron_Jobs extends Ability_Definition {
 			'name' => 'cron/list-overdue-cron-jobs',
 			'args' => array(
 				'label'               => __( 'Get Overdue Cron Jobs', 'devxpert-mcp' ),
-				'description'         => __( 'Return scheduled events whose timestamp is already in the past — useful to detect a stalled WP-Cron loopback or DISABLE_WP_CRON without a real cron driver.', 'devxpert-mcp' ),
+				'description'         => __( 'Return scheduled events whose timestamp is already in the past: useful to detect a stalled WP-Cron loopback or DISABLE_WP_CRON without a real cron driver.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-cron',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

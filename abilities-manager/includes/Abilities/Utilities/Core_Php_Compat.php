@@ -118,7 +118,7 @@ final class Core_Php_Compat {
 				'php_series' => $series,
 				'message'    => sprintf(
 					/* translators: 1: PHP version, 2: WordPress version */
-					__( 'No record of which WordPress releases support the PHP %1$s series, so whether WordPress %2$s can run on it is not established. Verify before proceeding — a core version that predates the running PHP fatals on every request, wp-admin included.', 'devxpert-mcp' ),
+					__( 'No record of which WordPress releases support the PHP %1$s series, so whether WordPress %2$s can run on it is not established. Verify before proceeding: a core version that predates the running PHP fatals on every request, wp-admin included.', 'devxpert-mcp' ),
 					'' !== $series ? $series : ( '' !== $php ? $php : __( 'unknown', 'devxpert-mcp' ) ),
 					'' !== $target_wp ? $target_wp : __( 'unknown', 'devxpert-mcp' )
 				),
@@ -132,7 +132,7 @@ final class Core_Php_Compat {
 				'php_series' => $series,
 				'message'    => sprintf(
 					/* translators: 1: target WordPress version, 2: running PHP version, 3: PHP series, 4: minimum WordPress version */
-					__( 'WordPress %1$s cannot run on PHP %2$s. Support for the PHP %3$s series was first added in WordPress %4$s, so %1$s predates it and will fatal on every request, including wp-admin — leaving no way back except the filesystem. WordPress.org publishes no maximum PHP version per release, so nothing in the update API reports this.', 'devxpert-mcp' ),
+					__( 'WordPress %1$s cannot run on PHP %2$s. Support for the PHP %3$s series was first added in WordPress %4$s, so %1$s predates it and will fatal on every request, including wp-admin: leaving no way back except the filesystem. WordPress.org publishes no maximum PHP version per release, so nothing in the update API reports this.', 'devxpert-mcp' ),
 					$target_wp,
 					$php,
 					$series,

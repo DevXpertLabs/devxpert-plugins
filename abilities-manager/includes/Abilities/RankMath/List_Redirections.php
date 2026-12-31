@@ -35,7 +35,7 @@ class List_Redirections extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return a paginated list of Rank Math redirections with their sources, target, status code, status and hit count. Filter by status, including trashed — inspect the trash here before calling rank-math/delete-trashed-redirections.', 'devxpert-mcp' );
+		return __( 'Return a paginated list of Rank Math redirections with their sources, target, status code, status and hit count. Filter by status, including trashed: inspect the trash here before calling rank-math/delete-trashed-redirections.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

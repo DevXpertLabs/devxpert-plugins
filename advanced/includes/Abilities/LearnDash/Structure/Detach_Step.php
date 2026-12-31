@@ -39,7 +39,7 @@ final class Detach_Step extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/detach-step',
 			'args'           => array(
 				'label'               => __( 'Detach a step from a LearnDash course', 'devxpert-mcp' ),
-				'description'         => __( 'Remove a lesson, topic or quiz from a course outline. The post itself is NOT deleted — it remains in the library and can be attached to another course, or deleted separately with delete-lesson, delete-topic or delete-quiz. Detaching a lesson also removes the topics and quizzes nested under it from this course\'s outline; the response reports how many were affected.', 'devxpert-mcp' ),
+				'description'         => __( 'Remove a lesson, topic or quiz from a course outline. The post itself is NOT deleted: it remains in the library and can be attached to another course, or deleted separately with delete-lesson, delete-topic or delete-quiz. Detaching a lesson also removes the topics and quizzes nested under it from this course\'s outline; the response reports how many were affected.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

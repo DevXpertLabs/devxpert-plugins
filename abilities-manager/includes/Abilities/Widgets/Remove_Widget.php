@@ -30,7 +30,7 @@ class Remove_Widget extends Ability_Definition {
 			'name' => 'widgets/remove-widget',
 			'args' => array(
 				'label'               => __( 'Remove Widget', 'devxpert-mcp' ),
-				'description'         => __( 'Delete a widget instance and its stored settings. There is no trash for widgets — this cannot be undone. If you might want the widget back, deactivate it instead, which keeps the configuration.', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a widget instance and its stored settings. There is no trash for widgets: this cannot be undone. If you might want the widget back, deactivate it instead, which keeps the configuration.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-widgets',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -41,7 +41,7 @@ class Remove_Widget extends Ability_Definition {
 					'properties'           => array(
 						'widget_id' => array(
 							'type'        => 'string',
-							'description' => __( 'The widget instance id, e.g. "text-3" — a type followed by its instance number.', 'devxpert-mcp' ),
+							'description' => __( 'The widget instance id, e.g. "text-3": a type followed by its instance number.', 'devxpert-mcp' ),
 						),
 						'confirm' => array(
 							'type'        => 'boolean',
@@ -123,7 +123,7 @@ class Remove_Widget extends Ability_Definition {
 				'error_code' => 'confirmation_required',
 				'message'    => sprintf(
 					/* translators: %s: widget id */
-					__( 'Removing %s discards its settings permanently — widgets have no trash. Pass confirm: true to proceed, or use widgets/deactivate-widget to keep it.', 'devxpert-mcp' ),
+					__( 'Removing %s discards its settings permanently: widgets have no trash. Pass confirm: true to proceed, or use widgets/deactivate-widget to keep it.', 'devxpert-mcp' ),
 					$widget_id
 				),
 			);

@@ -31,7 +31,7 @@ final class Update_Contact extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-contact',
 			'args'           => array(
 				'label'               => __( 'Update a MailerPress contact', 'devxpert-mcp' ),
-				'description'         => __( 'Modify a single MailerPress contact by id — email, first/last name, status, list add/remove, tag add/remove, custom-field values. Only supplied fields are changed; omitted fields are preserved.', 'devxpert-mcp' ),
+				'description'         => __( 'Modify a single MailerPress contact by id: email, first/last name, status, list add/remove, tag add/remove, custom-field values. Only supplied fields are changed; omitted fields are preserved.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

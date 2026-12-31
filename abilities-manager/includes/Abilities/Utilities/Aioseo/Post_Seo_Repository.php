@@ -144,7 +144,7 @@ final class Post_Seo_Repository {
 				'unknown_field',
 				sprintf(
 					/* translators: 1: comma-separated unknown field names, 2: comma-separated accepted names */
-					__( 'All in One SEO does not accept the field(s) %1$s, so nothing was written to any post. The accepted fields are: %2$s. Schema and EEAT are not writable through abilities — AIOSEO refuses those on its own update ability too.', 'devxpert-mcp' ),
+					__( 'All in One SEO does not accept the field(s) %1$s, so nothing was written to any post. The accepted fields are: %2$s. Schema and EEAT are not writable through abilities: AIOSEO refuses those on its own update ability too.', 'devxpert-mcp' ),
 					implode( ', ', $unknown ),
 					implode( ', ', self::FIELDS )
 				)
@@ -231,7 +231,7 @@ final class Post_Seo_Repository {
 				)
 				: sprintf(
 					/* translators: 1: number written, 2: number skipped */
-					__( 'SEO fields written to %1$d post(s); %2$d were skipped. Each skipped post reports its own reason — a missing post and one you cannot edit are different answers.', 'devxpert-mcp' ),
+					__( 'SEO fields written to %1$d post(s); %2$d were skipped. Each skipped post reports its own reason: a missing post and one you cannot edit are different answers.', 'devxpert-mcp' ),
 					$updated,
 					$failed
 				),
@@ -284,7 +284,7 @@ final class Post_Seo_Repository {
 				'unknown_field',
 				sprintf(
 					/* translators: 1: comma-separated unknown keys, 2: comma-separated accepted keys */
-					__( 'All in One SEO does not store the robots directive(s) %1$s through this path, so nothing was written to any post — it would have reported success and changed nothing. The directives it accepts are: %2$s. The max-snippet and max-preview limits are not among them; set those on the post type with aioseo/update-object-settings.', 'devxpert-mcp' ),
+					__( 'All in One SEO does not store the robots directive(s) %1$s through this path, so nothing was written to any post: it would have reported success and changed nothing. The directives it accepts are: %2$s. The max-snippet and max-preview limits are not among them; set those on the post type with aioseo/update-object-settings.', 'devxpert-mcp' ),
 					implode( ', ', $unknown ),
 					implode( ', ', self::ROBOTS_KEYS )
 				)
@@ -303,7 +303,7 @@ final class Post_Seo_Repository {
 		if ( ! array_key_exists( 'use_default', $fields['robots'] ) ) {
 			$fields['robots']['use_default'] = false;
 
-			$notes[] = __( 'Turned the per-post "use default robots settings" switch off, because All in One SEO ignores every per-post robots directive while it is on — the directives you set would have been stored and had no effect. Pass use_default explicitly to control this yourself.', 'devxpert-mcp' );
+			$notes[] = __( 'Turned the per-post "use default robots settings" switch off, because All in One SEO ignores every per-post robots directive while it is on: the directives you set would have been stored and had no effect. Pass use_default explicitly to control this yourself.', 'devxpert-mcp' );
 
 			return array(
 				'fields' => $fields,

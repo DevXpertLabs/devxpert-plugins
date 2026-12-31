@@ -31,7 +31,7 @@ final class Create_Custom_Field extends Ability_Definition {
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/create-custom-field',
 			'args'           => array(
 				'label'               => __( 'Create a MailerPress Pro contact custom field', 'devxpert-mcp' ),
-				'description'         => __( 'Register a new contact custom-field definition. `field_key` must be a stable machine slug (alphanum + underscore/hyphen) — MailerPress uses it as the storage key.', 'devxpert-mcp' ),
+				'description'         => __( 'Register a new contact custom-field definition. `field_key` must be a stable machine slug (alphanum + underscore/hyphen): MailerPress uses it as the storage key.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

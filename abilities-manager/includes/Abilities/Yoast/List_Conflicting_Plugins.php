@@ -29,7 +29,7 @@ final class List_Conflicting_Plugins extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Active plugins Yoast considers to conflict with it — other SEO plugins, competing Open Graph or XML sitemap output, and cloaking plugins. Two plugins emitting meta tags produce duplicates that search engines resolve unpredictably, and it is rarely obvious from the front end which one won.',
+			'Active plugins Yoast considers to conflict with it: other SEO plugins, competing Open Graph or XML sitemap output, and cloaking plugins. Two plugins emitting meta tags produce duplicates that search engines resolve unpredictably, and it is rarely obvious from the front end which one won.',
 			'devxpert-mcp'
 		);
 	}

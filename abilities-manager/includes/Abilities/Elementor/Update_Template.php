@@ -23,7 +23,7 @@ class Update_Template extends Ability_Definition {
 			'name' => 'elementor/update-template',
 			'args' => array(
 				'label'               => __( 'Update Elementor Template', 'devxpert-mcp' ),
-				'description'         => __( 'Update an Elementor template — change title, page_settings, or replace the full data tree. force_replace=true required for destructive full-data overwrites.', 'devxpert-mcp' ),
+				'description'         => __( 'Update an Elementor template: change title, page_settings, or replace the full data tree. force_replace=true required for destructive full-data overwrites.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool { return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' ); },

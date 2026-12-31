@@ -31,7 +31,7 @@ final class Reorder_Acf_Repeater_Rows extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Reorder a repeater or flexible-content field by supplying the new order as 1-based indexes — [3, 1, 2] moves the third row first. Must be a complete permutation of the current rows: every index exactly once, none missing or repeated, so a partial list is refused rather than silently dropping rows. Requires ACF PRO.',
+			'Reorder a repeater or flexible-content field by supplying the new order as 1-based indexes: [3, 1, 2] moves the third row first. Must be a complete permutation of the current rows: every index exactly once, none missing or repeated, so a partial list is refused rather than silently dropping rows. Requires ACF PRO.',
 			'devxpert-mcp'
 		);
 	}

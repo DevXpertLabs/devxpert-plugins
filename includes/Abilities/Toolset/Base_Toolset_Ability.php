@@ -265,7 +265,7 @@ abstract class Base_Toolset_Ability {
 
 		if ( empty( $types['devxpert']['description'] ) ) {
 			$types['devxpert']['description'] = __(
-				'Abilities grouped into Toolsets — one dispatcher per area, each routing to the abilities behind it.',
+				'Abilities grouped into Toolsets: one dispatcher per area, each routing to the abilities behind it.',
 				'devxpert-mcp'
 			);
 		}

@@ -29,7 +29,7 @@ class List_Cron_Schedules extends Ability_Definition {
 			'name' => 'cron/list-cron-schedules',
 			'args' => array(
 				'label'               => __( 'List Schedules', 'devxpert-mcp' ),
-				'description'         => __( 'List every registered cron schedule via wp_get_schedules() — includes core schedules (hourly/twicedaily/daily/weekly), schedules added by other plugins, and persisted custom schedules.', 'devxpert-mcp' ),
+				'description'         => __( 'List every registered cron schedule via wp_get_schedules(): includes core schedules (hourly/twicedaily/daily/weekly), schedules added by other plugins, and persisted custom schedules.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-cron',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

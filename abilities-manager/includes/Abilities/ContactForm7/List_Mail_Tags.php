@@ -29,7 +29,7 @@ class List_Mail_Tags extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'List every mail tag a form makes available: one per named field, plus Contact Form 7\'s built-in tags for site and submission context such as the date, the submitting URL and the visitor IP. Read this before writing a mail body — a tag that matches nothing here is not an error, it simply renders as nothing.', 'devxpert-mcp' );
+		return __( 'List every mail tag a form makes available: one per named field, plus Contact Form 7\'s built-in tags for site and submission context such as the date, the submitting URL and the visitor IP. Read this before writing a mail body: a tag that matches nothing here is not an error, it simply renders as nothing.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

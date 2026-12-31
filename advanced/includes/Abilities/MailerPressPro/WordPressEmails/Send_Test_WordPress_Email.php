@@ -31,7 +31,7 @@ final class Send_Test_WordPress_Email extends Ability_Definition {
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/send-test-wordpress-email',
 			'args'           => array(
 				'label'               => __( 'Send a test MailerPress Pro WordPress transactional email', 'devxpert-mcp' ),
-				'description'         => __( 'Send a test rendering of the currently-configured template for a WP email type to `to`. Has an external side effect (an email is actually sent) — always warns the operator before invoking.', 'devxpert-mcp' ),
+				'description'         => __( 'Send a test rendering of the currently-configured template for a WP email type to `to`. Has an external side effect (an email is actually sent): always warns the operator before invoking.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

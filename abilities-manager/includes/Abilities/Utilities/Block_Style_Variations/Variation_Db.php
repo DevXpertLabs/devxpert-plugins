@@ -192,7 +192,7 @@ final class Variation_Db {
 			return new \WP_Error( 'invalid_slug', __( 'Variation slug is required.', 'devxpert-mcp' ) );
 		}
 		if ( 0 === strpos( $slug, 'wp-global-styles-' ) ) {
-			return new \WP_Error( 'reserved_slug', __( 'Variation slug must not start with "wp-global-styles-" — that prefix is reserved for the main Global Styles record.', 'devxpert-mcp' ) );
+			return new \WP_Error( 'reserved_slug', __( 'Variation slug must not start with "wp-global-styles-": that prefix is reserved for the main Global Styles record.', 'devxpert-mcp' ) );
 		}
 
 		$valid = Global_Styles_Db::validate_data( $data );

@@ -268,7 +268,7 @@ final class Backup_Repository {
 			'last_message' => is_scalar( $log ) ? (string) $log : '',
 			'note'         => $running || null !== $finished
 				? ''
-				: __( 'This job is neither running nor in the backup history. It may not have started, or it may have failed before writing anything — the UpdraftPlus log on its own screen is the record.', 'devxpert-mcp' ),
+				: __( 'This job is neither running nor in the backup history. It may not have started, or it may have failed before writing anything: the UpdraftPlus log on its own screen is the record.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -315,8 +315,8 @@ final class Backup_Repository {
 			'files_removed' => $removed,
 			'bytes_freed'   => $freed,
 			'note'          => empty( $removed )
-				? __( 'The set was removed from the backup history, but no archive files were found on disk to delete — they may already have been removed, or they live only on remote storage, which is not touched from here.', 'devxpert-mcp' )
-				: __( 'Local archive files were deleted. Copies held on remote storage are NOT removed by this — delete those in the storage provider itself.', 'devxpert-mcp' ),
+				? __( 'The set was removed from the backup history, but no archive files were found on disk to delete: they may already have been removed, or they live only on remote storage, which is not touched from here.', 'devxpert-mcp' )
+				: __( 'Local archive files were deleted. Copies held on remote storage are NOT removed by this: delete those in the storage provider itself.', 'devxpert-mcp' ),
 		);
 	}
 

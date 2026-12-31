@@ -30,7 +30,7 @@ final class Update_Ticket extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change a ticket\'s name, description, price or sale window. Capacity changes are accepted here too and go through the plugin\'s own handling, which subtracts what is already sold and pending — writing the capacity meta directly instead would double-count those sales. A ticket cannot be moved to a different post.',
+			'Change a ticket\'s name, description, price or sale window. Capacity changes are accepted here too and go through the plugin\'s own handling, which subtracts what is already sold and pending: writing the capacity meta directly instead would double-count those sales. A ticket cannot be moved to a different post.',
 			'devxpert-mcp'
 		);
 	}

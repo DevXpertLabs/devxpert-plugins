@@ -33,7 +33,7 @@ final class Retry_Failed_Workflow_Jobs extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/retry-failed-workflow-jobs',
 			'args'           => array(
 				'label'               => __( 'Retry failed MailerPress workflow jobs', 'devxpert-mcp' ),
-				'description'         => __( 'Retry FAILED jobs for a workflow. Provide `job_id` to retry one; omit to retry every FAILED job for the workflow (each is retried individually, because the retry-all branch in MailerPress 2.1.3 dies on an undefined table constant). Only jobs in FAILED status can be retried — MailerPress returns invalid_status otherwise. The response reports `retried`, the `job_ids` retried, and any `not_retried` with their reason.', 'devxpert-mcp' ),
+				'description'         => __( 'Retry FAILED jobs for a workflow. Provide `job_id` to retry one; omit to retry every FAILED job for the workflow (each is retried individually, because the retry-all branch in MailerPress 2.1.3 dies on an undefined table constant). Only jobs in FAILED status can be retried: MailerPress returns invalid_status otherwise. The response reports `retried`, the `job_ids` retried, and any `not_retried` with their reason.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -44,7 +44,7 @@ final class Retry_Failed_Workflow_Jobs extends Ability_Definition {
 					'required'   => array( 'id' ),
 					'properties' => array(
 						'id'     => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'Workflow id.' ),
-						'job_id' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'Optional. Retry only this job — must be FAILED and belong to the workflow.' ),
+						'job_id' => array( 'type' => 'integer', 'minimum' => 1, 'description' => 'Optional. Retry only this job: must be FAILED and belong to the workflow.' ),
 					),
 				),
 				'output_schema'       => array(

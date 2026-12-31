@@ -31,7 +31,7 @@ final class List_Attendees extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The attendees for a post, paginated. Returns ticket, order and check-in status by default and nothing that identifies a person. Names and emails come back only when include_personal_data is true, and the response reports how many records it disclosed. The check-in security code is never returned under any flag — it is the credential printed on the ticket, and disclosing it would let someone check in as another attendee.',
+			'The attendees for a post, paginated. Returns ticket, order and check-in status by default and nothing that identifies a person. Names and emails come back only when include_personal_data is true, and the response reports how many records it disclosed. The check-in security code is never returned under any flag: it is the credential printed on the ticket, and disclosing it would let someone check in as another attendee.',
 			'devxpert-mcp'
 		);
 	}
@@ -92,7 +92,7 @@ final class List_Attendees extends Base_Event_Tickets_Ability {
 		return array(
 			array(
 				'slug'   => 'tickets/get-attendee-summary',
-				'reason' => __( 'If you only need counts, use this instead — it discloses nothing.', 'devxpert-mcp' ),
+				'reason' => __( 'If you only need counts, use this instead: it discloses nothing.', 'devxpert-mcp' ),
 			),
 		);
 	}

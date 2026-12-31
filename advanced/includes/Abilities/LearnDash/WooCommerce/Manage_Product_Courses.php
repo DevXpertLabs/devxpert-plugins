@@ -39,7 +39,7 @@ final class Manage_Product_Courses extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-product-courses',
 			'args'           => array(
 				'label'               => __( 'Change which LearnDash courses a WooCommerce product grants', 'devxpert-mcp' ),
-				'description'         => __( 'Add or remove the LearnDash courses and groups a WooCommerce product grants. Pass add_courses, remove_courses, add_groups and/or remove_groups as arrays of post ids — this is incremental, so anything you do not mention stays linked. IMPORTANT: this only affects FUTURE purchases. Customers who already bought the product keep whatever they were enrolled in at the time; removing a course here does not revoke their access, and adding one does not grant it to them. Use enroll-user or unenroll-user for existing customers.', 'devxpert-mcp' ),
+				'description'         => __( 'Add or remove the LearnDash courses and groups a WooCommerce product grants. Pass add_courses, remove_courses, add_groups and/or remove_groups as arrays of post ids: this is incremental, so anything you do not mention stays linked. IMPORTANT: this only affects FUTURE purchases. Customers who already bought the product keep whatever they were enrolled in at the time; removing a course here does not revoke their access, and adding one does not grant it to them. Use enroll-user or unenroll-user for existing customers.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

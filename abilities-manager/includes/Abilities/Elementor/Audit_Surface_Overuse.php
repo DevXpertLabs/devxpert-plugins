@@ -32,7 +32,7 @@ class Audit_Surface_Overuse extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Report repeated surface treatments — how many sections carry a background colour or image. A page where nearly every section is a distinct panel loses the contrast that made panels useful. Simplicity is never treated as a fault: a page with few backgrounds scores well.', 'devxpert-mcp' );
+		return __( 'Report repeated surface treatments: how many sections carry a background colour or image. A page where nearly every section is a distinct panel loses the contrast that made panels useful. Simplicity is never treated as a fault: a page with few backgrounds scores well.', 'devxpert-mcp' );
 	}
 
 	/**

@@ -29,7 +29,7 @@ final class Get_First_Time_Config extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'How far through Yoast\'s first-time configuration the site has got, and whether the site identity it depends on — person or organisation, name, logo — has actually been filled in. An unfinished configuration is why schema output is often incomplete on sites where everything else looks fine.',
+			'How far through Yoast\'s first-time configuration the site has got, and whether the site identity it depends on (person or organisation, name, logo) has actually been filled in. An unfinished configuration is why schema output is often incomplete on sites where everything else looks fine.',
 			'devxpert-mcp'
 		);
 	}

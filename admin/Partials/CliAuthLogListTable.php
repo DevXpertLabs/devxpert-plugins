@@ -143,11 +143,11 @@ class CliAuthLogListTable extends \WP_List_Table {
 	public function column_user( $item ) {
 		$user_id = isset( $item['user_id'] ) ? (int) $item['user_id'] : 0;
 		if ( 0 >= $user_id ) {
-			return '&mdash;';
+			return '-';
 		}
 		$user = get_user_by( 'id', $user_id );
 		if ( ! $user ) {
-			return '&mdash;';
+			return '-';
 		}
 		return esc_html( $user->user_login );
 	}
@@ -187,7 +187,7 @@ class CliAuthLogListTable extends \WP_List_Table {
 		if ( 'approved' === $status ) {
 			return esc_html__( 'Approved in browser', 'devxpert-mcp' );
 		}
-		return '&mdash;';
+		return '-';
 	}
 
 	/**
@@ -199,7 +199,7 @@ class CliAuthLogListTable extends \WP_List_Table {
 	 */
 	public function column_created_at( $item ) {
 		if ( empty( $item['created_at'] ) ) {
-			return '&mdash;';
+			return '-';
 		}
 		$timestamp = mysql2date( 'U', $item['created_at'], false );
 		if ( ! $timestamp ) {

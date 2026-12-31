@@ -32,7 +32,7 @@ final class Get_Workflow_Stats extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-workflow-stats',
 			'args'           => array(
 				'label'               => __( 'Get MailerPress workflow stats', 'devxpert-mcp' ),
-				'description'         => __( 'Aggregate execution stats for one workflow — total_runs, active_jobs, completed_jobs, failed_jobs, exit_jobs, and per-step throughput. Read-only.', 'devxpert-mcp' ),
+				'description'         => __( 'Aggregate execution stats for one workflow: total_runs, active_jobs, completed_jobs, failed_jobs, exit_jobs, and per-step throughput. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -73,7 +73,7 @@ final class Act_On_Topic extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/act-on-topic',
 			'args'           => array(
 				'label'               => __( 'Close, pin, spam or trash a topic', 'devxpert-mcp' ),
-				'description'         => __( 'Sets a topic\'s state: closed, sticky, super_sticky or spam. Pass the state you want as a boolean — closed=true to close, closed=false to reopen — rather than a verb. BuddyBoss\'s own route is a toggle, so sending the same action twice undoes it; this reads the topic first and does nothing when it is already in the requested state, reporting changed=false. Safe to retry. The final state is read back and compared with what you asked for, and anything that did not hold is named in not_applied — bbPress handlers can overwrite each other within one call, so success from the write alone is not proof the state changed. Use trash=true to move a topic to the trash, which is reversible from wp-admin. Merging and splitting topics are NOT here: they rewrite every reply\'s parent irreversibly and live in restructure-topic.', 'devxpert-mcp' ),
+				'description'         => __( 'Sets a topic\'s state: closed, sticky, super_sticky or spam. Pass the state you want as a boolean (closed=true to close, closed=false to reopen) rather than a verb. BuddyBoss\'s own route is a toggle, so sending the same action twice undoes it; this reads the topic first and does nothing when it is already in the requested state, reporting changed=false. Safe to retry. The final state is read back and compared with what you asked for, and anything that did not hold is named in not_applied: bbPress handlers can overwrite each other within one call, so success from the write alone is not proof the state changed. Use trash=true to move a topic to the trash, which is reversible from wp-admin. Merging and splitting topics are NOT here: they rewrite every reply\'s parent irreversibly and live in restructure-topic.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -268,7 +268,7 @@ final class Act_On_Topic extends Ability_Definition {
 						$data['warnings']    = array(
 							sprintf(
 								/* translators: %s: comma-separated state names */
-								__( 'These states did not hold after the write: %s. bbPress handlers can overwrite one another within a single call — re-run this ability with only the affected state to set it on its own.', 'devxpert-mcp' ),
+								__( 'These states did not hold after the write: %s. bbPress handlers can overwrite one another within a single call: re-run this ability with only the affected state to set it on its own.', 'devxpert-mcp' ),
 								implode( ', ', $diverged )
 							),
 						);

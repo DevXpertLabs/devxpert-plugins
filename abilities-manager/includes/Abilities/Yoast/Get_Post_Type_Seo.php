@@ -30,7 +30,7 @@ final class Get_Post_Type_Seo extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every Yoast setting that applies to one post type: its title and meta description templates, whether it is indexed, whether the metabox and schema controls show, and its default schema page and article types. Yoast keys its per-content-type settings by suffix — title-{type}, metadesc-{type}, noindex-{type}, schema-page-type-{type} and so on — spread across several settings areas. This gathers the ones belonging to a single post type or taxonomy into one view, which is how the admin presents them and how a caller thinks about them.',
+			'Every Yoast setting that applies to one post type: its title and meta description templates, whether it is indexed, whether the metabox and schema controls show, and its default schema page and article types. Yoast keys its per-content-type settings by suffix (title-{type}, metadesc-{type}, noindex-{type}, schema-page-type-{type} and so on) spread across several settings areas. This gathers the ones belonging to a single post type or taxonomy into one view, which is how the admin presents them and how a caller thinks about them.',
 			'devxpert-mcp'
 		);
 	}

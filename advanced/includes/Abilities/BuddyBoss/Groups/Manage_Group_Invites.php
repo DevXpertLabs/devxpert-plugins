@@ -42,7 +42,7 @@ final class Manage_Group_Invites extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group-invites',
 			'args'           => array(
 				'label'               => __( 'List, send, accept or withdraw group invitations', 'devxpert-mcp' ),
-				'description'         => __( 'Manages invitations to a group. action=list shows who has been invited — including DRAFT invitations that were created but never delivered, which BuddyBoss hides by default and which otherwise look identical to nobody having been invited. action=send invites a member; action=accept and action=reject answer an invitation on the invitee\'s behalf; action=withdraw cancels one that was sent. Note that accepting joins the member to the group by consuming a decision that was theirs to make — use manage-group-membership with add if you simply want somebody in the group.', 'devxpert-mcp' ),
+				'description'         => __( 'Manages invitations to a group. action=list shows who has been invited: including DRAFT invitations that were created but never delivered, which BuddyBoss hides by default and which otherwise look identical to nobody having been invited. action=send invites a member; action=accept and action=reject answer an invitation on the invitee\'s behalf; action=withdraw cancels one that was sent. Note that accepting joins the member to the group by consuming a decision that was theirs to make: use manage-group-membership with add if you simply want somebody in the group.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

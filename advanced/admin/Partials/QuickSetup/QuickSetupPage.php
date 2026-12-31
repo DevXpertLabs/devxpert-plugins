@@ -77,8 +77,8 @@ final class QuickSetupPage {
 	public function register_page(): void {
 		add_submenu_page(
 			'', // Hidden — no parent slug means no menu row.
-			esc_html__( 'Devxpert — Quick Connect', 'devxpert-mcp' ),
-			esc_html__( 'Devxpert — Quick Connect', 'devxpert-mcp' ),
+			esc_html__( 'Devxpert: Quick Connect', 'devxpert-mcp' ),
+			esc_html__( 'Devxpert: Quick Connect', 'devxpert-mcp' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render' )

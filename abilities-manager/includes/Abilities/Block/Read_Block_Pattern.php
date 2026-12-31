@@ -34,7 +34,7 @@ class Read_Block_Pattern extends Ability_Definition {
 			'name' => 'blocks/read-block-pattern',
 			'args' => array(
 				'label'               => __( 'Read Block Pattern', 'devxpert-mcp' ),
-				'description'         => __( 'Reads a pattern by slug from one of: db (wp_block CPT), theme /patterns folder, or plugin /patterns folder. Omit "source" to auto-detect — if the slug exists in more than one location the call fails with error_code=multiple_locations and the list of locations.', 'devxpert-mcp' ),
+				'description'         => __( 'Reads a pattern by slug from one of: db (wp_block CPT), theme /patterns folder, or plugin /patterns folder. Omit "source" to auto-detect: if the slug exists in more than one location the call fails with error_code=multiple_locations and the list of locations.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

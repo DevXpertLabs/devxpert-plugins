@@ -32,7 +32,7 @@ class Delete_Transient extends Ability_Definition {
 			'name' => 'cache/delete-transient',
 			'args' => array(
 				'label'               => __( 'Delete Transient', 'devxpert-mcp' ),
-				'description'         => __( 'Delete one transient by name via delete_transient() (or delete_site_transient() when site:true). Idempotent — succeeds even if the transient is already gone.', 'devxpert-mcp' ),
+				'description'         => __( 'Delete one transient by name via delete_transient() (or delete_site_transient() when site:true). Idempotent: succeeds even if the transient is already gone.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-cache',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

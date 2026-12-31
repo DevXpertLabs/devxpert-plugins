@@ -32,7 +32,7 @@ class Audit_Generic_Component_Repetition extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Report repeated landing-page furniture — the same button appearing in every section, stacks of identical icon boxes, rows of look-alike panels. Content widgets repeating is normal and is not counted; this looks only at the decorative components whose repetition is what makes a page feel templated.', 'devxpert-mcp' );
+		return __( 'Report repeated landing-page furniture: the same button appearing in every section, stacks of identical icon boxes, rows of look-alike panels. Content widgets repeating is normal and is not counted; this looks only at the decorative components whose repetition is what makes a page feel templated.', 'devxpert-mcp' );
 	}
 
 	/**

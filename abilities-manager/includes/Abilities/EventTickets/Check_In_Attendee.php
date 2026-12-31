@@ -30,7 +30,7 @@ final class Check_In_Attendee extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Mark an attendee as checked in. The state is read back afterwards, because Event Tickets exposes a filter over check-in and a site can veto it — without the read-back a vetoed check-in would report success.',
+			'Mark an attendee as checked in. The state is read back afterwards, because Event Tickets exposes a filter over check-in and a site can veto it: without the read-back a vetoed check-in would report success.',
 			'devxpert-mcp'
 		);
 	}

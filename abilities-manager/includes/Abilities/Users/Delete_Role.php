@@ -153,8 +153,8 @@ class Delete_Role extends Ability_Definition {
 				'message'        => sprintf(
 					/* translators: 1: role slug, 2: number of users */
 					_n(
-						'Refusing to delete role "%1$s" — %2$d user still holds it. Reassign the user first.',
-						'Refusing to delete role "%1$s" — %2$d users still hold it. Reassign the users first.',
+						'Refusing to delete role "%1$s": %2$d user still holds it. Reassign the user first.',
+						'Refusing to delete role "%1$s": %2$d users still hold it. Reassign the users first.',
 						$count,
 						'devxpert-mcp'
 					),

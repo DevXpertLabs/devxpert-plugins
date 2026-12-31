@@ -153,7 +153,7 @@ class Read_Global_Style extends Ability_Definition {
 				'data'      => $fallback['data'],
 				'locations' => array(),
 				'warnings'  => array( __( 'No Global Styles record exists for this theme. Returning theme.json defaults.', 'devxpert-mcp' ) ),
-				'message'   => __( 'No DB record — returning theme.json defaults.', 'devxpert-mcp' ),
+				'message'   => __( 'No DB record: returning theme.json defaults.', 'devxpert-mcp' ),
 			);
 		}
 
@@ -341,7 +341,7 @@ class Read_Global_Style extends Ability_Definition {
 		foreach ( $locations as $loc ) {
 			if ( ( $loc['source'] ?? '' ) === 'plugin' && false === ( $loc['plugin_active'] ?? true ) ) {
 				/* translators: %s: plugin slug */
-				$warnings[] = sprintf( __( 'Plugin "%s" is inactive — its theme.json will not register until the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+				$warnings[] = sprintf( __( 'Plugin "%s" is inactive: its theme.json will not register until the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 			}
 		}
 

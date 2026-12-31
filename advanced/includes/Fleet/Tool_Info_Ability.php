@@ -77,7 +77,7 @@ final class Tool_Info_Ability {
 			self::SLUG,
 			array(
 				'label'               => __( 'Read a managed tool\'s input schema', 'devxpert-mcp' ),
-				'description'         => __( 'Get one tool\'s full input schema from a managed site, so a call can be built correctly the first time. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools". Use this before "fleet/call-site" or "fleet/ask-sites" rather than guessing at arguments — a malformed call reaches someone else\'s live site. Reads only; changes nothing.', 'devxpert-mcp' ),
+				'description'         => __( 'Get one tool\'s full input schema from a managed site, so a call can be built correctly the first time. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools". Use this before "fleet/call-site" or "fleet/ask-sites" rather than guessing at arguments: a malformed call reaches someone else\'s live site. Reads only; changes nothing.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -254,7 +254,7 @@ final class Tool_Info_Ability {
 		}
 
 		if ( count( $names ) > count( $shown ) ) {
-			$message .= ' ' . __( 'That list is cut short — call "fleet/site-tools" for all of them.', 'devxpert-mcp' );
+			$message .= ' ' . __( 'That list is cut short: call "fleet/site-tools" for all of them.', 'devxpert-mcp' );
 		}
 
 		return new WP_Error(

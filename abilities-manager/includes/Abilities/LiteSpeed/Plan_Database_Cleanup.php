@@ -36,7 +36,7 @@ final class Plan_Database_Cleanup extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'For each database cleanup LiteSpeed tracks, report how many rows it would affect and which ability can actually perform it. LiteSpeed\'s own cleanup cannot be run from an ability, but the work is still available through abilities this plugin already ships: cache/delete-expired-transients and cache/flush-transients for transients, comments/list-comments plus comments/delete-comment for spam, trashed comments and trackbacks, and database/delete-db-rows for revisions, trashed posts, auto-drafts and orphaned post meta. Each row carries a safe flag: safe rows go through WordPress APIs, unsafe rows are raw row deletes that leave post meta behind and need a second pass against the postmeta table. Read-only — it plans, it does not delete.',
+			'For each database cleanup LiteSpeed tracks, report how many rows it would affect and which ability can actually perform it. LiteSpeed\'s own cleanup cannot be run from an ability, but the work is still available through abilities this plugin already ships: cache/delete-expired-transients and cache/flush-transients for transients, comments/list-comments plus comments/delete-comment for spam, trashed comments and trackbacks, and database/delete-db-rows for revisions, trashed posts, auto-drafts and orphaned post meta. Each row carries a safe flag: safe rows go through WordPress APIs, unsafe rows are raw row deletes that leave post meta behind and need a second pass against the postmeta table. Read-only: it plans, it does not delete.',
 			'devxpert-mcp'
 		);
 	}

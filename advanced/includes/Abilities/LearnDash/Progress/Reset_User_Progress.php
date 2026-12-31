@@ -44,7 +44,7 @@ final class Reset_User_Progress extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/reset-user-progress',
 			'args'           => array(
 				'label'               => __( 'Erase a learner\'s progress through a LearnDash course (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Erase everything a learner has done in one course: step completions, the course completion record, and every quiz attempt they made on it — scores, answers and timestamps. DESTRUCTIVE AND IRREVERSIBLE; there is no undo and no trash. Requires confirm_user_email to match the learner\'s email address AND confirm_data_loss=true. Their enrolment is not touched, so they keep access and start again from zero. The response reports how many steps and quiz attempts were destroyed. If you meant to remove access rather than erase history, use unenroll-user.', 'devxpert-mcp' ),
+				'description'         => __( 'Erase everything a learner has done in one course: step completions, the course completion record, and every quiz attempt they made on it; scores, answers and timestamps. DESTRUCTIVE AND IRREVERSIBLE; there is no undo and no trash. Requires confirm_user_email to match the learner\'s email address AND confirm_data_loss=true. Their enrolment is not touched, so they keep access and start again from zero. The response reports how many steps and quiz attempts were destroyed. If you meant to remove access rather than erase history, use unenroll-user.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -56,7 +56,7 @@ final class Reset_User_Progress extends Ability_Definition {
 					'properties' => array(
 						'user'               => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'course_id'          => array(
 							'type'        => 'integer',

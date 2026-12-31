@@ -29,7 +29,7 @@ final class Get_System_Page_Seo extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The SEO Yoast produces for the search results page — one of the two system pages, alongside the 404, that have no content of their own and take their title entirely from a template.',
+			'The SEO Yoast produces for the search results page: one of the two system pages, alongside the 404, that have no content of their own and take their title entirely from a template.',
 			'devxpert-mcp'
 		);
 	}

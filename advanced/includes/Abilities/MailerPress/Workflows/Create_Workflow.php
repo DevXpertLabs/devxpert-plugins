@@ -85,7 +85,7 @@ final class Create_Workflow extends Ability_Definition {
 						),
 						'template_id'  => array(
 							'type'        => 'string',
-							'description' => 'Optional. When set, MailerPress marks the workflow as instantiated from a template — free tier can then include Pro-restricted step types if the template is a free-listed one.',
+							'description' => 'Optional. When set, MailerPress marks the workflow as instantiated from a template: free tier can then include Pro-restricted step types if the template is a free-listed one.',
 						),
 					),
 				),

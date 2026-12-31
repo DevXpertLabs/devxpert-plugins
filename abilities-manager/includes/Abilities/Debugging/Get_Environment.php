@@ -41,7 +41,7 @@ class Get_Environment extends Ability_Definition {
 			'name' => 'debugging/get-environment',
 			'args' => array(
 				'label'               => __( 'Get Environment (Query Monitor)', 'devxpert-mcp' ),
-				'description'         => __( 'Returns Query Monitor\'s environment snapshot — PHP version, loaded extensions and key limits; the MySQL server/client version and server variables; the WordPress version, environment type and active constants; and the server software. Read-only and request-independent. Requires the Query Monitor plugin to be active.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns Query Monitor\'s environment snapshot: PHP version, loaded extensions and key limits; the MySQL server/client version and server variables; the WordPress version, environment type and active constants; and the server software. Read-only and request-independent. Requires the Query Monitor plugin to be active.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-debugging',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

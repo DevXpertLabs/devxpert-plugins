@@ -29,7 +29,7 @@ final class List_Sitemap_Index extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Which post types and taxonomies are included in the XML sitemap and which are left out. Yoast has no separate sitemap-exclusion list — it excludes whatever is noindexed — so a content type missing from the sitemap is really a noindex setting, which is worth knowing before hunting for a switch that does not exist.',
+			'Which post types and taxonomies are included in the XML sitemap and which are left out. Yoast has no separate sitemap-exclusion list (it excludes whatever is noindexed) so a content type missing from the sitemap is really a noindex setting, which is worth knowing before hunting for a switch that does not exist.',
 			'devxpert-mcp'
 		);
 	}

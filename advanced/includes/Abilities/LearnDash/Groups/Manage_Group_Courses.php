@@ -40,7 +40,7 @@ final class Manage_Group_Courses extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-group-courses',
 			'args'           => array(
 				'label'               => __( 'Change which courses a LearnDash group grants', 'devxpert-mcp' ),
-				'description'         => __( 'Add or remove the courses a group grants. Pass add and/or remove as arrays of course post ids — this is incremental, so courses you do not mention stay assigned. Note the reach: adding a course grants it to every member of the group at once, and removing one revokes it from every member at once, unless they hold that course directly as well. Learner progress is never deleted. The response reports how many members were affected.', 'devxpert-mcp' ),
+				'description'         => __( 'Add or remove the courses a group grants. Pass add and/or remove as arrays of course post ids: this is incremental, so courses you do not mention stay assigned. Note the reach: adding a course grants it to every member of the group at once, and removing one revokes it from every member at once, unless they hold that course directly as well. Learner progress is never deleted. The response reports how many members were affected.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -54,7 +54,7 @@ class Set_Core_Pin extends Base_Version_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Pin WordPress core to a specific version through WP Downgrade, so update checks keep offering that version instead of the latest. IMPORTANT: this does not move core — it only repoints the update offer\'s package at the pinned release. Run core/update-wp-core with confirm: true afterwards to actually apply it, and note that core/reinstall-wp-core cannot run while a pin is set. The target package must exist on WordPress.org, and pinning the version already running is refused because WP Downgrade ignores such a pin. Refused outright while a caller-supplied download URL is enabled, since the pin would then resolve through an archive this plugin did not choose. Requires confirm: true.', 'devxpert-mcp' );
+		return __( 'Pin WordPress core to a specific version through WP Downgrade, so update checks keep offering that version instead of the latest. IMPORTANT: this does not move core; it only repoints the update offer\'s package at the pinned release. Run core/update-wp-core with confirm: true afterwards to actually apply it, and note that core/reinstall-wp-core cannot run while a pin is set. The target package must exist on WordPress.org, and pinning the version already running is refused because WP Downgrade ignores such a pin. Refused outright while a caller-supplied download URL is enabled, since the pin would then resolve through an archive this plugin did not choose. Requires confirm: true.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -276,13 +276,13 @@ class Set_Core_Pin extends Base_Version_Ability {
 		$relation = Asset_Versions::relation( $version, $running );
 
 		if ( 'older' === $relation ) {
-			$warnings[] = __( 'This pin is older than the version running, so the next core update — including an automatic one — will move this site backwards. Take a backup before applying it.', 'devxpert-mcp' );
+			$warnings[] = __( 'This pin is older than the version running, so the next core update (including an automatic one) will move this site backwards. Take a backup before applying it.', 'devxpert-mcp' );
 		}
 
 		if ( ! Wp_Downgrade_Guard::host_ui_accepts( $version ) ) {
 			$warnings[] = sprintf(
 				/* translators: %s: version */
-				__( 'Stored, and the pin works, but WP Downgrade own settings form would refuse to re-save "%s" — its validation pattern allows only a single digit in the middle segment. Editing that screen by hand will require changing the value.', 'devxpert-mcp' ),
+				__( 'Stored, and the pin works, but WP Downgrade own settings form would refuse to re-save "%s": its validation pattern allows only a single digit in the middle segment. Editing that screen by hand will require changing the value.', 'devxpert-mcp' ),
 				$version
 			);
 		}
@@ -296,11 +296,11 @@ class Set_Core_Pin extends Base_Version_Ability {
 			// The single most important field here. Stated explicitly so no caller can read a
 			// success as "core is now on that version".
 			'core_moved'          => false,
-			'next_step'           => __( 'Core has NOT changed. Run core/update-wp-core with confirm: true to apply the pinned version — it is a downgrade, so it asks for confirmation.', 'devxpert-mcp' ),
+			'next_step'           => __( 'Core has NOT changed. Run core/update-wp-core with confirm: true to apply the pinned version; it is a downgrade, so it asks for confirmation.', 'devxpert-mcp' ),
 			'warnings'            => $warnings,
 			'message'             => sprintf(
 				/* translators: 1: pinned version, 2: running version */
-				__( 'Core is now pinned to %1$s. WordPress %2$s is still running — the pin only changes which package the update offer points at, not the version or response it reports, so nothing has moved yet. Run core/update-wp-core with confirm: true to apply it.', 'devxpert-mcp' ),
+				__( 'Core is now pinned to %1$s. WordPress %2$s is still running: the pin only changes which package the update offer points at, not the version or response it reports, so nothing has moved yet. Run core/update-wp-core with confirm: true to apply it.', 'devxpert-mcp' ),
 				$stored,
 				$running
 			),

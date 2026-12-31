@@ -54,7 +54,7 @@ class Audit_Separator_Discipline extends Base_Audit_Ability {
 				'severity'   => 'low',
 				'message'    => sprintf(
 					/* translators: 1: separator count, 2: section count */
-					__( '%1$d dividers or spacers across %2$d sections — roughly one per section, which is structure doing the work of separators.', 'devxpert-mcp' ),
+					__( '%1$d dividers or spacers across %2$d sections: roughly one per section, which is structure doing the work of separators.', 'devxpert-mcp' ),
 					$separators,
 					$rows
 				),

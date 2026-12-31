@@ -29,7 +29,7 @@ class Get_Key_Metrics extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Report which Key Metrics tiles the current user has chosen for the top of their Site Kit dashboard — things like new visitors, most popular content, or top traffic source — plus whether the row is hidden and who completed Key Metrics setup for the site. The selection is stored per WordPress user, so this describes what the user running this ability sees, not a site-wide setting. Also returns the tile slugs known to this plugin, which is what site-kit/update-key-metrics expects, and flags any chosen slug it does not recognise — usually a tile from a newer Site Kit than this list.', 'devxpert-mcp' );
+		return __( 'Report which Key Metrics tiles the current user has chosen for the top of their Site Kit dashboard (things like new visitors, most popular content, or top traffic source) plus whether the row is hidden and who completed Key Metrics setup for the site. The selection is stored per WordPress user, so this describes what the user running this ability sees, not a site-wide setting. Also returns the tile slugs known to this plugin, which is what site-kit/update-key-metrics expects, and flags any chosen slug it does not recognise: usually a tile from a newer Site Kit than this list.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

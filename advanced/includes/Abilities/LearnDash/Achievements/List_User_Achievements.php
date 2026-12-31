@@ -45,7 +45,7 @@ final class List_User_Achievements extends Ability_Definition {
 					'properties' => array(
 						'user'     => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'per_page' => array(
 							'type'        => 'integer',

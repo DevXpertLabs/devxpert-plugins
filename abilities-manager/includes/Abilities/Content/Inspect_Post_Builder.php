@@ -36,7 +36,7 @@ class Inspect_Post_Builder extends Ability_Definition {
 			'name' => 'content/inspect-post-builder',
 			'args' => array(
 				'label'               => __( 'Inspect Post Builder', 'devxpert-mcp' ),
-				'description'         => __( 'Report which editor or page builder owns a post\'s content — Elementor, the block editor, the classic editor, another page builder, or empty — and whether writing post_content will actually take effect. Run this BEFORE updating the content of any post, page or custom post type. A page builder keeps its layout outside post_content, so an update there can report success while changing nothing a visitor sees and being silently reverted on the next save in the builder; two builders store shortcodes in post_content instead, where a rewrite destroys the layout. Returns the storage location, a three-way verdict on post_content writes, the evidence behind the answer, and what to use instead.', 'devxpert-mcp' ),
+				'description'         => __( 'Report which editor or page builder owns a post\'s content (Elementor, the block editor, the classic editor, another page builder, or empty) and whether writing post_content will actually take effect. Run this BEFORE updating the content of any post, page or custom post type. A page builder keeps its layout outside post_content, so an update there can report success while changing nothing a visitor sees and being silently reverted on the next save in the builder; two builders store shortcodes in post_content instead, where a rewrite destroys the layout. Returns the storage location, a three-way verdict on post_content writes, the evidence behind the answer, and what to use instead.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -111,7 +111,7 @@ class Inspect_Post_Builder extends Ability_Definition {
 		return array(
 			array(
 				'slug'   => 'content/list-posts',
-				'reason' => __( 'To find every post owned by one builder before a bulk edit, pass its ownership meta key — for example meta_key=_elementor_edit_mode for Elementor.', 'devxpert-mcp' ),
+				'reason' => __( 'To find every post owned by one builder before a bulk edit, pass its ownership meta key: for example meta_key=_elementor_edit_mode for Elementor.', 'devxpert-mcp' ),
 			),
 			array(
 				'slug'   => 'blocks/outline-post-blocks',

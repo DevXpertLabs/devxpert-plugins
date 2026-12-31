@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-events-calendar',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — The Events Calendar', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: The Events Calendar', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for The Events Calendar: events, venues, organizers and event categories, read and written through the calendar\'s own data layer so an event\'s dates stay consistent across post meta and its custom tables.', 'devxpert-mcp' ),
 			)
 		);

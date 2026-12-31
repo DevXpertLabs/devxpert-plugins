@@ -29,7 +29,7 @@ final class Purge_Cache extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Purge LiteSpeed\'s cache by target. Targets: all (everything including generated CSS/JS), lscache (the page cache only), object (the object cache), opcache (the PHP opcode cache), css-js (generated assets only), ucss (generated unique CSS only), front-page (the front page only). Not confirm-gated because nothing is lost — but on a large site the next visitor to every page pays the rebuild, so prefer the narrowest target that fixes the problem.',
+			'Purge LiteSpeed\'s cache by target. Targets: all (everything including generated CSS/JS), lscache (the page cache only), object (the object cache), opcache (the PHP opcode cache), css-js (generated assets only), ucss (generated unique CSS only), front-page (the front page only). Not confirm-gated because nothing is lost: but on a large site the next visitor to every page pays the rebuild, so prefer the narrowest target that fixes the problem.',
 			'devxpert-mcp'
 		);
 	}

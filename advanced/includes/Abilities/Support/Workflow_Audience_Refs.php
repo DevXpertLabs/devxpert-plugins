@@ -204,7 +204,7 @@ final class Workflow_Audience_Refs {
 			$id   = $map['names'][ $needle ];
 			$note = sprintf(
 				/* translators: 1: step key, 2: optional " (step x)", 3: "tag"/"list", 4: name, 5: resolved id */
-				__( '%1$s%2$s: resolved %3$s "%4$s" to id %5$d — MailerPress requires the id, not the name.', 'devxpert-mcp' ),
+				__( '%1$s%2$s: resolved %3$s "%4$s" to id %5$d; MailerPress requires the id, not the name.', 'devxpert-mcp' ),
 				$key,
 				$where,
 				$kind,

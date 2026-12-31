@@ -30,7 +30,7 @@ final class Update_Cache_Exclusions extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Add to, remove from, or replace one cache exclusion list. Types: uri, category, tag, cookie, user-agent, role, force-uri (force caching), force-public-uri, private-uri, drop-query-string. The mode parameter — replace, add or remove — means a caller can add one line without first reading the whole list and writing it back, which is how entries get lost.',
+			'Add to, remove from, or replace one cache exclusion list. Types: uri, category, tag, cookie, user-agent, role, force-uri (force caching), force-public-uri, private-uri, drop-query-string. The mode parameter (replace, add or remove) means a caller can add one line without first reading the whole list and writing it back, which is how entries get lost.',
 			'devxpert-mcp'
 		);
 	}
@@ -137,7 +137,7 @@ final class Update_Cache_Exclusions extends Base_LiteSpeed_Ability {
 			'values'  => $merged,
 			'changed' => array() !== $updated,
 			'message' => array() === $updated
-				? __( 'No change — that list already had those values.', 'devxpert-mcp' )
+				? __( 'No change: that list already had those values.', 'devxpert-mcp' )
 				: sprintf(
 					/* translators: 1: exclusion type, 2: number of entries */
 					__( 'Updated the "%1$s" list; it now has %2$d entr(y/ies).', 'devxpert-mcp' ),

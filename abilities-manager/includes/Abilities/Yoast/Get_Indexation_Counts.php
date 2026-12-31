@@ -29,7 +29,7 @@ final class Get_Indexation_Counts extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'How many indexables exist per object type — posts, terms, users, archives and system pages. Read this alongside the real content counts to see what has not been indexed yet.',
+			'How many indexables exist per object type: posts, terms, users, archives and system pages. Read this alongside the real content counts to see what has not been indexed yet.',
 			'devxpert-mcp'
 		);
 	}

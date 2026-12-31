@@ -156,7 +156,7 @@ final class Consent_Guard {
 			'consent_account_not_connected',
 			sprintf(
 				/* translators: 1: what needs the account, 2: admin URL. */
-				__( '%1$s is produced by the consent service and is only available once this site is linked to a consent account. Linking authorises an external account, so it has to be done by a person: open %2$s and use the Connect button, then tell me once it is done and I will try again. Everything else in this toolset — the cookie list, the categories and the banner — works without it.', 'devxpert-mcp' ),
+				__( '%1$s is produced by the consent service and is only available once this site is linked to a consent account. Linking authorises an external account, so it has to be done by a person: open %2$s and use the Connect button, then tell me once it is done and I will try again. Everything else in this toolset (the cookie list, the categories and the banner) works without it.', 'devxpert-mcp' ),
 				$subject,
 				self::connect_url()
 			),

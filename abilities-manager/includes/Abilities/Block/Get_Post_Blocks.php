@@ -115,7 +115,7 @@ class Get_Post_Blocks extends Ability_Definition {
 		return array(
 			array(
 				'slug'   => 'blocks/outline-post-blocks',
-				'reason' => __( 'If you only need block paths, types, and short previews, this returns kilobytes even for pages that get-post-blocks would return as hundreds — same path convention, so the returned paths are drop-in usable with add-block / update-post-block / remove-block.', 'devxpert-mcp' ),
+				'reason' => __( 'If you only need block paths, types, and short previews, this returns kilobytes even for pages that get-post-blocks would return as hundreds: same path convention, so the returned paths are drop-in usable with add-block / update-post-block / remove-block.', 'devxpert-mcp' ),
 				'saves'  => __( '~28K tokens on a 97 KB page', 'devxpert-mcp' ),
 			),
 		);

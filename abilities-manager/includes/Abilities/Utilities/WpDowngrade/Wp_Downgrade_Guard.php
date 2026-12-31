@@ -105,7 +105,7 @@ final class Wp_Downgrade_Guard {
 			'success'        => false,
 			'active'         => false,
 			'blocked_reason' => 'wp_downgrade_not_active',
-			'message'        => __( 'WP Downgrade is not active on this site, so there is nothing holding a core version. Install and activate wordpress.org/plugins/wp-downgrade/ to pin WordPress core to a chosen version. Note that core/rollback-wp-core can already move core down once without it — the difference is that a pin survives later update checks.', 'devxpert-mcp' ),
+			'message'        => __( 'WP Downgrade is not active on this site, so there is nothing holding a core version. Install and activate wordpress.org/plugins/wp-downgrade/ to pin WordPress core to a chosen version. Note that core/rollback-wp-core can already move core down once without it: the difference is that a pin survives later update checks.', 'devxpert-mcp' ),
 		);
 	}
 

@@ -242,7 +242,7 @@ final class Order_Repository {
 			'amount'         => (string) $refund->get_amount(),
 			'restocked'      => ! empty( $fields['restock_items'] ),
 			'order'          => self::shape( $fresh ),
-			'note'           => __( 'The refund is recorded against the order in WooCommerce. It does NOT return money through the payment provider — that has to be done in the provider\'s own dashboard, or by a gateway that supports it.', 'devxpert-mcp' ),
+			'note'           => __( 'The refund is recorded against the order in WooCommerce. It does NOT return money through the payment provider: that has to be done in the provider\'s own dashboard, or by a gateway that supports it.', 'devxpert-mcp' ),
 		);
 	}
 }

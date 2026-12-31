@@ -35,7 +35,7 @@ class Get_Redirection_Stats extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return redirection counts by status — active, inactive, trashed — alongside hit statistics. Use this to size a cleanup before listing: a large trashed count means rank-math/delete-trashed-redirections has work to do, and zero-hit rules are candidates for removal.', 'devxpert-mcp' );
+		return __( 'Return redirection counts by status (active, inactive, trashed) alongside hit statistics. Use this to size a cleanup before listing: a large trashed count means rank-math/delete-trashed-redirections has work to do, and zero-hit rules are candidates for removal.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

@@ -34,7 +34,7 @@ final class Get_Listing extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/get-listing',
 			'args'           => array(
 				'label'               => __( 'Get a GeoDirectory listing', 'devxpert-mcp' ),
-				'description'         => __( 'Fetch one listing by id, including every custom field its listing type defines — address and coordinates, business hours, categories and tags, rating, and any site-defined fields. Pass context "edit" to also return fields marked for-admin-use, which the default view context omits.', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch one listing by id, including every custom field its listing type defines: address and coordinates, business hours, categories and tags, rating, and any site-defined fields. Pass context "edit" to also return fields marked for-admin-use, which the default view context omits.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

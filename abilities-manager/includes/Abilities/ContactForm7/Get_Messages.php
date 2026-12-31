@@ -28,7 +28,7 @@ class Get_Messages extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return a form\'s validation and status messages — what a visitor sees on success, on failure, when a required field is empty and so on. Each entry shows the current text next to Contact Form 7\'s default, so it is obvious which have been customised.', 'devxpert-mcp' );
+		return __( 'Return a form\'s validation and status messages: what a visitor sees on success, on failure, when a required field is empty and so on. Each entry shows the current text next to Contact Form 7\'s default, so it is obvious which have been customised.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

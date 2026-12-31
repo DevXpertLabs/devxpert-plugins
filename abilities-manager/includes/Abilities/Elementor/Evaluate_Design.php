@@ -27,7 +27,7 @@ class Evaluate_Design extends Ability_Definition {
 			'name' => 'elementor/evaluate-design',
 			'args' => array(
 				'label'               => __( 'Evaluate Elementor Design', 'devxpert-mcp' ),
-				'description'         => __( 'Aggregate report across every registered Elementor design audit — score + findings + recommendations.', 'devxpert-mcp' ),
+				'description'         => __( 'Aggregate report across every registered Elementor design audit: score + findings + recommendations.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool { return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' ); },
@@ -96,7 +96,7 @@ class Evaluate_Design extends Ability_Definition {
 			return array_merge(
 				array(
 					'success' => true,
-					'message' => __( 'No Elementor design audits are registered on this site, so nothing was evaluated. This is not a clean result — no check ran. See issue #243.', 'devxpert-mcp' ),
+					'message' => __( 'No Elementor design audits are registered on this site, so nothing was evaluated. This is not a clean result: no check ran. See issue #243.', 'devxpert-mcp' ),
 				),
 				$report
 			);

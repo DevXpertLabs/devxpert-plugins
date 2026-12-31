@@ -42,7 +42,7 @@ final class Manage_Activity extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-activity',
 			'args'           => array(
 				'label'               => __( 'Post or edit an activity update', 'devxpert-mcp' ),
-				'description'         => __( 'Posts a new activity update or edits an existing one. Set privacy deliberately: an item carries its own privacy independent of where it was posted, so an update in a private group can still be public, and once posted it has already reached the feeds. Pass group_id to post into a group. Editing is time-limited on most sites — BuddyBoss enforces an edit window from the post time — and a refusal for that reason is reported as such rather than as a generic failure. Use act-on-activity to favourite or spam an item, and delete-activity to remove one.', 'devxpert-mcp' ),
+				'description'         => __( 'Posts a new activity update or edits an existing one. Set privacy deliberately: an item carries its own privacy independent of where it was posted, so an update in a private group can still be public, and once posted it has already reached the feeds. Pass group_id to post into a group. Editing is time-limited on most sites (BuddyBoss enforces an edit window from the post time) and a refusal for that reason is reported as such rather than as a generic failure. Use act-on-activity to favourite or spam an item, and delete-activity to remove one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -76,7 +76,7 @@ final class Manage_Activity extends Ability_Definition {
 						'privacy'     => array(
 							'type'        => 'string',
 							'enum'        => array( 'public', 'loggedin', 'onlyme', 'friends' ),
-							'description' => 'Who can see the item. Independent of the group it is posted in — set it deliberately.',
+							'description' => 'Who can see the item. Independent of the group it is posted in: set it deliberately.',
 						),
 						'type'        => array(
 							'type'        => 'string',
@@ -165,7 +165,7 @@ final class Manage_Activity extends Ability_Definition {
 
 				if ( empty( $params ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'Nothing to update — pass content or privacy.', 'devxpert-mcp' ),
+						__( 'Nothing to update: pass content or privacy.', 'devxpert-mcp' ),
 						'devxpert_nothing_to_update'
 					);
 				}

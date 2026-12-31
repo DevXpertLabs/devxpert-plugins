@@ -267,7 +267,7 @@ class Block_QA_Rules {
 						'severity' => 'notice',
 						'code'     => 'noninteractive_control_affordance_risk',
 						'path'     => $path,
-						'message'  => 'Proof row contains buttons with no destination URL — appears clickable but is inert.',
+						'message'  => 'Proof row contains buttons with no destination URL: appears clickable but is inert.',
 					);
 				}
 			}

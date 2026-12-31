@@ -104,7 +104,7 @@ final class Server extends Host_Mcp_Server {
 	protected function instructions(): string {
 		return sprintf(
 			/* translators: 1: the site guide's ability name, 2: the site toolset's ability name. */
-			__( 'This site also exposes the rest of WordPress, beyond the Elementor editor, through two tools added by Devxpert Abilities Manager. Call %1$s first for what is here and how to reach it. Then %2$s: it takes action=discover with no arguments to return a short menu of areas — content, media, database, files, cron, users, updates and every installed plugin\'s capability — then discover again with area=<area> to list one area, action=info to read an ability\'s parameters, and action=execute to run it. Use the elementor-* tools for editor work and these two for everything else.', 'devxpert-mcp' ),
+			__( 'This site also exposes the rest of WordPress, beyond the Elementor editor, through two tools added by Devxpert Abilities Manager. Call %1$s first for what is here and how to reach it. Then %2$s: it takes action=discover with no arguments to return a short menu of areas (content, media, database, files, cron, users, updates and every installed plugin\'s capability) then discover again with area=<area> to list one area, action=info to read an ability\'s parameters, and action=execute to run it. Use the elementor-* tools for editor work and these two for everything else.', 'devxpert-mcp' ),
 			Site_Guide::SLUG,
 			Site_Toolset::SLUG
 		);

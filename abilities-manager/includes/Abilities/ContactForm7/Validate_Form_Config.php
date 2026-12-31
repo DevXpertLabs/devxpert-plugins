@@ -28,7 +28,7 @@ class Validate_Form_Config extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Run Contact Form 7\'s own configuration validator against a form and return what it finds, grouped by the property at fault — an unsafe email sender, a mail tag in the wrong place, an attachment path that does not exist. Run this after editing a form: it is the difference between "the form saved" and "the form works".', 'devxpert-mcp' );
+		return __( 'Run Contact Form 7\'s own configuration validator against a form and return what it finds, grouped by the property at fault: an unsafe email sender, a mail tag in the wrong place, an attachment path that does not exist. Run this after editing a form: it is the difference between "the form saved" and "the form works".', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

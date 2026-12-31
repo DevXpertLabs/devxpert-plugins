@@ -38,7 +38,7 @@ final class Get_Account_Settings extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-account-settings',
 			'args'           => array(
 				'label'               => __( 'Read a member\'s account and notification preferences', 'devxpert-mcp' ),
-				'description'         => __( 'Returns a member\'s own settings — notification preferences, profile visibility and messaging rules. Useful for answering "why is this person not receiving notifications" without guessing. Read-only on purpose: these are choices a member made about their own privacy and email, and changing them through an API would override a stated preference silently. If they need changing, the member should change them.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a member\'s own settings: notification preferences, profile visibility and messaging rules. Useful for answering "why is this person not receiving notifications" without guessing. Read-only on purpose: these are choices a member made about their own privacy and email, and changing them through an API would override a stated preference silently. If they need changing, the member should change them.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

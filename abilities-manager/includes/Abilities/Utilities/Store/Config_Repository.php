@@ -413,7 +413,7 @@ final class Config_Repository {
 					),
 				)
 				: array(),
-			'note'           => __( 'A customer whose address matches no zone is offered the methods on "rest of the world" — which is often empty, and is the usual reason a customer reports being unable to check out.', 'devxpert-mcp' ),
+			'note'           => __( 'A customer whose address matches no zone is offered the methods on "rest of the world": which is often empty, and is the usual reason a customer reports being unable to check out.', 'devxpert-mcp' ),
 		);
 	}
 

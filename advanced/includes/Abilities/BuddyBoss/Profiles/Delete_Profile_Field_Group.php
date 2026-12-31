@@ -43,7 +43,7 @@ final class Delete_Profile_Field_Group extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-profile-field-group',
 			'args'           => array(
 				'label'               => __( 'Delete a profile field group and every field in it', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a profile field group together with every field inside it, and every member\'s answer to every one of those fields. This is a much larger operation than delete-profile-field, which is why it asks a different question: confirm_field_count must equal the number of fields in the group, and confirm_name must match its name. The primary field group cannot be deleted — it holds the member name that every profile on the site depends on. Call list-profile-fields first to see what the group contains.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a profile field group together with every field inside it, and every member\'s answer to every one of those fields. This is a much larger operation than delete-profile-field, which is why it asks a different question: confirm_field_count must equal the number of fields in the group, and confirm_name must match its name. The primary field group cannot be deleted: it holds the member name that every profile on the site depends on. Call list-profile-fields first to see what the group contains.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

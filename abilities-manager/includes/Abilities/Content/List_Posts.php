@@ -31,7 +31,7 @@ class List_Posts extends Ability_Definition {
 			'name' => 'content/list-posts',
 			'args' => array(
 				'label'               => __( 'Get Posts', 'devxpert-mcp' ),
-				'description'         => __( 'List posts of any post type via WP_Query — supports search, pagination, status filter, ordering, and a simple meta key/value filter. Returns every post field including the full post_content by default; pass fields: "summary" to get just titles, dates, slugs and content_bytes, which is far cheaper when browsing. Read one post in full with content/get-post.', 'devxpert-mcp' ),
+				'description'         => __( 'List posts of any post type via WP_Query: supports search, pagination, status filter, ordering, and a simple meta key/value filter. Returns every post field including the full post_content by default; pass fields: "summary" to get just titles, dates, slugs and content_bytes, which is far cheaper when browsing. Read one post in full with content/get-post.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -122,7 +122,7 @@ class List_Posts extends Ability_Definition {
 		return array(
 			array(
 				'slug'   => 'content/list-posts',
-				'reason' => __( 'Browsing to find something? Call this with fields: "summary" — it returns titles, dates, slugs and content_bytes instead of every field including the whole post_content.', 'devxpert-mcp' ),
+				'reason' => __( 'Browsing to find something? Call this with fields: "summary"; it returns titles, dates, slugs and content_bytes instead of every field including the whole post_content.', 'devxpert-mcp' ),
 				'saves'  => __( '~39x fewer tokens when browsing (171 KB -> 4 KB measured on 10 posts)', 'devxpert-mcp' ),
 			),
 			array(

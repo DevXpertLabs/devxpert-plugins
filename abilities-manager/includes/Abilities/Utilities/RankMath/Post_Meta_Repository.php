@@ -178,7 +178,7 @@ final class Post_Meta_Repository {
 		if ( array_key_exists( 'robots', $fields ) ) {
 			$robots = $fields['robots'];
 			if ( ! is_array( $robots ) ) {
-				return new WP_Error( 'invalid_input', __( '"robots" must be a list of directives, not a string — Rank Math stores it as an array.', 'devxpert-mcp' ) );
+				return new WP_Error( 'invalid_input', __( '"robots" must be a list of directives, not a string: Rank Math stores it as an array.', 'devxpert-mcp' ) );
 			}
 			$clean = array();
 			foreach ( $robots as $directive ) {
@@ -438,7 +438,7 @@ final class Post_Meta_Repository {
 				'invalid_input',
 				sprintf(
 					/* translators: 1: term id, 2: post id, 3: taxonomy name */
-					__( 'Term %1$d is not assigned to post %2$d in taxonomy "%3$s". Assign it first — Rank Math ignores a primary term the post does not have.', 'devxpert-mcp' ),
+					__( 'Term %1$d is not assigned to post %2$d in taxonomy "%3$s". Assign it first: Rank Math ignores a primary term the post does not have.', 'devxpert-mcp' ),
 					$term_id,
 					$post_id,
 					$taxonomy

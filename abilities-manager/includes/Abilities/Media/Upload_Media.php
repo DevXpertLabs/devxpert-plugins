@@ -35,7 +35,7 @@ class Upload_Media extends Ability_Definition {
 			'name' => 'media/upload-media',
 			'args' => array(
 				'label'               => __( 'Upload Media', 'devxpert-mcp' ),
-				'description'         => __( "Sideload an attachment into the Media Library via media_handle_sideload(). Pass ONE of: \"url\" (remote HTTP(S) fetch), \"path\" (existing file relative to ABSPATH), or \"data\" (base64 bytes — supply \"filename\" or \"mime_type\" for a valid extension). Optionally attach to a post via \"post_id\".\n\nChunked \"data\" (for payloads too large for one tool call): pair \"data\" with a \"chunk\" object. Recipe:\n  1. Pick session_id matching [A-Za-z0-9_-]{8,64}.\n  2. base64-encode the file; split into pieces of ≤ 8 MB of base64 text each (~6 MB decoded). Total session ≤ 64 MB base64.\n  3. For k = 0..N-1, call upload-media with data=<piece_k> and chunk={session_id, index:k, is_final:(k == N-1)}.\n  4. Chunks MUST arrive in strict sequential order — out-of-order discards the session.\n  5. Pass filename / mime_type / post_id / title / alt_text / description / caption on the FINAL call only — mid-stream calls ignore them.\n\nNon-final responses: {success:true, session_id, chunk_received, bytes_staged}. Final response: {success:true, id, media}.", 'devxpert-mcp' ),
+				'description'         => __( "Sideload an attachment into the Media Library via media_handle_sideload(). Pass ONE of: \"url\" (remote HTTP(S) fetch), \"path\" (existing file relative to ABSPATH), or \"data\" (base64 bytes; supply \"filename\" or \"mime_type\" for a valid extension). Optionally attach to a post via \"post_id\".\n\nChunked \"data\" (for payloads too large for one tool call): pair \"data\" with a \"chunk\" object. Recipe:\n  1. Pick session_id matching [A-Za-z0-9_-]{8,64}.\n  2. base64-encode the file; split into pieces of ≤ 8 MB of base64 text each (~6 MB decoded). Total session ≤ 64 MB base64.\n  3. For k = 0..N-1, call upload-media with data=<piece_k> and chunk={session_id, index:k, is_final:(k == N-1)}.\n  4. Chunks MUST arrive in strict sequential order: out-of-order discards the session.\n  5. Pass filename / mime_type / post_id / title / alt_text / description / caption on the FINAL call only: mid-stream calls ignore them.\n\nNon-final responses: {success:true, session_id, chunk_received, bytes_staged}. Final response: {success:true, id, media}.", 'devxpert-mcp' ),
 				'category'            => 'devxpert-media',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -59,7 +59,7 @@ class Upload_Media extends Ability_Definition {
 						),
 						'chunk'       => array(
 							'type'                 => 'object',
-							'description'          => __( 'Optional multi-part upload marker paired with "data". Send successive chunks under the same "session_id" with 0-based sequential "index". The final call must set "is_final":true — that call also carries the ability-level "filename"/"mime_type"/"post_id"/"title"/etc. and triggers the sideload.', 'devxpert-mcp' ),
+							'description'          => __( 'Optional multi-part upload marker paired with "data". Send successive chunks under the same "session_id" with 0-based sequential "index". The final call must set "is_final":true; that call also carries the ability-level "filename"/"mime_type"/"post_id"/"title"/etc. and triggers the sideload.', 'devxpert-mcp' ),
 							'properties'           => array(
 								'session_id' => array(
 									'type'        => 'string',
@@ -510,7 +510,7 @@ class Upload_Media extends Ability_Definition {
 			$ext,
 			$this->guess_mime_for_ext( $ext )
 		);
-		$hint_admin = __( 'Or add it manually under Settings → Devxpert → Core → Upload Media Abilities and try again. This extra allowlist only applies to uploads made through the upload-media ability — regular Media Library uploads via wp-admin are unaffected.', 'devxpert-mcp' );
+		$hint_admin = __( 'Or add it manually under Settings → Devxpert → Core → Upload Media Abilities and try again. This extra allowlist only applies to uploads made through the upload-media ability: regular Media Library uploads via wp-admin are unaffected.', 'devxpert-mcp' );
 
 		return sprintf(
 			/* translators: 1: file extension the caller tried, 2: comma-separated list of allowed extensions, 3: ability-hint sentence, 4: admin-hint sentence */
@@ -602,7 +602,7 @@ class Upload_Media extends Ability_Definition {
 					'success' => false,
 					'message' => sprintf(
 						/* translators: 1: expected index, 2: received index */
-						__( 'Chunk received out of order (expected index %1$d, got %2$d). The session has been discarded — start over from index 0.', 'devxpert-mcp' ),
+						__( 'Chunk received out of order (expected index %1$d, got %2$d). The session has been discarded: start over from index 0.', 'devxpert-mcp' ),
 						$expected_index,
 						$index
 					),
@@ -759,7 +759,7 @@ class Upload_Media extends Ability_Definition {
 						'success' => false,
 						'message' => sprintf(
 							/* translators: 1: declared total, 2: received count */
-							__( 'Final chunk arrived with index=%2$d but "chunk.total"=%1$d — session discarded.', 'devxpert-mcp' ),
+							__( 'Final chunk arrived with index=%2$d but "chunk.total"=%1$d: session discarded.', 'devxpert-mcp' ),
 							$expected_total,
 							$index
 						),

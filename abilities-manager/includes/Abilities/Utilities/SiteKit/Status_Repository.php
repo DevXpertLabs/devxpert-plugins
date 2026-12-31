@@ -97,7 +97,7 @@ final class Status_Repository {
 			return __( 'Site Kit is set up, but the WordPress user running this ability has not connected their own Google account. Site Kit stores one token per user, so this user must connect before any Google data can be read.', 'devxpert-mcp' );
 		}
 		if ( array() === $status['connected_modules'] ) {
-			return __( 'This user is connected to Google, but no Site Kit module is connected yet — so there is nothing to report on. Connect Search Console or Analytics at Site Kit → Settings.', 'devxpert-mcp' );
+			return __( 'This user is connected to Google, but no Site Kit module is connected yet: so there is nothing to report on. Connect Search Console or Analytics at Site Kit → Settings.', 'devxpert-mcp' );
 		}
 
 		return __( 'Site Kit is connected and ready. Read search data with site-kit/get-search-analytics and traffic with site-kit/get-analytics-report.', 'devxpert-mcp' );

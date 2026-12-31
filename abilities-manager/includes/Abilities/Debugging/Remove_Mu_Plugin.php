@@ -37,7 +37,7 @@ class Remove_Mu_Plugin extends Ability_Definition {
 			'name' => 'devxpert/conflict-test-remove-mu-plugin',
 			'args' => array(
 				'label'               => __( 'Remove Conflict-Test Mu-Plugin', 'devxpert-mcp' ),
-				'description'         => __( 'Deletes the mu-plugin that reads the conflict-test override map. When also_clear_overrides is true, also deletes the JSON overrides file. Idempotent — an already-absent mu-plugin returns success.', 'devxpert-mcp' ),
+				'description'         => __( 'Deletes the mu-plugin that reads the conflict-test override map. When also_clear_overrides is true, also deletes the JSON overrides file. Idempotent: an already-absent mu-plugin returns success.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-debugging',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

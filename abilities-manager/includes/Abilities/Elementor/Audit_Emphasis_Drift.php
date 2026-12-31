@@ -75,7 +75,7 @@ class Audit_Emphasis_Drift extends Base_Audit_Ability {
 		return array(
 			'findings'        => $findings,
 			'recommendations' => array() === $findings ? array() : array(
-				array( 'suggestion' => __( 'Let one section be clearly the largest — more space, fewer competing elements — so the page has somewhere to start.', 'devxpert-mcp' ) ),
+				array( 'suggestion' => __( 'Let one section be clearly the largest (more space, fewer competing elements) so the page has somewhere to start.', 'devxpert-mcp' ) ),
 			),
 			'score'           => array() === $findings ? 100 : 70,
 			'extras'          => array( 'section_weights' => $weights, 'mean_weight' => round( $mean, 2 ) ),

@@ -114,7 +114,7 @@ final class Delete_Listing extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: listing id */
-						__( 'Guardrail lookup failed — no post with id %d exists. Delete aborted.', 'devxpert-mcp' ),
+						__( 'Guardrail lookup failed: no post with id %d exists. Delete aborted.', 'devxpert-mcp' ),
 						$id
 					),
 					'error_code' => 'geodirectory_delete_guardrail_lookup_failed',

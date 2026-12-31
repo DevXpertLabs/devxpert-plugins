@@ -50,7 +50,7 @@ final class Delete_Contact extends Ability_Definition {
 						'confirm_email' => array(
 							'type'        => 'string',
 							'format'      => 'email',
-							'description' => 'The contact\'s CURRENT email address. Must match exactly (case-insensitive). Guardrail — if the caller only knows the id but not the email, they should call get-contact-by-email first to confirm identity.',
+							'description' => 'The contact\'s CURRENT email address. Must match exactly (case-insensitive). Guardrail: if the caller only knows the id but not the email, they should call get-contact-by-email first to confirm identity.',
 						),
 					),
 				),
@@ -105,7 +105,7 @@ final class Delete_Contact extends Ability_Definition {
 		if ( empty( $check['success'] ) ) {
 			return array(
 				'success'    => false,
-				'message'    => __( 'Guardrail lookup failed — could not verify contact identity before delete.', 'devxpert-mcp' ),
+				'message'    => __( 'Guardrail lookup failed: could not verify contact identity before delete.', 'devxpert-mcp' ),
 				'error_code' => 'delete_guardrail_lookup_failed',
 			);
 		}

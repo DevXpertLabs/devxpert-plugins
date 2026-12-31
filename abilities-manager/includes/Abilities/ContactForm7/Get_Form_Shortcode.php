@@ -28,7 +28,7 @@ class Get_Form_Shortcode extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return the shortcode that embeds a form, ready to insert into a post or page. Contact Form 7 forms do not render on their own — the shortcode is how one reaches a visitor, so this is the last step after creating a form.', 'devxpert-mcp' );
+		return __( 'Return the shortcode that embeds a form, ready to insert into a post or page. Contact Form 7 forms do not render on their own: the shortcode is how one reaches a visitor, so this is the last step after creating a form.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

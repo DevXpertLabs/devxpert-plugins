@@ -58,7 +58,7 @@ final class Query_Activity extends Ability_Definition {
 						'users'           => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => array( 'string', 'integer' ) ),
-							'description' => 'Restrict to these learners — ids, logins or email addresses.',
+							'description' => 'Restrict to these learners: ids, logins or email addresses.',
 						),
 						'group_ids'       => array(
 							'type'        => 'array',

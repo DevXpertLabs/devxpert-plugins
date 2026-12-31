@@ -35,7 +35,7 @@ final class Delete_Group extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-group',
 			'args'           => array(
 				'label'               => __( 'Delete a LearnDash group (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete or trash a group. DESTRUCTIVE. Requires confirm_title to exactly match the group\'s current title. Every member loses the course access this group was granting them, which for a learner with no other enrolment means losing the course entirely — the response reports how many members and courses were affected. Their progress is not deleted. Prefer force=false, which trashes the group and is reversible.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete or trash a group. DESTRUCTIVE. Requires confirm_title to exactly match the group\'s current title. Every member loses the course access this group was granting them, which for a learner with no other enrolment means losing the course entirely: the response reports how many members and courses were affected. Their progress is not deleted. Prefer force=false, which trashes the group and is reversible.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

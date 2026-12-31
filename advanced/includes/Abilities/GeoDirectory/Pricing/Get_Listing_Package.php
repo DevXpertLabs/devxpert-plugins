@@ -252,7 +252,7 @@ final class Get_Listing_Package extends Ability_Definition {
 			'blocked_fields' => $blocked,
 			'note'           => empty( $blocked )
 				? __( 'No fields are excluded by this package.', 'devxpert-mcp' )
-				: __( 'Writes to blocked_fields are silently dropped rather than rejected — omit them from create-listing / update-listing.', 'devxpert-mcp' ),
+				: __( 'Writes to blocked_fields are silently dropped rather than rejected: omit them from create-listing / update-listing.', 'devxpert-mcp' ),
 		);
 	}
 }

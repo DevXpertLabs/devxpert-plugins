@@ -31,7 +31,7 @@ final class Create_Segment extends Ability_Definition {
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/create-segment',
 			'args'           => array(
 				'label'               => __( 'Create a MailerPress Pro segment', 'devxpert-mcp' ),
-				'description'         => __( 'Create a new segment. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}` — MailerPress\'s runtime evaluator (`contactBySegment`) rejects any other shape with `invalid_conditions`. Consult list-segment-condition-metadata first for the valid `type` / `operator` values per condition.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new segment. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}`: MailerPress\'s runtime evaluator (`contactBySegment`) rejects any other shape with `invalid_conditions`. Consult list-segment-condition-metadata first for the valid `type` / `operator` values per condition.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -42,7 +42,7 @@ final class Create_Segment extends Ability_Definition {
 					'required'   => array( 'name', 'conditions' ),
 					'properties' => array(
 						'name' => array( 'type' => 'string', 'minLength' => 1, 'maxLength' => 200, 'description' => 'Segment display name. Case-insensitive uniqueness enforced by MailerPress.' ),
-						'conditions' => array( 'type' => 'object', 'description' => 'Object of shape `{operator: "AND"|"OR", conditions: [{type, operator, value}, ...]}`. Sent verbatim to MailerPress and read back by its runtime evaluator — the wrapper object is required, not a bare array.' ),
+						'conditions' => array( 'type' => 'object', 'description' => 'Object of shape `{operator: "AND"|"OR", conditions: [{type, operator, value}, ...]}`. Sent verbatim to MailerPress and read back by its runtime evaluator: the wrapper object is required, not a bare array.' ),
 					),
 				),
 				'output_schema'       => array(

@@ -54,7 +54,7 @@ class Get_Object_Settings extends Base_Aioseo_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Read the global All in One SEO search-appearance settings for one post type, taxonomy or archive: the title and meta description templates every object of that kind inherits, its default schema and article type, and its robots directives — each with its field id, type, default and current value. This is the template layer, not a single post\'s override; for one post use AIOSEO\'s own aioseo-posts/seo-data-get. Omit object to list the post types and taxonomies AIOSEO holds settings for.', 'devxpert-mcp' );
+		return __( 'Read the global All in One SEO search-appearance settings for one post type, taxonomy or archive: the title and meta description templates every object of that kind inherits, its default schema and article type, and its robots directives; each with its field id, type, default and current value. This is the template layer, not a single post\'s override; for one post use AIOSEO\'s own aioseo-posts/seo-data-get. Omit object to list the post types and taxonomies AIOSEO holds settings for.', 'devxpert-mcp' );
 	}
 
 	/**

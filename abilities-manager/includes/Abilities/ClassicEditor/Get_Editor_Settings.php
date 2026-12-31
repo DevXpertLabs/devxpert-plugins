@@ -29,7 +29,7 @@ final class Get_Editor_Settings extends Base_Classic_Editor_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The editor configuration in effect right now, and which layer decided it: the site default, whether users may choose for themselves, the raw stored values, the current user\'s preference, and on multisite whether the network has locked per-site settings. Read this rather than the options directly — the stored value and the effective value are different things here, and a site that has never saved these settings has no stored value at all while still behaving as classic.',
+			'The editor configuration in effect right now, and which layer decided it: the site default, whether users may choose for themselves, the raw stored values, the current user\'s preference, and on multisite whether the network has locked per-site settings. Read this rather than the options directly: the stored value and the effective value are different things here, and a site that has never saved these settings has no stored value at all while still behaving as classic.',
 			'devxpert-mcp'
 		);
 	}
@@ -70,7 +70,7 @@ final class Get_Editor_Settings extends Base_Classic_Editor_Ability {
 		return array(
 			array(
 				'slug'   => 'editor/get-post-editor',
-				'reason' => __( 'The site default is not the answer for any particular post — a remembered choice or the post\'s own content can override it.', 'devxpert-mcp' ),
+				'reason' => __( 'The site default is not the answer for any particular post: a remembered choice or the post\'s own content can override it.', 'devxpert-mcp' ),
 			),
 			array(
 				'slug'   => 'users/get-user',

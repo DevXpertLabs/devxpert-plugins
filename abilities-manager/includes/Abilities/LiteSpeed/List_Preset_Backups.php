@@ -29,7 +29,7 @@ final class List_Preset_Backups extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every configuration backup LiteSpeed took automatically before a preset was applied, newest first, each with the timestamp that litespeed/restore-preset-backup takes. This is the recovery path for litespeed/apply-preset — read it before applying a preset so you know what you can roll back to.',
+			'Every configuration backup LiteSpeed took automatically before a preset was applied, newest first, each with the timestamp that litespeed/restore-preset-backup takes. This is the recovery path for litespeed/apply-preset: read it before applying a preset so you know what you can roll back to.',
 			'devxpert-mcp'
 		);
 	}
@@ -73,7 +73,7 @@ final class List_Preset_Backups extends Base_LiteSpeed_Ability {
 			'backups' => $rows,
 			'count'   => count( $rows ),
 			'message' => array() === $rows
-				? __( 'No preset backups yet — one is taken automatically the first time a preset is applied.', 'devxpert-mcp' )
+				? __( 'No preset backups yet: one is taken automatically the first time a preset is applied.', 'devxpert-mcp' )
 				: sprintf(
 					/* translators: %d: number of backups */
 					_n( '%d backup.', '%d backups.', count( $rows ), 'devxpert-mcp' ),

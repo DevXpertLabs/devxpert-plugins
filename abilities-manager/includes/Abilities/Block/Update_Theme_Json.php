@@ -137,7 +137,7 @@ class Update_Theme_Json extends Ability_Definition {
 			$dir = Global_Styles_File::get_child_theme_dir();
 			if ( null === $dir ) {
 				$dir        = Global_Styles_File::get_parent_theme_dir();
-				$warnings[] = __( 'No child theme is active — writing to the parent theme. Updates will be lost when the theme is upgraded. Create a child theme to manage theme.json safely.', 'devxpert-mcp' );
+				$warnings[] = __( 'No child theme is active: writing to the parent theme. Updates will be lost when the theme is upgraded. Create a child theme to manage theme.json safely.', 'devxpert-mcp' );
 			}
 		}
 

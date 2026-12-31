@@ -43,7 +43,7 @@ final class Get_Campaign_Send_Html extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-campaign-send-html',
 			'args'           => array(
 				'label'               => __( 'Get a MailerPress campaign\'s compiled send HTML', 'devxpert-mcp' ),
-				'description'         => __( 'Returns the exact HTML this campaign would send right now — the compiled artifact, not the block-tree JSON that get-campaign returns. The two are stored separately and can disagree: the block tree is what the editor shows, the compiled HTML is what recipients receive. Use this to verify a campaign is actually current before trusting it, especially after any programmatic edit.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the exact HTML this campaign would send right now: the compiled artifact, not the block-tree JSON that get-campaign returns. The two are stored separately and can disagree: the block tree is what the editor shows, the compiled HTML is what recipients receive. Use this to verify a campaign is actually current before trusting it, especially after any programmatic edit.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

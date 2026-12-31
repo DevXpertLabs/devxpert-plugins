@@ -31,7 +31,7 @@ final class Get_Attendee_Summary extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'How many people are coming, how many have checked in, and the breakdown per ticket. No names, no emails, no identifying data of any kind — this is the ability to reach for when the question is about numbers, which it usually is.',
+			'How many people are coming, how many have checked in, and the breakdown per ticket. No names, no emails, no identifying data of any kind: this is the ability to reach for when the question is about numbers, which it usually is.',
 			'devxpert-mcp'
 		);
 	}

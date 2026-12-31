@@ -31,7 +31,7 @@ final class Add_Acf_Repeater_Row extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Append one row to a repeater or flexible-content field, or insert it at a 1-based position. Saves the read-modify-write of the whole array that adding a row would otherwise need: three round trips become one call, and a downstream diff stays readable. Note ACF has no positional-insert API — appending is a single targeted write, while inserting rewrites the array server-side, so append when order does not matter. Requires ACF PRO.',
+			'Append one row to a repeater or flexible-content field, or insert it at a 1-based position. Saves the read-modify-write of the whole array that adding a row would otherwise need: three round trips become one call, and a downstream diff stays readable. Note ACF has no positional-insert API: appending is a single targeted write, while inserting rewrites the array server-side, so append when order does not matter. Requires ACF PRO.',
 			'devxpert-mcp'
 		);
 	}

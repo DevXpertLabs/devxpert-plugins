@@ -41,7 +41,7 @@ final class Mark_Step_Complete extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/mark-step-complete',
 			'args'           => array(
 				'label'               => __( 'Mark a LearnDash step complete for a learner', 'devxpert-mcp' ),
-				'description'         => __( 'Mark one lesson, topic or quiz complete for a learner. Every requirement LearnDash normally enforces still applies — prerequisites, required quizzes, assignment approval and video progression — so if the step is not legitimately completable yet, this reports completed=false rather than silently doing nothing. Use force-complete-step to override those rules. Pass dry_run=true to recompute progress and see the outcome without writing anything.', 'devxpert-mcp' ),
+				'description'         => __( 'Mark one lesson, topic or quiz complete for a learner. Every requirement LearnDash normally enforces still applies (prerequisites, required quizzes, assignment approval and video progression) so if the step is not legitimately completable yet, this reports completed=false rather than silently doing nothing. Use force-complete-step to override those rules. Pass dry_run=true to recompute progress and see the outcome without writing anything.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -53,7 +53,7 @@ final class Mark_Step_Complete extends Ability_Definition {
 					'properties' => array(
 						'user'      => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'step_id'   => array(
 							'type'        => 'integer',
@@ -115,7 +115,7 @@ final class Mark_Step_Complete extends Ability_Definition {
 
 			if ( $course_id <= 0 ) {
 				return LearnDash_Guard::failure(
-					__( 'Could not work out which course that step belongs to. Pass course_id explicitly — a step shared across several courses has no single answer.', 'devxpert-mcp' ),
+					__( 'Could not work out which course that step belongs to. Pass course_id explicitly: a step shared across several courses has no single answer.', 'devxpert-mcp' ),
 					'learndash_course_unresolved'
 				);
 			}
@@ -142,7 +142,7 @@ final class Mark_Step_Complete extends Ability_Definition {
 			);
 
 			if ( ! $dry_run && ! $after ) {
-				$data['note'] = __( 'LearnDash declined to complete this step. Something it requires is unmet — a prerequisite, a required quiz, assignment approval or video progression. Use force-complete-step to override.', 'devxpert-mcp' );
+				$data['note'] = __( 'LearnDash declined to complete this step. Something it requires is unmet: a prerequisite, a required quiz, assignment approval or video progression. Use force-complete-step to override.', 'devxpert-mcp' );
 			}
 
 			return LearnDash_Guard::success( $data );

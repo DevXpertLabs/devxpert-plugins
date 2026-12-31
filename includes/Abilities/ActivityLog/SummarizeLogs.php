@@ -65,7 +65,7 @@ final class SummarizeLogs {
 			array(
 				'label'               => __( 'Summarize activity log', 'devxpert-mcp' ),
 				'description'         => __(
-					'Totals for a period of this site\'s MCP activity: how many requests arrived, the average duration, the share that succeeded, how many distinct clients called, and how much context was returned. Scope it to one server with server_id or leave it out for every server. Call this before mcp-manager/query-logs — it answers "how busy, and did anything fail" from five numbers instead of a page of rows, and its counts cover the whole period rather than only the rows a page returned. Reads only; changes nothing.',
+					'Totals for a period of this site\'s MCP activity: how many requests arrived, the average duration, the share that succeeded, how many distinct clients called, and how much context was returned. Scope it to one server with server_id or leave it out for every server. Call this before mcp-manager/query-logs: it answers "how busy, and did anything fail" from five numbers instead of a page of rows, and its counts cover the whole period rather than only the rows a page returned. Reads only; changes nothing.',
 					'devxpert-mcp'
 				),
 				'category'            => QueryLogs::CATEGORY,

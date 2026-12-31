@@ -31,7 +31,7 @@ final class Update_Acf_Repeater_Row extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Patch one row of a repeater or flexible-content field by its 1-based index. Sub-fields you do not name are preserved, so this is a patch rather than a replace. Read the field with custom-fields/get-acf-field first to learn the valid index range — rows are 1-based and an out-of-range index is refused rather than silently ignored. Requires ACF PRO.',
+			'Patch one row of a repeater or flexible-content field by its 1-based index. Sub-fields you do not name are preserved, so this is a patch rather than a replace. Read the field with custom-fields/get-acf-field first to learn the valid index range: rows are 1-based and an out-of-range index is refused rather than silently ignored. Requires ACF PRO.',
 			'devxpert-mcp'
 		);
 	}

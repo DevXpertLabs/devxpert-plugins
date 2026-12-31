@@ -31,7 +31,7 @@ class Audit_Column_Balance extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Flag asymmetric column rows whose content does not appear to earn the asymmetry — a row split 70/30 where both sides hold a similar amount of content. Rows whose widths are untouched are treated as an equal split rather than as evidence of imbalance. Reports the ratio and what each lane holds so you can judge it.', 'devxpert-mcp' );
+		return __( 'Flag asymmetric column rows whose content does not appear to earn the asymmetry: a row split 70/30 where both sides hold a similar amount of content. Rows whose widths are untouched are treated as an equal split rather than as evidence of imbalance. Reports the ratio and what each lane holds so you can judge it.', 'devxpert-mcp' );
 	}
 
 	/**

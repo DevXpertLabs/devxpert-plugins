@@ -42,7 +42,7 @@ class Verify_Core_Checksums extends Ability_Definition {
 			'name' => 'core/verify-core-checksums',
 			'args' => array(
 				'label'               => __( 'Verify Core Checksums', 'devxpert-mcp' ),
-				'description'         => __( 'Verify WordPress core files against the official checksums manifest returned by get_core_checksums(). Per-file status: ok / modified / missing / added. By default results lists only files needing attention and the summary carries the counts — a clean install has 3,766 files and listing them all exceeds the MCP response limit; pass include_ok:true to list the matching files. Skips root-level files by default (set include_root:true to include them).', 'devxpert-mcp' ),
+				'description'         => __( 'Verify WordPress core files against the official checksums manifest returned by get_core_checksums(). Per-file status: ok / modified / missing / added. By default results lists only files needing attention and the summary carries the counts: a clean install has 3,766 files and listing them all exceeds the MCP response limit; pass include_ok:true to list the matching files. Skips root-level files by default (set include_root:true to include them).', 'devxpert-mcp' ),
 				'category'            => 'devxpert-core',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -56,7 +56,7 @@ class Verify_Core_Checksums extends Ability_Definition {
 						'include_ok'   => array(
 							'type'        => 'boolean',
 							'default'     => false,
-							'description' => __( 'Include every file that matched. Off by default and emphatically so: a clean WordPress install returns 3,766 rows at roughly 608 KB, which exceeds the MCP response limit outright — the ability returned nothing usable at all. The summary carries the counts.', 'devxpert-mcp' ),
+							'description' => __( 'Include every file that matched. Off by default and emphatically so: a clean WordPress install returns 3,766 rows at roughly 608 KB, which exceeds the MCP response limit outright; the ability returned nothing usable at all. The summary carries the counts.', 'devxpert-mcp' ),
 						),
 						'include_root' => array(
 							'type'    => 'boolean',

@@ -67,7 +67,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-acf',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Advanced Custom Fields', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Advanced Custom Fields', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for Advanced Custom Fields: reading and writing field values on posts, users, terms, comments and options pages; repeater and flexible-content rows; and ACF block registration and editing.', 'devxpert-mcp' ),
 			)
 		);

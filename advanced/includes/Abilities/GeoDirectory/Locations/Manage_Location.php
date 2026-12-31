@@ -271,7 +271,7 @@ final class Manage_Location extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: %s: submitted country name */
-					__( 'Location Manager rejected the write and returned no id. The most common cause is an unrecognised country name (%s) — it is validated against GeoDirectory\'s own country list. Check the spelling against geodirectory/list-locations with type=countries.', 'devxpert-mcp' ),
+					__( 'Location Manager rejected the write and returned no id. The most common cause is an unrecognised country name (%s): it is validated against GeoDirectory\'s own country list. Check the spelling against geodirectory/list-locations with type=countries.', 'devxpert-mcp' ),
 					$country
 				),
 				'error_code' => 'geodirectory_location_write_rejected',

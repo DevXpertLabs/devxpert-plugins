@@ -35,7 +35,7 @@ class Get_Pagespeed_Insights extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Run Google PageSpeed Insights on one URL through Site Kit and return the full Lighthouse result: performance, accessibility, best-practices and SEO scores, the Core Web Vitals lab measurements, and — where Google has enough real traffic for the URL — the field data from the Chrome UX Report. Choose strategy "mobile" or "desktop"; they are separate tests and routinely disagree. Defaults to the site\'s home URL. By default this returns a summary — the category scores as percentages, the Core Web Vitals, any field data Google holds for the URL, and only the audits that failed — because the raw Lighthouse payload is around half a megabyte and mostly a base64 screenshot. Pass detail "audits" for every audit\'s score without its detail tables, or "full" for Google\'s whole response. A run takes ten to sixty seconds and may exceed a client\'s request timeout; retrying costs another full run. The URL must be publicly reachable by Google, so this returns nothing useful for a local or password-protected site.', 'devxpert-mcp' );
+		return __( 'Run Google PageSpeed Insights on one URL through Site Kit and return the full Lighthouse result: performance, accessibility, best-practices and SEO scores, the Core Web Vitals lab measurements, and (where Google has enough real traffic for the URL) the field data from the Chrome UX Report. Choose strategy "mobile" or "desktop"; they are separate tests and routinely disagree. Defaults to the site\'s home URL. By default this returns a summary (the category scores as percentages, the Core Web Vitals, any field data Google holds for the URL, and only the audits that failed) because the raw Lighthouse payload is around half a megabyte and mostly a base64 screenshot. Pass detail "audits" for every audit\'s score without its detail tables, or "full" for Google\'s whole response. A run takes ten to sixty seconds and may exceed a client\'s request timeout; retrying costs another full run. The URL must be publicly reachable by Google, so this returns nothing useful for a local or password-protected site.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -70,7 +70,7 @@ class Get_Pagespeed_Insights extends Base_Site_Kit_Ability {
 				'type'        => 'string',
 				'enum'        => Report_Repository::PAGESPEED_DETAIL,
 				'default'     => 'summary',
-				'description' => __( 'How much to return. "summary" is scores, Core Web Vitals, field data and failing audits only. "audits" adds every audit\'s score and display value without its detail tables. "full" adds Google\'s entire response, which is large enough to overflow a reply on its own. The full-page screenshot is stripped at every level — it is a base64 image no client can show.', 'devxpert-mcp' ),
+				'description' => __( 'How much to return. "summary" is scores, Core Web Vitals, field data and failing audits only. "audits" adds every audit\'s score and display value without its detail tables. "full" adds Google\'s entire response, which is large enough to overflow a reply on its own. The full-page screenshot is stripped at every level: it is a base64 image no client can show.', 'devxpert-mcp' ),
 			),
 		);
 	}

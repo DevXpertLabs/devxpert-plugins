@@ -603,7 +603,7 @@ class Devxpert_Ability_Library_Registry {
 	private function log_invalid( $index, string $reason ): void {
 		if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( "Devxpert Library Registry: skipping definition[{$index}] — {$reason}" );
+			error_log( "Devxpert Library Registry: skipping definition[{$index}]{$reason}" );
 		}
 	}
 }

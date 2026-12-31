@@ -32,7 +32,7 @@ class Generate_Landing_Page extends Ability_Definition {
 			'name' => 'blocks/generate-landing-page',
 			'args' => array(
 				'label'               => __( 'Generate Landing Page', 'devxpert-mcp' ),
-				'description'         => __( 'Deterministically generate a structured landing-page block tree from a small input set (business_name, tone, sections). Theme-neutral — no color, typography, or width overrides. Does not save the page.', 'devxpert-mcp' ),
+				'description'         => __( 'Deterministically generate a structured landing-page block tree from a small input set (business_name, tone, sections). Theme-neutral: no color, typography, or width overrides. Does not save the page.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

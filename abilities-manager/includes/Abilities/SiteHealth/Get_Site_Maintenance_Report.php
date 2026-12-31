@@ -141,7 +141,7 @@ class Get_Site_Maintenance_Report extends Ability_Definition {
 			'is_multisite'     => is_multisite(),
 			/* translators: 1: core, 2: plugin, 3: theme */
 			'message'          => sprintf(
-				__( 'Pending updates — core: %1$s, plugins: %2$d, themes: %3$d.', 'devxpert-mcp' ),
+				__( 'Pending updates: core: %1$s, plugins: %2$d, themes: %3$d.', 'devxpert-mcp' ),
 				$core_offer['available'] ? __( 'yes', 'devxpert-mcp' ) : __( 'no', 'devxpert-mcp' ),
 				$plugin_updates,
 				$theme_updates

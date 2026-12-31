@@ -73,7 +73,7 @@ final class Integrations extends Base_Toolset_Ability {
 	 * @return string
 	 */
 	protected function toolset_description(): string {
-		return __( 'Capabilities that come from the plugins installed on this site — page builders, SEO, ecommerce, forms, email delivery, code snippets and whatever else is here. The contents depend entirely on which plugins this site runs, so call action=discover first: it returns the list of plugins, not a wall of abilities. Then call action=discover again with plugin=<name> to see one plugin\'s abilities, or pass search to look across all of them at once. If a plugin has its own toolset in your tool list, prefer calling that directly — it carries the fuller description. If it does not, run the ability from here: everything listed is executable through this tool. action=info returns schemas; action=execute runs one ability.', 'devxpert-mcp' );
+		return __( 'Capabilities that come from the plugins installed on this site: page builders, SEO, ecommerce, forms, email delivery, code snippets and whatever else is here. The contents depend entirely on which plugins this site runs, so call action=discover first: it returns the list of plugins, not a wall of abilities. Then call action=discover again with plugin=<name> to see one plugin\'s abilities, or pass search to look across all of them at once. If a plugin has its own toolset in your tool list, prefer calling that directly: it carries the fuller description. If it does not, run the ability from here: everything listed is executable through this tool. action=info returns schemas; action=execute runs one ability.', 'devxpert-mcp' );
 	}
 
 	/**

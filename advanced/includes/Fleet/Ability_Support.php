@@ -235,7 +235,7 @@ final class Ability_Support {
 				'devxpert_pro_fleet_unreadable_tools',
 				sprintf(
 					/* translators: %s: site label. */
-					__( '%s answered, but not with a tool list this hub could read. It may be running an older adapter — call a tool on it directly if you know the name.', 'devxpert-mcp' ),
+					__( '%s answered, but not with a tool list this hub could read. It may be running an older adapter: call a tool on it directly if you know the name.', 'devxpert-mcp' ),
 					(string) $site['label']
 				),
 				array( 'status' => 502 )

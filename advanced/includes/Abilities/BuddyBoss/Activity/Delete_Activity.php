@@ -41,7 +41,7 @@ final class Delete_Activity extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-activity',
 			'args'           => array(
 				'label'               => __( 'Permanently delete an activity item and its comments', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes an activity item together with every comment beneath it — usually far more content than the item itself contains. Items that have comments additionally require confirm_comment_count to match the live number of comments, which get-activity reports; items with none do not, so the confirmation stays meaningful instead of becoming a reflex. To hide spam rather than destroy it, use act-on-activity with spam=true, which is reversible.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes an activity item together with every comment beneath it: usually far more content than the item itself contains. Items that have comments additionally require confirm_comment_count to match the live number of comments, which get-activity reports; items with none do not, so the confirmation stays meaningful instead of becoming a reflex. To hide spam rather than destroy it, use act-on-activity with spam=true, which is reversible.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

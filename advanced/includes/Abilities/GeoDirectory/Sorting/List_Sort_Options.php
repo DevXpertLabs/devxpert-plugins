@@ -172,7 +172,7 @@ final class List_Sort_Options extends Ability_Definition {
 					'by_field'       => $by_field,
 					'default_option' => $default,
 					'notes'          => array(
-						__( 'Each sort direction is a separate record with its own id — a field sortable both ways has two.', 'devxpert-mcp' ),
+						__( 'Each sort direction is a separate record with its own id: a field sortable both ways has two.', 'devxpert-mcp' ),
 						__( 'Pass orderby_value as the `orderby` argument to geodirectory/list-listings to sort by that option.', 'devxpert-mcp' ),
 					),
 				),

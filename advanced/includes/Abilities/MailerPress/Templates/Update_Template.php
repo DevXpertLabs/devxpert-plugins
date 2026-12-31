@@ -38,7 +38,7 @@ final class Update_Template extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-template',
 			'args'           => array(
 				'label'               => __( 'Update a MailerPress email template', 'devxpert-mcp' ),
-				'description'         => __( 'Update MailerPress template metadata (name + categories, optional usage_type). MailerPress requires `name` + at least one entry in `categories` on every update — this endpoint doesn\'t accept partial updates. Content body updates go through mailerpress/save-template-content.', 'devxpert-mcp' ),
+				'description'         => __( 'Update MailerPress template metadata (name + categories, optional usage_type). MailerPress requires `name` + at least one entry in `categories` on every update: this endpoint doesn\'t accept partial updates. Content body updates go through mailerpress/save-template-content.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

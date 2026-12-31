@@ -80,10 +80,10 @@ final class Guidance_Catalog {
 				'widgets'  => array(
 					'nav_menu_vs_mega_menu' => __( 'Prefer the newer Mega Menu widget over the legacy Nav Menu widget for header primary navigation. Nav Menu is retained for backward compatibility.', 'devxpert-mcp' ),
 					'posts_widget'          => __( 'Use the Posts widget for card grids driven by a query. Configure query args via the Query section and layout via Skin.', 'devxpert-mcp' ),
-					'social_icons'          => __( 'Social Icons is the native widget for header/footer social profile links — supports alignment, size, padding, spacing, and centered flex rendering.', 'devxpert-mcp' ),
+					'social_icons'          => __( 'Social Icons is the native widget for header/footer social profile links: supports alignment, size, padding, spacing, and centered flex rendering.', 'devxpert-mcp' ),
 				),
 				'patterns' => array(
-					'full_height_split_carousel' => __( 'Use Elementor Pro Slides as the native background-cover slide surface for full-height split panels — not Media Carousel.', 'devxpert-mcp' ),
+					'full_height_split_carousel' => __( 'Use Elementor Pro Slides as the native background-cover slide surface for full-height split panels: not Media Carousel.', 'devxpert-mcp' ),
 					'static_split_panel'         => __( 'Use native container background images with cover / min-height controls for static split-panel image surfaces when the image is a design surface rather than inline content.', 'devxpert-mcp' ),
 					'related_archive_cards'      => __( 'For dynamic related / archive card lists use the Posts widget. For static curated card grids use Image Box or Gallery.', 'devxpert-mcp' ),
 				),

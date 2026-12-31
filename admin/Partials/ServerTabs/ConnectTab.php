@@ -361,7 +361,7 @@ final class ConnectTab extends AbstractServerTab {
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: render failures MUST reach the site administrator's debug.log.
 		error_log(
 			sprintf(
-				'[devxpert-mcp] Feature 084 — connection method "%1$s" threw %2$s: %3$s in %4$s:%5$d',
+				'[devxpert-mcp] Feature 084: connection method "%1$s" threw %2$s: %3$s in %4$s:%5$d',
 				$method_slug,
 				get_class( $t ),
 				$t->getMessage(),

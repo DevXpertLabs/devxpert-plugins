@@ -32,7 +32,7 @@ class Run_Cron_Job_Now extends Ability_Definition {
 			'name' => 'cron/run-cron-job-now',
 			'args' => array(
 				'label'               => __( 'Run Cron Job Now', 'devxpert-mcp' ),
-				'description'         => __( 'Fire a scheduled cron hook synchronously via do_action(). The hook must be present in the cron array — this is not a generic do_action() runner.', 'devxpert-mcp' ),
+				'description'         => __( 'Fire a scheduled cron hook synchronously via do_action(). The hook must be present in the cron array: this is not a generic do_action() runner.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-cron',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -106,7 +106,7 @@ class Run_Cron_Job_Now extends Ability_Definition {
 			return array(
 				'success' => false,
 				/* translators: %s: hook name */
-				'message' => sprintf( __( 'Hook "%s" is not a registered cron event — refusing to fire it.', 'devxpert-mcp' ), $hook ),
+				'message' => sprintf( __( 'Hook "%s" is not a registered cron event: refusing to fire it.', 'devxpert-mcp' ), $hook ),
 			);
 		}
 

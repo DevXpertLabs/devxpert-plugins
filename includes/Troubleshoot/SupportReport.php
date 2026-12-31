@@ -30,7 +30,7 @@ final class SupportReport {
 	 */
 	public static function build( array $results ): string {
 		$lines = array(
-			'Devxpert MCP — connection troubleshooter',
+			'Devxpert MCP: connection troubleshooter',
 			'',
 			'Site:            ' . untrailingslashit( home_url() ),
 			'Plugin version:  ' . ( defined( 'DEVXPERT_MCP_VERSION' ) ? (string) \DEVXPERT_MCP_VERSION : 'unknown' ),

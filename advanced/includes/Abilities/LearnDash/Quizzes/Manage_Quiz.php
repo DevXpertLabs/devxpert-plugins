@@ -37,7 +37,7 @@ final class Manage_Quiz extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-quiz',
 			'args'           => array(
 				'label'               => __( 'Create or update a LearnDash quiz', 'devxpert-mcp' ),
-				'description'         => __( 'Create a new quiz or update an existing one. Set action=create with a title, or action=update with a quiz_id. A newly created quiz is NOT attached to anything — call attach-step afterwards, with a course, lesson or topic as parent_id. Questions are managed separately with manage-question. Common setting keys: passingpercentage, certificate, repeats (retry limit), retry_restrictions, quiz_materials_enabled, quiz_materials, forcedTimer, timeLimit, showReviewQuestion, quiz_resume.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new quiz or update an existing one. Set action=create with a title, or action=update with a quiz_id. A newly created quiz is NOT attached to anything: call attach-step afterwards, with a course, lesson or topic as parent_id. Questions are managed separately with manage-question. Common setting keys: passingpercentage, certificate, repeats (retry limit), retry_restrictions, quiz_materials_enabled, quiz_materials, forcedTimer, timeLimit, showReviewQuestion, quiz_resume.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

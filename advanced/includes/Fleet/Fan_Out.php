@@ -165,7 +165,7 @@ final class Fan_Out {
 					$row['indeterminate'] = true;
 					$row['error']         = sprintf(
 						/* translators: %s: the transport error. */
-						__( 'The reply never arrived (%s), so whether this site applied the change is unknown. Check it before trying again — repeating a change that already happened can do harm.', 'devxpert-mcp' ),
+						__( 'The reply never arrived (%s), so whether this site applied the change is unknown. Check it before trying again: repeating a change that already happened can do harm.', 'devxpert-mcp' ),
 						$answer->get_error_message()
 					);
 					$indeterminate[]      = (string) $site['key'];
@@ -255,7 +255,7 @@ final class Fan_Out {
 			$out['unreadable'] = $unreadable;
 			$out['warning']    = sprintf(
 				/* translators: %d: how many sites. */
-				__( '%d sites answered with something this hub could not read — usually a PHP notice or database error printed into the response. The action may well have succeeded; the answer is not trustworthy. Check those sites\' error logs.', 'devxpert-mcp' ),
+				__( '%d sites answered with something this hub could not read: usually a PHP notice or database error printed into the response. The action may well have succeeded; the answer is not trustworthy. Check those sites\' error logs.', 'devxpert-mcp' ),
 				count( $unreadable )
 			);
 		}

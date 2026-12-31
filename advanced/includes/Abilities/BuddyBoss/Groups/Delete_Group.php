@@ -49,7 +49,7 @@ final class Delete_Group extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-group',
 			'args'           => array(
 				'label'               => __( 'Permanently delete a group and everything in it', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a group along with every membership, its whole activity stream, its albums, media and documents, its forum and its group message threads. Requires TWO confirmations that are checked against the live record: confirm_name must equal the group name exactly, and confirm_member_removal must equal the current member count. Call get-group first for both. Groups that have child groups are refused outright — BuddyBoss does not delete or re-parent children, it leaves them pointing at a group that no longer exists, so move or delete them first. To hide a group without destroying it, use manage-group with status=hidden.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes a group along with every membership, its whole activity stream, its albums, media and documents, its forum and its group message threads. Requires TWO confirmations that are checked against the live record: confirm_name must equal the group name exactly, and confirm_member_removal must equal the current member count. Call get-group first for both. Groups that have child groups are refused outright: BuddyBoss does not delete or re-parent children, it leaves them pointing at a group that no longer exists, so move or delete them first. To hide a group without destroying it, use manage-group with status=hidden.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -129,7 +129,7 @@ final class Delete_Group extends Ability_Definition {
 				return BuddyBoss_Guard::failure(
 					sprintf(
 						/* translators: 1: group name, 2: comma-separated child group ids */
-						__( '"%1$s" has child groups (%2$s). Deleting it would leave them pointing at a group that no longer exists — BuddyBoss neither deletes nor re-parents children. Move them with manage-group (parent_id) or delete them first.', 'devxpert-mcp' ),
+						__( '"%1$s" has child groups (%2$s). Deleting it would leave them pointing at a group that no longer exists: BuddyBoss neither deletes nor re-parents children. Move them with manage-group (parent_id) or delete them first.', 'devxpert-mcp' ),
 						$name,
 						implode( ', ', $children )
 					),
@@ -159,7 +159,7 @@ final class Delete_Group extends Ability_Definition {
 				return BuddyBoss_Guard::failure(
 					sprintf(
 						/* translators: 1: submitted count, 2: actual count, 3: group name */
-						__( 'confirm_member_removal was %1$d but "%3$s" currently has %2$d member(s). Nothing was changed. Re-read the count with get-group — if it moved, someone joined or left since you looked.', 'devxpert-mcp' ),
+						__( 'confirm_member_removal was %1$d but "%3$s" currently has %2$d member(s). Nothing was changed. Re-read the count with get-group: if it moved, someone joined or left since you looked.', 'devxpert-mcp' ),
 						$submitted_count,
 						$member_count,
 						$name

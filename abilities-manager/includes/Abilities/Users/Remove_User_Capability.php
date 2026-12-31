@@ -229,7 +229,7 @@ class Remove_User_Capability extends Ability_Definition {
 				'capability'     => $capability,
 				'blocked_reason' => 'last_admin_core_cap',
 				/* translators: 1: capability name, 2: user id */
-				'message'        => sprintf( __( 'Refusing to revoke WordPress-core administrator capability "%1$s" from the last remaining administrator (user #%2$d) — would leave the site without an admin.', 'devxpert-mcp' ), $capability, $user_id ),
+				'message'        => sprintf( __( 'Refusing to revoke WordPress-core administrator capability "%1$s" from the last remaining administrator (user #%2$d): would leave the site without an admin.', 'devxpert-mcp' ), $capability, $user_id ),
 			);
 		}
 

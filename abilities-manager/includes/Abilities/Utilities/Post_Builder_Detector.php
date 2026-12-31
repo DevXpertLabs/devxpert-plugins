@@ -465,7 +465,7 @@ final class Post_Builder_Detector {
 			}
 
 			if ( 'block-editor' === $builder['slug'] ) {
-				return __( 'Block editor content. Writing post_content works — prefer the blocks/* abilities for narrow edits so the rest of the block tree is left alone.', 'devxpert-mcp' );
+				return __( 'Block editor content. Writing post_content works: prefer the blocks/* abilities for narrow edits so the rest of the block tree is left alone.', 'devxpert-mcp' );
 			}
 
 			return __( 'Classic HTML in post_content. Writing post_content works and replaces the whole body.', 'devxpert-mcp' );
@@ -474,7 +474,7 @@ final class Post_Builder_Detector {
 		if ( self::WRITES_DESTRUCTIVE === $builder['writes'] ) {
 			return sprintf(
 				/* translators: %s: builder name */
-				__( 'Built with %s, which keeps its layout in post_content as its own shortcodes. Writing post_content DOES take effect, which is the danger — replacing the body destroys the layout, and there is no undo. Edit the existing shortcodes rather than replacing them.', 'devxpert-mcp' ),
+				__( 'Built with %s, which keeps its layout in post_content as its own shortcodes. Writing post_content DOES take effect, which is the danger: replacing the body destroys the layout, and there is no undo. Edit the existing shortcodes rather than replacing them.', 'devxpert-mcp' ),
 				$label
 			);
 		}
@@ -482,7 +482,7 @@ final class Post_Builder_Detector {
 		if ( ! $active ) {
 			return sprintf(
 				/* translators: 1: builder name, 2: where the content lives */
-				__( 'Built with %1$s, but %1$s is not active on this site, so post_content is what renders right now. Its real content is still in %2$s and will take over again if the plugin is reactivated — any edit made now would then disappear.', 'devxpert-mcp' ),
+				__( 'Built with %1$s, but %1$s is not active on this site, so post_content is what renders right now. Its real content is still in %2$s and will take over again if the plugin is reactivated: any edit made now would then disappear.', 'devxpert-mcp' ),
 				$label,
 				(string) $builder['stored_in']
 			);

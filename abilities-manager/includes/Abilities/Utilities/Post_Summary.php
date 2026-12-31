@@ -60,7 +60,7 @@ final class Post_Summary {
 			'type'        => 'string',
 			'enum'        => array( 'full', 'summary' ),
 			'default'     => 'full',
-			'description' => __( 'How much of each item to return. "full" (the default) returns every post field including the whole post_content. "summary" returns only what is needed to recognise an item — title, status, dates, slug, author, a trimmed excerpt and content_bytes — and is dramatically cheaper when browsing.', 'devxpert-mcp' ),
+			'description' => __( 'How much of each item to return. "full" (the default) returns every post field including the whole post_content. "summary" returns only what is needed to recognise an item (title, status, dates, slug, author, a trimmed excerpt and content_bytes) and is dramatically cheaper when browsing.', 'devxpert-mcp' ),
 		);
 	}
 

@@ -38,7 +38,7 @@ class Patch_Option_Value extends Ability_Definition {
 			'name' => 'options/patch-option-value',
 			'args' => array(
 				'label'               => __( 'Patch Option Value', 'devxpert-mcp' ),
-				'description'         => __( 'Insert, update, or delete a single value inside a serialized-array option at a caller-supplied key path — without touching any other key. Refuses to operate on options in the shared block-list of protected core options.', 'devxpert-mcp' ),
+				'description'         => __( 'Insert, update, or delete a single value inside a serialized-array option at a caller-supplied key path: without touching any other key. Refuses to operate on options in the shared block-list of protected core options.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-options',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -156,7 +156,7 @@ class Patch_Option_Value extends Ability_Definition {
 				'blocked_reason' => 'non_traversable_intermediate',
 				'message'        => sprintf(
 					/* translators: %s: option name */
-					__( 'Option "%s" is not an array — nested patching requires an array-shaped root.', 'devxpert-mcp' ),
+					__( 'Option "%s" is not an array: nested patching requires an array-shaped root.', 'devxpert-mcp' ),
 					$option
 				),
 			);
@@ -182,7 +182,7 @@ class Patch_Option_Value extends Ability_Definition {
 				if ( 'delete' === $operation ) {
 					return array(
 						'success' => true,
-						'message' => __( 'Nothing to delete — intermediate key is absent.', 'devxpert-mcp' ),
+						'message' => __( 'Nothing to delete: intermediate key is absent.', 'devxpert-mcp' ),
 					);
 				}
 				$cursor[ $segment ] = array();
@@ -215,7 +215,7 @@ class Patch_Option_Value extends Ability_Definition {
 					return array(
 						'success'        => false,
 						'blocked_reason' => 'key_exists',
-						'message'        => __( 'Cannot insert — leaf key already exists. Use operation:update to overwrite.', 'devxpert-mcp' ),
+						'message'        => __( 'Cannot insert: leaf key already exists. Use operation:update to overwrite.', 'devxpert-mcp' ),
 					);
 				}
 				$cursor[ (string) $leaf_key ] = $input['value'] ?? null;
@@ -230,7 +230,7 @@ class Patch_Option_Value extends Ability_Definition {
 				if ( ! $leaf_exists ) {
 					return array(
 						'success' => true,
-						'message' => __( 'Nothing to delete — leaf key is absent.', 'devxpert-mcp' ),
+						'message' => __( 'Nothing to delete: leaf key is absent.', 'devxpert-mcp' ),
 					);
 				}
 				unset( $cursor[ (string) $leaf_key ] );

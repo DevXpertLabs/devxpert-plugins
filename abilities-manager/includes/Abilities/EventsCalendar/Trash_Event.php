@@ -30,7 +30,7 @@ final class Trash_Event extends Base_Events_Calendar_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Move an event to the trash. Trash, never permanent deletion — WordPress only auto-trashes ordinary posts and pages, so a calendar post handed to the delete function would be removed outright with no way back. Refuses if trash is disabled on the site.',
+			'Move an event to the trash. Trash, never permanent deletion: WordPress only auto-trashes ordinary posts and pages, so a calendar post handed to the delete function would be removed outright with no way back. Refuses if trash is disabled on the site.',
 			'devxpert-mcp'
 		);
 	}

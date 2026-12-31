@@ -31,7 +31,7 @@ final class Save_Campaign_Content extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/save-campaign-content',
 			'args'           => array(
 				'label'               => __( 'Save MailerPress campaign email content', 'devxpert-mcp' ),
-				'description'         => __( 'Persist the campaign\'s email body — either the block-editor JSON tree (`content`), the compiled HTML (`html`), or both. Locks are validated by MailerPress side.', 'devxpert-mcp' ),
+				'description'         => __( 'Persist the campaign\'s email body: either the block-editor JSON tree (`content`), the compiled HTML (`html`), or both. Locks are validated by MailerPress side.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -180,7 +180,7 @@ class ACF extends Devxpert_Integration_Ability_Base implements Devxpert_Toolset_
 	 */
 	public function toolset_description(): string {
 		return __(
-			'Advanced Custom Fields: inspect and create field groups, and register custom post types and taxonomies through ACF. Use this for anything about ACF field structure — the shape of the fields themselves, not the values stored against a post. Registering post types or taxonomies changes site structure and requires administrator rights. These abilities come from ACF and appear only when its AI feature is enabled. action=discover lists this group; action=info returns schemas; action=execute runs one ability.',
+			'Advanced Custom Fields: inspect and create field groups, and register custom post types and taxonomies through ACF. Use this for anything about ACF field structure: the shape of the fields themselves, not the values stored against a post. Registering post types or taxonomies changes site structure and requires administrator rights. These abilities come from ACF and appear only when its AI feature is enabled. action=discover lists this group; action=info returns schemas; action=execute runs one ability.',
 			'devxpert-mcp'
 		);
 	}

@@ -590,7 +590,7 @@ final class Global_Styles_Db {
 					'invalid_structure',
 					sprintf(
 						/* translators: 1: rejected key name, 2: comma-separated list of allowed keys. */
-						__( '"%1$s" belongs in a theme.json file, not in the database Global Styles record — WordPress ignores it from that source. Write it with blocks/update-theme-json instead. Allowed here: %2$s.', 'devxpert-mcp' ),
+						__( '"%1$s" belongs in a theme.json file, not in the database Global Styles record: WordPress ignores it from that source. Write it with blocks/update-theme-json instead. Allowed here: %2$s.', 'devxpert-mcp' ),
 						$key,
 						implode( ', ', $allowed )
 					)

@@ -37,7 +37,7 @@ class Get_Role_Capabilities extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return the Rank Math capability matrix: the sixteen capabilities it defines with their labels, and which roles currently hold each one. Use this to diagnose an insufficient_capability or permission failure from another Rank Math ability. Grant or revoke individual capabilities with the plugin\'s users/add-role-capability and users/remove-role-capability — rank_math_* are ordinary WordPress capabilities.', 'devxpert-mcp' );
+		return __( 'Return the Rank Math capability matrix: the sixteen capabilities it defines with their labels, and which roles currently hold each one. Use this to diagnose an insufficient_capability or permission failure from another Rank Math ability. Grant or revoke individual capabilities with the plugin\'s users/add-role-capability and users/remove-role-capability: rank_math_* are ordinary WordPress capabilities.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

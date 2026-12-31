@@ -37,7 +37,7 @@ class Set_Module_State extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Activate or deactivate one Site Kit module. Activating a module does not connect it: it still needs its account and property chosen in Site Kit before it returns data, which site-kit/list-modules reports as connected. Deactivating a module that places a tag — Analytics 4, Tag Manager, AdSense — stops that tag rendering on the live site, so measurement stops from that moment and the gap cannot be recovered later. Force-active modules such as Search Console cannot be switched off. Repeating a request that is already in the requested state changes nothing and reports changed:false.', 'devxpert-mcp' );
+		return __( 'Activate or deactivate one Site Kit module. Activating a module does not connect it: it still needs its account and property chosen in Site Kit before it returns data, which site-kit/list-modules reports as connected. Deactivating a module that places a tag (Analytics 4, Tag Manager, AdSense) stops that tag rendering on the live site, so measurement stops from that moment and the gap cannot be recovered later. Force-active modules such as Search Console cannot be switched off. Repeating a request that is already in the requested state changes nothing and reports changed:false.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -120,7 +120,7 @@ class Set_Module_State extends Base_Site_Kit_Ability {
 				)
 				: sprintf(
 					/* translators: %s: module slug */
-					__( 'Activated the Site Kit "%s" module, but it is not connected yet — an administrator must choose its account and property at Site Kit → Settings before it returns data.', 'devxpert-mcp' ),
+					__( 'Activated the Site Kit "%s" module, but it is not connected yet: an administrator must choose its account and property at Site Kit → Settings before it returns data.', 'devxpert-mcp' ),
 					$slug
 				);
 		} else {

@@ -297,7 +297,7 @@ final class Settings_Writer {
 		$message = array() === $updated
 			? sprintf(
 				/* translators: %s: panel slug or scope:object */
-				__( 'Nothing changed in "%s" — every field already held the value given, or AIOSEO\'s sanitizer reduced it to the stored one. The unchanged list shows what is stored now.', 'devxpert-mcp' ),
+				__( 'Nothing changed in "%s": every field already held the value given, or AIOSEO\'s sanitizer reduced it to the stored one. The unchanged list shows what is stored now.', 'devxpert-mcp' ),
 				$scope
 			)
 			: sprintf(

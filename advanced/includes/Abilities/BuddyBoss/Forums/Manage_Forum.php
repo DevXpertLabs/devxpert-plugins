@@ -51,7 +51,7 @@ final class Manage_Forum extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-forum',
 			'args'           => array(
 				'label'               => __( 'Create or update a forum', 'devxpert-mcp' ),
-				'description'         => __( 'Creates a forum or updates an existing one — title, description, parent, status, type and whether it is open or closed. Set type=category to make a container that holds other forums but accepts no topics of its own. Forums CANNOT be deleted through this suite: deleting one cascades into every topic and reply inside it, which is better done in wp-admin where the scale of it is visible. This ability writes the forum post type directly because BuddyBoss exposes no write route for forums, so unlike the rest of this group it performs its own bbPress capability checks.', 'devxpert-mcp' ),
+				'description'         => __( 'Creates a forum or updates an existing one: title, description, parent, status, type and whether it is open or closed. Set type=category to make a container that holds other forums but accepts no topics of its own. Forums CANNOT be deleted through this suite: deleting one cascades into every topic and reply inside it, which is better done in wp-admin where the scale of it is visible. This ability writes the forum post type directly because BuddyBoss exposes no write route for forums, so unlike the rest of this group it performs its own bbPress capability checks.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

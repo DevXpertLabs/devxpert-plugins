@@ -30,7 +30,7 @@ final class Set_Ticket_Capacity extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change a ticket\'s capacity and mode on their own, without touching its name or price. Goes through the plugin\'s capacity handling, which subtracts pending and sold from the new stock — that reconciliation is the reason to use this rather than writing the capacity meta, which would double-count every sale already made and oversell the event. The result is read back and refused if it did not take.',
+			'Change a ticket\'s capacity and mode on their own, without touching its name or price. Goes through the plugin\'s capacity handling, which subtracts pending and sold from the new stock: that reconciliation is the reason to use this rather than writing the capacity meta, which would double-count every sale already made and oversell the event. The result is read back and refused if it did not take.',
 			'devxpert-mcp'
 		);
 	}

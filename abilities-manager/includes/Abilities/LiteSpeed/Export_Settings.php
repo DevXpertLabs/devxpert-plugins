@@ -29,7 +29,7 @@ final class Export_Settings extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The whole LiteSpeed configuration as a portable payload, for backup or for copying to another site. Read-only. There is deliberately no matching import ability: LiteSpeed\'s importer only reads from a file on disk, and materialising caller-supplied content as a file is not a risk this suite takes — use litespeed/apply-preset and litespeed/restore-preset-backup to move between known configurations.',
+			'The whole LiteSpeed configuration as a portable payload, for backup or for copying to another site. Read-only. There is deliberately no matching import ability: LiteSpeed\'s importer only reads from a file on disk, and materialising caller-supplied content as a file is not a risk this suite takes; use litespeed/apply-preset and litespeed/restore-preset-backup to move between known configurations.',
 			'devxpert-mcp'
 		);
 	}

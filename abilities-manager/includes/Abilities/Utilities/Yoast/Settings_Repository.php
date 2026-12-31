@@ -721,7 +721,7 @@ final class Settings_Repository {
 				'setting_rejected',
 				sprintf(
 					/* translators: 1: rejected keys with values, 2: applied keys or "none" */
-					__( 'Yoast refused these values and kept the existing ones: %1$s. Applied in the same call: %2$s. Check the accepted values for those keys — several are restricted to a fixed set.', 'devxpert-mcp' ),
+					__( 'Yoast refused these values and kept the existing ones: %1$s. Applied in the same call: %2$s. Check the accepted values for those keys: several are restricted to a fixed set.', 'devxpert-mcp' ),
 					implode( '; ', $names ),
 					array() === $changed ? __( 'none', 'devxpert-mcp' ) : implode( ', ', $changed )
 				),

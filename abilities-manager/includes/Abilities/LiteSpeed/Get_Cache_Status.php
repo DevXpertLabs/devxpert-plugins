@@ -88,7 +88,7 @@ final class Get_Cache_Status extends Base_LiteSpeed_Ability {
 			'purge_targets' => $targets,
 			'message'       => Settings_Repository::value( 'cache' )
 				? __( 'LiteSpeed caching is on.', 'devxpert-mcp' )
-				: __( 'LiteSpeed caching is OFF — nothing is being cached.', 'devxpert-mcp' ),
+				: __( 'LiteSpeed caching is OFF: nothing is being cached.', 'devxpert-mcp' ),
 		);
 	}
 }

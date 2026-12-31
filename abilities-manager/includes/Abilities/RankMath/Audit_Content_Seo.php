@@ -55,7 +55,7 @@ class Audit_Content_Seo extends Base_Rank_Math_Ability {
 				'type'        => 'array',
 				'items'       => array( 'type' => 'integer' ),
 				'maxItems'    => 200,
-				'description' => __( 'Audit exactly these posts, returned in the order given. Naming ids overrides post_types and post_statuses unless you also pass them, so a draft or a custom post type is reported rather than silently missing, and the whole set comes back in one response regardless of per_page. It also flips only_issues to false by default, so healthy posts still appear — pass only_issues explicitly to override that.', 'devxpert-mcp' ),
+				'description' => __( 'Audit exactly these posts, returned in the order given. Naming ids overrides post_types and post_statuses unless you also pass them, so a draft or a custom post type is reported rather than silently missing, and the whole set comes back in one response regardless of per_page. It also flips only_issues to false by default, so healthy posts still appear: pass only_issues explicitly to override that.', 'devxpert-mcp' ),
 			),
 			'post_types'      => array(
 				'type'        => 'array',

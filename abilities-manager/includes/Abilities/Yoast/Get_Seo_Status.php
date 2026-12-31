@@ -29,7 +29,7 @@ final class Get_Seo_Status extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Yoast\'s version and edition, whether sitemaps and the content analyses are on, whether indexables have been built, and the WordPress environment type. The orientation call, and the fastest answer to "why is Yoast not doing X" — most of those questions turn out to be the environment or an unbuilt index.',
+			'Yoast\'s version and edition, whether sitemaps and the content analyses are on, whether indexables have been built, and the WordPress environment type. The orientation call, and the fastest answer to "why is Yoast not doing X": most of those questions turn out to be the environment or an unbuilt index.',
 			'devxpert-mcp'
 		);
 	}

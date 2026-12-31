@@ -34,7 +34,7 @@ final class Update_Integrity_Settings extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/update-integrity-settings',
 			'args'           => array(
 				'label'               => __( 'Update the LearnDash Integrity content-protection settings', 'devxpert-mcp' ),
-				'description'         => __( 'Change LearnDash Integrity settings. Only the keys you supply are written; everything else in the option is preserved, so this cannot accidentally disable protections you did not mention. Read the current values with get-integrity-settings first — the add-on does not document a fixed key list, and this ability deliberately does not invent one.', 'devxpert-mcp' ),
+				'description'         => __( 'Change LearnDash Integrity settings. Only the keys you supply are written; everything else in the option is preserved, so this cannot accidentally disable protections you did not mention. Read the current values with get-integrity-settings first: the add-on does not document a fixed key list, and this ability deliberately does not invent one.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

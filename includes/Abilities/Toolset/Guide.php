@@ -176,7 +176,7 @@ final class Guide {
 			self::SLUG,
 			array(
 				'label'               => __( 'Toolset Guide', 'devxpert-mcp' ),
-				'description'         => __( 'Read this first. Explains how every other tool on this server is called — the three actions, which parameters belong to which, and their real limits — then lists what this site holds, with an ability count per toolset. Also says what the two unusual toolsets are for: Other, which holds abilities that matched no group, and Integrations, which reaches plugin capability including plugins missing from your tool list. Takes no input and changes nothing.', 'devxpert-mcp' ),
+				'description'         => __( 'Read this first. Explains how every other tool on this server is called (the three actions, which parameters belong to which, and their real limits) then lists what this site holds, with an ability count per toolset. Also says what the two unusual toolsets are for: Other, which holds abilities that matched no group, and Integrations, which reaches plugin capability including plugins missing from your tool list. Takes no input and changes nothing.', 'devxpert-mcp' ),
 				'category'            => Base_Toolset_Ability::CATEGORY,
 				'meta'                => array(
 					'mcp' => array(
@@ -302,7 +302,7 @@ final class Guide {
 			),
 			'notes'    => array(
 				__( 'Filters AND together, and all of them are discover-only.', 'devxpert-mcp' ),
-				__( '`sub_group` is a division WITHIN a group and never equals a group name — passing a group there returns an empty list. Use `plugin` on Integrations to narrow to one plugin.', 'devxpert-mcp' ),
+				__( '`sub_group` is a division WITHIN a group and never equals a group name: passing a group there returns an empty list. Use `plugin` on Integrations to narrow to one plugin.', 'devxpert-mcp' ),
 				__( 'Call info before execute. Guessed parameters fail at the ability\'s own validation, which tells you less than the schema would have.', 'devxpert-mcp' ),
 				__( 'Pass `parameters: {}` for an ability that takes no input.', 'devxpert-mcp' ),
 				__( 'discover never returns schemas. That is what info is for.', 'devxpert-mcp' ),
@@ -370,7 +370,7 @@ final class Guide {
 						$name,
 						$group
 					)
-					: __( 'Call it directly — it is in the default set, so your tool list has it.', 'devxpert-mcp' ),
+					: __( 'Call it directly: it is in the default set, so your tool list has it.', 'devxpert-mcp' ),
 			);
 		}
 
@@ -437,10 +437,10 @@ final class Guide {
 		$catch_all = 'toolset/' . self::CATCH_ALL_GROUP;
 
 		if ( function_exists( 'wp_has_ability' ) && wp_has_ability( $catch_all ) ) {
-			$special[ $catch_all ] = __( 'Abilities that matched no group. Membership is by fallthrough, never assignment, so its contents depend entirely on which plugins are installed — call discover before assuming it is irrelevant. Anything here is a normal ability with its own permissions.', 'devxpert-mcp' );
+			$special[ $catch_all ] = __( 'Abilities that matched no group. Membership is by fallthrough, never assignment, so its contents depend entirely on which plugins are installed: call discover before assuming it is irrelevant. Anything here is a normal ability with its own permissions.', 'devxpert-mcp' );
 		}
 
-		$special['toolset/integrations'] = __( 'Capability from installed plugins, and the route to plugins your tool list does not show. Your tool list was fixed when you connected and cannot be refreshed, so a plugin installed since then has no tool of its own from your point of view — it is reachable here. Call discover for the plugin list, then discover again with plugin=<name>, then execute.', 'devxpert-mcp' );
+		$special['toolset/integrations'] = __( 'Capability from installed plugins, and the route to plugins your tool list does not show. Your tool list was fixed when you connected and cannot be refreshed, so a plugin installed since then has no tool of its own from your point of view: it is reachable here. Call discover for the plugin list, then discover again with plugin=<name>, then execute.', 'devxpert-mcp' );
 
 		return $special;
 	}
@@ -463,7 +463,7 @@ final class Guide {
 			),
 			array(
 				'code' => 'ability_not_in_group',
-				'then' => __( 'It exists but belongs elsewhere. The message names the correct group — call that toolset instead.', 'devxpert-mcp' ),
+				'then' => __( 'It exists but belongs elsewhere. The message names the correct group: call that toolset instead.', 'devxpert-mcp' ),
 			),
 			array(
 				'code' => 'ability_not_visible',
@@ -471,7 +471,7 @@ final class Guide {
 			),
 			array(
 				'code' => 'ability_threw',
-				'then' => __( 'The ability itself failed. The message is its own — read it before retrying.', 'devxpert-mcp' ),
+				'then' => __( 'The ability itself failed. The message is its own: read it before retrying.', 'devxpert-mcp' ),
 			),
 			array(
 				'code' => 'invalid_action',

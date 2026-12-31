@@ -38,7 +38,7 @@ class Get_Module_Data extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Call one of a Site Kit module\'s own read datapoints directly and return what it returns, for anything the named abilities in this suite do not cover — listing Analytics properties and web data streams, Tag Manager containers, AdSense ad units and alerts, Search Console site lists, and so on. Discover the names with site-kit/list-module-datapoints, then pass the parameters that datapoint expects. Read-only: this reaches Site Kit\'s GET datapoints only, never the ones that create properties or rewrite tag configuration. Prefer site-kit/get-search-analytics, site-kit/get-analytics-report, site-kit/get-pagespeed-insights and site-kit/get-adsense-report where they fit — they validate their inputs and explain their failures, and this does not.', 'devxpert-mcp' );
+		return __( 'Call one of a Site Kit module\'s own read datapoints directly and return what it returns, for anything the named abilities in this suite do not cover: listing Analytics properties and web data streams, Tag Manager containers, AdSense ad units and alerts, Search Console site lists, and so on. Discover the names with site-kit/list-module-datapoints, then pass the parameters that datapoint expects. Read-only: this reaches Site Kit\'s GET datapoints only, never the ones that create properties or rewrite tag configuration. Prefer site-kit/get-search-analytics, site-kit/get-analytics-report, site-kit/get-pagespeed-insights and site-kit/get-adsense-report where they fit: they validate their inputs and explain their failures, and this does not.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

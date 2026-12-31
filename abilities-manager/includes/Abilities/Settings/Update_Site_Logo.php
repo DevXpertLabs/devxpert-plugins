@@ -109,7 +109,7 @@ class Update_Site_Logo extends Ability_Definition {
 		$warnings            = array();
 
 		if ( ! $theme_supports_logo ) {
-			$warnings[] = __( 'The active theme does not declare custom-logo support — the logo is saved but the_custom_logo() will not render it. Use this only if the theme has its own logo wiring.', 'devxpert-mcp' );
+			$warnings[] = __( 'The active theme does not declare custom-logo support: the logo is saved but the_custom_logo() will not render it. Use this only if the theme has its own logo wiring.', 'devxpert-mcp' );
 		}
 
 		if ( 0 === $attachment_id ) {
@@ -193,11 +193,11 @@ class Update_Site_Logo extends Ability_Definition {
 
 		if ( $want_w > 0 && ! $flex_width && $w !== $want_w ) {
 			/* translators: 1: actual width, 2: recommended width */
-			$out[] = sprintf( __( 'Image width is %1$dpx — the active theme recommends %2$dpx (non-flexible).', 'devxpert-mcp' ), $w, $want_w );
+			$out[] = sprintf( __( 'Image width is %1$dpx: the active theme recommends %2$dpx (non-flexible).', 'devxpert-mcp' ), $w, $want_w );
 		}
 		if ( $want_h > 0 && ! $flex_height && $h !== $want_h ) {
 			/* translators: 1: actual height, 2: recommended height */
-			$out[] = sprintf( __( 'Image height is %1$dpx — the active theme recommends %2$dpx (non-flexible).', 'devxpert-mcp' ), $h, $want_h );
+			$out[] = sprintf( __( 'Image height is %1$dpx: the active theme recommends %2$dpx (non-flexible).', 'devxpert-mcp' ), $h, $want_h );
 		}
 		return $out;
 	}

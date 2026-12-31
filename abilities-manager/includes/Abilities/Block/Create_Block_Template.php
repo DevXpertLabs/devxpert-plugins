@@ -267,7 +267,7 @@ class Create_Block_Template extends Ability_Definition {
 			}
 			$child = Template_File::get_child_theme_dir();
 			if ( null !== $child && $child !== $dir ) {
-				$warnings[] = __( 'Writing to the parent theme — your changes will be lost if the theme is updated. Prefer source=child_theme.', 'devxpert-mcp' );
+				$warnings[] = __( 'Writing to the parent theme: your changes will be lost if the theme is updated. Prefer source=child_theme.', 'devxpert-mcp' );
 			}
 		} else {
 			$child = Template_File::get_child_theme_dir();
@@ -349,7 +349,7 @@ class Create_Block_Template extends Ability_Definition {
 		$warnings = array();
 		if ( ! $plugin['active'] ) {
 			/* translators: %s: plugin slug */
-			$warnings[] = sprintf( __( 'Plugin "%s" is inactive — the template will not register until the plugin is activated.', 'devxpert-mcp' ), $plugin_slug );
+			$warnings[] = sprintf( __( 'Plugin "%s" is inactive: the template will not register until the plugin is activated.', 'devxpert-mcp' ), $plugin_slug );
 		}
 
 		$templates_dir = Template_File::ensure_templates_dir( $plugin['path'] );

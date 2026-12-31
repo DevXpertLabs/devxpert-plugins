@@ -30,7 +30,7 @@ class Reorder_Sidebar extends Ability_Definition {
 			'name' => 'widgets/reorder-sidebar',
 			'args' => array(
 				'label'               => __( 'Reorder Sidebar', 'devxpert-mcp' ),
-				'description'         => __( 'Set the exact order of the widgets in a sidebar. The list must name every widget currently in that sidebar and nothing else — a partial list is refused rather than applied, because accepting one would silently drop every widget left out, which looks like a reorder and is a deletion.', 'devxpert-mcp' ),
+				'description'         => __( 'Set the exact order of the widgets in a sidebar. The list must name every widget currently in that sidebar and nothing else: a partial list is refused rather than applied, because accepting one would silently drop every widget left out, which looks like a reorder and is a deletion.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-widgets',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

@@ -121,7 +121,7 @@ class Unpause_Theme extends Ability_Definition {
 				'success'    => false,
 				'unpaused'   => false,
 				'candidates' => $resolved['candidates'],
-				'message'    => __( 'Ambiguous theme identifier — pass a more specific stylesheet or theme name.', 'devxpert-mcp' ),
+				'message'    => __( 'Ambiguous theme identifier: pass a more specific stylesheet or theme name.', 'devxpert-mcp' ),
 			);
 		}
 

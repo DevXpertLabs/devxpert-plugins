@@ -31,7 +31,7 @@ final class List_Free_Custom_Fields extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-free-custom-fields',
 			'args'           => array(
 				'label'               => __( 'List MailerPress custom-field definitions (free plugin)', 'devxpert-mcp' ),
-				'description'         => __( 'List every contact custom-field definition registered on the site. Distinct from `mailerpress-pro/list-custom-fields` — this dispatches to the FREE plugin\'s endpoint (`GET /custom-field/all`) which is available on ALL MailerPress installs, not just Pro ones. Useful for agents that need to discover custom fields on sites without MailerPress Pro.', 'devxpert-mcp' ),
+				'description'         => __( 'List every contact custom-field definition registered on the site. Distinct from `mailerpress-pro/list-custom-fields`: this dispatches to the FREE plugin\'s endpoint (`GET /custom-field/all`) which is available on ALL MailerPress installs, not just Pro ones. Useful for agents that need to discover custom fields on sites without MailerPress Pro.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

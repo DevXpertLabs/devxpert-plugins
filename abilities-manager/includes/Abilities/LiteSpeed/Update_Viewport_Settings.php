@@ -27,7 +27,7 @@ final class Update_Viewport_Settings extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change the viewport-image toggles, which stop above-the-fold images being lazy loaded. Note these only take effect once viewport data has been generated, which is a QUIC.cloud service outside this suite — the settings are writable here but will not change rendering on their own.',
+			'Change the viewport-image toggles, which stop above-the-fold images being lazy loaded. Note these only take effect once viewport data has been generated, which is a QUIC.cloud service outside this suite: the settings are writable here but will not change rendering on their own.',
 			'devxpert-mcp'
 		);
 	}

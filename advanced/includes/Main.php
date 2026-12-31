@@ -221,7 +221,7 @@ final class Main {
 						'priority'           => 30,
 						'beta'               => true,
 						'section_title'      => __( 'Fleet', 'devxpert-mcp' ),
-						'section_intro'      => __( 'Manage other WordPress sites from this one. Each site you add runs the free Devxpert MCP and connects by handing this site a security ID — no passwords are exchanged, and this site proves itself with a signature on every call.', 'devxpert-mcp' ),
+						'section_intro'      => __( 'Manage other WordPress sites from this one. Each site you add runs the free Devxpert MCP and connects by handing this site a security ID: no passwords are exchanged, and this site proves itself with a signature on every call.', 'devxpert-mcp' ),
 						'field_label'        => __( 'Enable Fleet', 'devxpert-mcp' ),
 						'toggle_label'       => __( 'Let this site manage other WordPress sites.', 'devxpert-mcp' ),
 						'toggle_description' => __( 'Switching this off hides the Fleet menu and stops the fleet tool answering, but does NOT disconnect anything: the sites you manage keep this hub\'s key until you remove them here, or their owner removes this hub there.', 'devxpert-mcp' ),
@@ -237,7 +237,7 @@ final class Main {
 						'priority'      => 10,
 						'section_title' => __( 'n8n Integration', 'devxpert-mcp' ),
 						'beta'          => true,
-						'section_intro' => __( 'The n8n integration is currently in Beta — the OAuth token issuance and audit-log paths are fully tested, but real-world workflow integrations across self-hosted / cloud / team n8n deployments are still being validated. Feature complete, not yet SLA-covered. Report issues at https://devxpert.com//issues.', 'devxpert-mcp' ),
+						'section_intro' => __( 'The n8n integration is currently in Beta: the OAuth token issuance and audit-log paths are fully tested, but real-world workflow integrations across self-hosted / cloud / team n8n deployments are still being validated. Feature complete, not yet SLA-covered. Report issues at https://devxpert.com//issues.', 'devxpert-mcp' ),
 						'field_label'   => __( 'Enable n8n Tab', 'devxpert-mcp' ),
 						'toggle_label'  => __( 'Show the n8n tab on every MCP server admin screen.', 'devxpert-mcp' ),
 

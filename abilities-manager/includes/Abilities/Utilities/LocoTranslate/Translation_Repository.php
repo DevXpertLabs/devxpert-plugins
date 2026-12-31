@@ -129,7 +129,7 @@ final class Translation_Repository {
 				'compile_failed',
 				sprintf(
 					/* translators: %s: file path. */
-					__( 'The PO file %s saved, but Loco could not compile the MO alongside it — so WordPress will keep serving the previous translations. Loco swallows this failure internally; the file sizes on disk are what reveal it.', 'devxpert-mcp' ),
+					__( 'The PO file %s saved, but Loco could not compile the MO alongside it: so WordPress will keep serving the previous translations. Loco swallows this failure internally; the file sizes on disk are what reveal it.', 'devxpert-mcp' ),
 					$po_path
 				)
 			);

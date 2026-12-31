@@ -29,7 +29,7 @@ class Unset_Site_Maintenance_Mode extends Ability_Definition {
 			'name' => 'site-health/unset-site-maintenance-mode',
 			'args' => array(
 				'label'               => __( 'Unset Site Maintenance Mode', 'devxpert-mcp' ),
-				'description'         => __( 'Deactivate WordPress core maintenance mode: delete the ABSPATH/.maintenance marker and clear the refresh cron. Idempotent — safe to call when maintenance mode is already inactive.', 'devxpert-mcp' ),
+				'description'         => __( 'Deactivate WordPress core maintenance mode: delete the ABSPATH/.maintenance marker and clear the refresh cron. Idempotent: safe to call when maintenance mode is already inactive.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-site-health',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

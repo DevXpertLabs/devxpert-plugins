@@ -37,7 +37,7 @@ final class Update_Workflow extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-workflow',
 			'args'           => array(
 				'label'               => __( 'Update a MailerPress workflow', 'devxpert-mcp' ),
-				'description'         => __( 'Full-replace update of a workflow. The `nodes` array wholly replaces the workflow\'s current step tree — fetch first via `get-workflow`, mutate, send back. Same shape as `create-workflow`. Same Pro gate applies if new non-TRIGGER steps are added.', 'devxpert-mcp' ),
+				'description'         => __( 'Full-replace update of a workflow. The `nodes` array wholly replaces the workflow\'s current step tree: fetch first via `get-workflow`, mutate, send back. Same shape as `create-workflow`. Same Pro gate applies if new non-TRIGGER steps are added.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

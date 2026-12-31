@@ -32,7 +32,7 @@ class Audit_Generic_Layout_Patterns extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Report how much of the page is built from the stock landing-page shapes: the split hero, the repeated 50/50 row, the equal-width grid. Each is a reasonable pattern on its own — this reports how many of them the page leans on at once, which is what makes one page indistinguishable from the next.', 'devxpert-mcp' );
+		return __( 'Report how much of the page is built from the stock landing-page shapes: the split hero, the repeated 50/50 row, the equal-width grid. Each is a reasonable pattern on its own: this reports how many of them the page leans on at once, which is what makes one page indistinguishable from the next.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -103,7 +103,7 @@ class Audit_Generic_Layout_Patterns extends Base_Audit_Ability {
 		return array(
 			'findings'        => $findings,
 			'recommendations' => array() === $findings ? array() : array(
-				array( 'suggestion' => __( 'Break one of these shapes deliberately — a full-bleed row, an offset split, a section that is not a grid — so the page has at least one moment that is its own.', 'devxpert-mcp' ) ),
+				array( 'suggestion' => __( 'Break one of these shapes deliberately (a full-bleed row, an offset split, a section that is not a grid) so the page has at least one moment that is its own.', 'devxpert-mcp' ) ),
 			),
 			'score'           => max( 0, 100 - count( $findings ) * 18 ),
 			'extras'          => array( 'row_count' => $total, 'multi_lane_rows' => count( $multi ) ),

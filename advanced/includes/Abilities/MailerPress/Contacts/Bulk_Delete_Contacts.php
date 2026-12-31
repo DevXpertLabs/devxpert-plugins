@@ -31,7 +31,7 @@ final class Bulk_Delete_Contacts extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/bulk-delete-contacts',
 			'args'           => array(
 				'label'               => __( 'Bulk delete MailerPress contacts (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Delete multiple MailerPress contacts in one call. Fires the delete webhook per contact. Requires `confirm_count` matching `count(ids)` as the guardrail against accidental mass deletion — mirrors Bulk_Update_Contacts (F014).', 'devxpert-mcp' ),
+				'description'         => __( 'Delete multiple MailerPress contacts in one call. Fires the delete webhook per contact. Requires `confirm_count` matching `count(ids)` as the guardrail against accidental mass deletion: mirrors Bulk_Update_Contacts (F014).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

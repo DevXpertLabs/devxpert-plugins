@@ -32,7 +32,7 @@ final class Create_Contact extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/create-contact',
 			'args' => array(
 				'label'               => __( 'Create a MailerPress contact', 'devxpert-mcp' ),
-				'description'         => __( 'Create a single MailerPress contact with email, optional first/last name, and optional list / tag / custom-field assignments. Behavior depends on MailerPress settings — double-opt-in installations will trigger a confirmation email; single-opt-in creates immediately.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a single MailerPress contact with email, optional first/last name, and optional list / tag / custom-field assignments. Behavior depends on MailerPress settings: double-opt-in installations will trigger a confirmation email; single-opt-in creates immediately.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

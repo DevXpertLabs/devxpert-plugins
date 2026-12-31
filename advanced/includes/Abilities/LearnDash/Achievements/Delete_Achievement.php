@@ -42,7 +42,7 @@ final class Delete_Achievement extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-achievement',
 			'args'           => array(
 				'label'               => __( 'Delete a LearnDash achievement (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Delete an achievement badge. DESTRUCTIVE. Requires confirm_title to exactly match the achievement\'s current title. Permanently deleting it (force=true) also erases every award of that badge for EVERY learner on the site and reduces all their points totals — that cascade is irreversible, so it additionally requires confirm_data_loss=true. Trashing it (force=false, the default) does not trigger the cascade and is reversible, so prefer that. To remove a badge from one learner instead, use revoke-achievement.', 'devxpert-mcp' ),
+				'description'         => __( 'Delete an achievement badge. DESTRUCTIVE. Requires confirm_title to exactly match the achievement\'s current title. Permanently deleting it (force=true) also erases every award of that badge for EVERY learner on the site and reduces all their points totals: that cascade is irreversible, so it additionally requires confirm_data_loss=true. Trashing it (force=false, the default) does not trigger the cascade and is reversible, so prefer that. To remove a badge from one learner instead, use revoke-achievement.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

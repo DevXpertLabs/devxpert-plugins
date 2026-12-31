@@ -158,7 +158,7 @@ final class Manage_Course extends Ability_Definition {
 
 				if ( empty( $payload ) && empty( $input['settings'] ) ) {
 					return LearnDash_Guard::failure(
-						__( 'Nothing to update — supply at least one post field or a settings object.', 'devxpert-mcp' ),
+						__( 'Nothing to update: supply at least one post field or a settings object.', 'devxpert-mcp' ),
 						'learndash_empty_update'
 					);
 				}

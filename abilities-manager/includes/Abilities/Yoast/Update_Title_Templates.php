@@ -27,7 +27,7 @@ final class Update_Title_Templates extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The SEO title and meta description TEMPLATES for every post type, taxonomy, archive and special page — the patterns like %%title%% %%sep%% %%sitename%% that Yoast expands per page. These set the default for content that has no per-post override; they do not change any individual post, which yoast-seo/update-post-seo-data does.',
+			'The SEO title and meta description TEMPLATES for every post type, taxonomy, archive and special page: the patterns like %%title%% %%sep%% %%sitename%% that Yoast expands per page. These set the default for content that has no per-post override; they do not change any individual post, which yoast-seo/update-post-seo-data does.',
 			'devxpert-mcp'
 		);
 	}

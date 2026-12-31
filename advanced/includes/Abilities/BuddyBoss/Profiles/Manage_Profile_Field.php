@@ -42,7 +42,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-profile-field',
 			'args'           => array(
 				'label'               => __( 'Create or update a profile field or field group', 'devxpert-mcp' ),
-				'description'         => __( 'Creates and updates xProfile fields and the groups that contain them. Use target=field with group_id to add a field, or target=group to add a group. A field\'s type CANNOT be changed after it is created — BuddyBoss quietly ignores a differing type on update, so this refuses it rather than let you believe a text field became a dropdown while the stored answers stayed in the old format; create a new field instead. Fields with options (selectbox, radio, checkbox, multiselectbox) need the options array. Deleting is handled by delete-profile-field and delete-profile-field-group, which are separate because their consequences differ.', 'devxpert-mcp' ),
+				'description'         => __( 'Creates and updates xProfile fields and the groups that contain them. Use target=field with group_id to add a field, or target=group to add a group. A field\'s type CANNOT be changed after it is created: BuddyBoss quietly ignores a differing type on update, so this refuses it rather than let you believe a text field became a dropdown while the stored answers stayed in the old format; create a new field instead. Fields with options (selectbox, radio, checkbox, multiselectbox) need the options array. Deleting is handled by delete-profile-field and delete-profile-field-group, which are separate because their consequences differ.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -81,7 +81,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 						'type'        => array(
 							'type'        => 'string',
 							'enum'        => array( 'textbox', 'textarea', 'selectbox', 'multiselectbox', 'radio', 'checkbox', 'datebox', 'url', 'telephone', 'number' ),
-							'description' => 'Field type. Settable only on create — it cannot be changed later.',
+							'description' => 'Field type. Settable only on create: it cannot be changed later.',
 						),
 						'is_required' => array(
 							'type'        => 'boolean',
@@ -177,7 +177,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass name or description.', 'devxpert-mcp' ),
+					__( 'Nothing to update: pass name or description.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}
@@ -285,7 +285,7 @@ final class Manage_Profile_Field extends Ability_Definition {
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass name, description, is_required, options or group_id.', 'devxpert-mcp' ),
+					__( 'Nothing to update: pass name, description, is_required, options or group_id.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}

@@ -30,7 +30,7 @@ final class Set_Primary_Term extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Set which term Yoast treats as a post\'s primary one in a taxonomy, controlling its breadcrumb trail and the category used in permalinks. The term must already be assigned to the post — setting one that is not produces a breadcrumb to a category the post is not in.',
+			'Set which term Yoast treats as a post\'s primary one in a taxonomy, controlling its breadcrumb trail and the category used in permalinks. The term must already be assigned to the post: setting one that is not produces a breadcrumb to a category the post is not in.',
 			'devxpert-mcp'
 		);
 	}

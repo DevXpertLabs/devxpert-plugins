@@ -45,7 +45,15 @@ final class CredentialNaming {
 	 *
 	 * @var string
 	 */
-	public const SEPARATOR = ' — ';
+	public const SEPARATOR = ' · ';
+
+	/**
+	 * Separator used by names created before 0.5.0, still read so existing
+	 * credentials keep counting against their server.
+	 *
+	 * @var string
+	 */
+	public const LEGACY_SEPARATOR = ' — ';
 
 	/**
 	 * Does this credential belong to this plugin?
@@ -96,7 +104,7 @@ final class CredentialNaming {
 	 * @return string[]
 	 */
 	private static function segments( string $name ): array {
-		return array_map( 'trim', explode( self::SEPARATOR, $name ) );
+		return array_map( 'trim', explode( self::SEPARATOR, str_replace( self::LEGACY_SEPARATOR, self::SEPARATOR, $name ) ) );
 	}
 
 	/**

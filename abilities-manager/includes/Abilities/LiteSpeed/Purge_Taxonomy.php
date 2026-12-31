@@ -29,7 +29,7 @@ final class Purge_Taxonomy extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Purge the cached archive pages for categories or tags. Accepts slugs or numeric term IDs — IDs are resolved to slugs, because LiteSpeed\'s own purge takes a slug and ignores anything it does not recognise. Terms that do not exist are reported back.',
+			'Purge the cached archive pages for categories or tags. Accepts slugs or numeric term IDs: IDs are resolved to slugs, because LiteSpeed\'s own purge takes a slug and ignores anything it does not recognise. Terms that do not exist are reported back.',
 			'devxpert-mcp'
 		);
 	}

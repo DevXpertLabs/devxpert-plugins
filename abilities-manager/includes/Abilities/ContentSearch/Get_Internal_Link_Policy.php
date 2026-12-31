@@ -30,7 +30,7 @@ class Get_Internal_Link_Policy extends Ability_Definition {
 			'name' => 'content-search/get-internal-link-policy',
 			'args' => array(
 				'label'               => __( 'Get Internal Link Policy', 'devxpert-mcp' ),
-				'description'         => __( 'Return the policy that governs internal-link suggestion creation and application. v1 policy is a static ruleset — future specs may make the ruleset editable via an options page.', 'devxpert-mcp' ),
+				'description'         => __( 'Return the policy that governs internal-link suggestion creation and application. v1 policy is a static ruleset: future specs may make the ruleset editable via an options page.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content-search',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

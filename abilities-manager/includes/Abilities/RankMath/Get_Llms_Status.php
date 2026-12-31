@@ -34,7 +34,7 @@ class Get_Llms_Status extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return everything about the Rank Math llms.txt route in one call: whether the module is active, which post types and taxonomies are included, whether the rewrite rule is actually persisted, and a live preview of the served output. If the module is active but the rule is missing the route will 404 — repair that with rank-math/refresh-llms-route.', 'devxpert-mcp' );
+		return __( 'Return everything about the Rank Math llms.txt route in one call: whether the module is active, which post types and taxonomies are included, whether the rewrite rule is actually persisted, and a live preview of the served output. If the module is active but the rule is missing the route will 404: repair that with rank-math/refresh-llms-route.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

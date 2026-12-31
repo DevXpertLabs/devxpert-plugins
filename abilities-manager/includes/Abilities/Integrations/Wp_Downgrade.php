@@ -61,7 +61,7 @@ final class Wp_Downgrade implements Devxpert_Toolset_Integration {
 	 */
 	public function toolset_description(): string {
 		return __(
-			'Hold WordPress core on a version you choose, instead of whatever is latest. Read the current pin, set one, or clear it. The important thing to understand: a pin does not move core — WP Downgrade only makes update checks offer the pinned version, and the move happens when a core update runs. Core only; it does not touch plugins or themes. This is the difference from core/rollback-wp-core, which moves core down once and is then undone by the next update check.',
+			'Hold WordPress core on a version you choose, instead of whatever is latest. Read the current pin, set one, or clear it. The important thing to understand: a pin does not move core; WP Downgrade only makes update checks offer the pinned version, and the move happens when a core update runs. Core only; it does not touch plugins or themes. This is the difference from core/rollback-wp-core, which moves core down once and is then undone by the next update check.',
 			'devxpert-mcp'
 		);
 	}

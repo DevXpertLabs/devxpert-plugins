@@ -41,7 +41,7 @@ final class Manage_Membership_Requests extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-membership-requests',
 			'args'           => array(
 				'label'               => __( 'List, approve or reject requests to join a group', 'devxpert-mcp' ),
-				'description'         => __( 'Handles requests FROM members TO join a group — the opposite direction from manage-group-invites, which is the group inviting members. Only private groups produce requests: public groups are joined directly and hidden groups are invitation-only, so an empty queue on those is expected rather than meaningful. action=list shows who is waiting, action=approve admits them, action=reject declines. Approving joins the member immediately.', 'devxpert-mcp' ),
+				'description'         => __( 'Handles requests FROM members TO join a group: the opposite direction from manage-group-invites, which is the group inviting members. Only private groups produce requests: public groups are joined directly and hidden groups are invitation-only, so an empty queue on those is expected rather than meaningful. action=list shows who is waiting, action=approve admits them, action=reject declines. Approving joins the member immediately.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

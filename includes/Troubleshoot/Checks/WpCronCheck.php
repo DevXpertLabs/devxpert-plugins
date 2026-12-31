@@ -107,8 +107,8 @@ final class WpCronCheck implements Check {
 			sprintf(
 				/* translators: 1: the reason the cleanup will not run, 2: number of OAuth rows */
 				_n(
-					'%1$s, so the daily OAuth cleanup will not run — and this site has %2$d OAuth record that will never be removed once it expires.',
-					'%1$s, so the daily OAuth cleanup will not run — and this site has %2$d OAuth records that will never be removed once they expire.',
+					'%1$s, so the daily OAuth cleanup will not run: and this site has %2$d OAuth record that will never be removed once it expires.',
+					'%1$s, so the daily OAuth cleanup will not run: and this site has %2$d OAuth records that will never be removed once they expire.',
 					$rows,
 					'devxpert-mcp'
 				),

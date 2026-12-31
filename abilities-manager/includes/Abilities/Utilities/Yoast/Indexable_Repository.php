@@ -108,7 +108,7 @@ final class Indexable_Repository {
 				'indexable_not_found',
 				sprintf(
 					/* translators: 1: kind, 2: subject */
-					__( 'Yoast has no indexable for %1$s "%2$s". On a non-production site the indexables table is often empty — check seo/get-indexing-status.', 'devxpert-mcp' ),
+					__( 'Yoast has no indexable for %1$s "%2$s". On a non-production site the indexables table is often empty: check seo/get-indexing-status.', 'devxpert-mcp' ),
 					$kind,
 					(string) $subject
 				)

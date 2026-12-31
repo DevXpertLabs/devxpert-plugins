@@ -29,7 +29,7 @@ final class Invalidate_Sitemap extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Clear Yoast\'s cached sitemap so the next request rebuilds it. Pass a type — a post type or taxonomy name — to clear just that one, or omit it to clear everything. Useful after a bulk import or a permalink change, when the sitemap still shows the old URLs.',
+			'Clear Yoast\'s cached sitemap so the next request rebuilds it. Pass a type (a post type or taxonomy name) to clear just that one, or omit it to clear everything. Useful after a bulk import or a permalink change, when the sitemap still shows the old URLs.',
 			'devxpert-mcp'
 		);
 	}

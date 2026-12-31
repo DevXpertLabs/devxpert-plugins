@@ -86,7 +86,7 @@ final class Asset_Lookup {
 				'ambiguous_identifier',
 				sprintf(
 					/* translators: 1: caller identifier, 2: best guess */
-					__( '"%1$s" is ambiguous — the closest match is "%2$s". Pass the plugin file or the exact folder name.', 'devxpert-mcp' ),
+					__( '"%1$s" is ambiguous: the closest match is "%2$s". Pass the plugin file or the exact folder name.', 'devxpert-mcp' ),
 					$identifier,
 					(string) $resolved['plugin_name']
 				)

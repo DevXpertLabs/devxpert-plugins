@@ -32,7 +32,7 @@ class Export_Settings extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Export Rank Math settings as a portable payload — all panels by default, or a chosen subset of general, titles, sitemap, role-manager and redirections. Take one of these before any bulk settings change so rank-math/import-settings can roll it back.', 'devxpert-mcp' );
+		return __( 'Export Rank Math settings as a portable payload: all panels by default, or a chosen subset of general, titles, sitemap, role-manager and redirections. Take one of these before any bulk settings change so rank-math/import-settings can roll it back.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

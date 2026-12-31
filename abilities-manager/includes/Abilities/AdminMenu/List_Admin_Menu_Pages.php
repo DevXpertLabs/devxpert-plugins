@@ -39,7 +39,7 @@ class List_Admin_Menu_Pages extends Ability_Definition {
 			'name' => 'admin-menu/list-admin-menu-pages',
 			'args' => array(
 				'label'               => __( 'List Admin Menu Pages', 'devxpert-mcp' ),
-				'description'         => __( 'Enumerate every top-level admin menu entry plus its submenus, with each entry\'s slug, required capability and URL. Called from an admin request this is the real menu and `complete` is true. Called over REST or MCP, where WordPress has not built its menu, it is reassembled by firing admin_menu — which yields pages added by plugins and themes but NOT WordPress\'s own built-in entries such as Dashboard, Posts and Settings, because those are declared by a core file that cannot safely be loaded outside the admin. In that case `complete` is false and a notice says so: treat a missing core page as unknown rather than absent. Read-only.', 'devxpert-mcp' ),
+				'description'         => __( 'Enumerate every top-level admin menu entry plus its submenus, with each entry\'s slug, required capability and URL. Called from an admin request this is the real menu and `complete` is true. Called over REST or MCP, where WordPress has not built its menu, it is reassembled by firing admin_menu: which yields pages added by plugins and themes but NOT WordPress\'s own built-in entries such as Dashboard, Posts and Settings, because those are declared by a core file that cannot safely be loaded outside the admin. In that case `complete` is false and a notice says so: treat a missing core page as unknown rather than absent. Read-only.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-admin-menu',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -180,7 +180,7 @@ class List_Admin_Menu_Pages extends Ability_Definition {
 		);
 
 		if ( $reconstructed ) {
-			$result['notice'] = __( "Rebuilt outside an admin request, so this lists pages added by plugins and themes only — WordPress's own built-in entries (Dashboard, Posts, Media, Settings and the rest) are declared by wp-admin/menu.php, which is not loaded here. Treat a missing core page as unknown rather than absent.", 'devxpert-mcp' );
+			$result['notice'] = __( "Rebuilt outside an admin request, so this lists pages added by plugins and themes only: WordPress's own built-in entries (Dashboard, Posts, Media, Settings and the rest) are declared by wp-admin/menu.php, which is not loaded here. Treat a missing core page as unknown rather than absent.", 'devxpert-mcp' );
 		}
 
 		return $result;

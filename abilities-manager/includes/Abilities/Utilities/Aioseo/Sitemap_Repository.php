@@ -130,7 +130,7 @@ final class Sitemap_Repository {
 			return array(
 				'mode'      => $mode,
 				'scheduled' => false,
-				'message'   => __( 'This sitemap is generated on request rather than written to files, so there is nothing to regenerate — the next request already reflects the current settings. Clear any page cache in front of the site if a stale sitemap is being served.', 'devxpert-mcp' ),
+				'message'   => __( 'This sitemap is generated on request rather than written to files, so there is nothing to regenerate: the next request already reflects the current settings. Clear any page cache in front of the site if a stale sitemap is being served.', 'devxpert-mcp' ),
 			);
 		}
 
@@ -149,7 +149,7 @@ final class Sitemap_Repository {
 		return array(
 			'mode'      => $mode,
 			'scheduled' => true,
-			'message'   => __( 'A static sitemap rebuild was scheduled, which is how AIOSEO does it after its own settings changes. Pass immediate=true to rebuild in this request instead — that can be slow on a large site.', 'devxpert-mcp' ),
+			'message'   => __( 'A static sitemap rebuild was scheduled, which is how AIOSEO does it after its own settings changes. Pass immediate=true to rebuild in this request instead: that can be slow on a large site.', 'devxpert-mcp' ),
 		);
 	}
 
@@ -227,7 +227,7 @@ final class Sitemap_Repository {
 		if ( is_array( $check ) && false === $check['reachable'] ) {
 			return sprintf(
 				/* translators: 1: sitemap index URL, 2: HTTP status or a transport error */
-				__( 'The sitemap is switched on but %1$s did not serve it (%2$s). With the settings correct, the usual causes are stale rewrite rules — re-save permalinks — or a server rule or security plugin intercepting the path.', 'devxpert-mcp' ),
+				__( 'The sitemap is switched on but %1$s did not serve it (%2$s). With the settings correct, the usual causes are stale rewrite rules (re-save permalinks) or a server rule or security plugin intercepting the path.', 'devxpert-mcp' ),
 				(string) $check['url'],
 				null === $check['status'] ? (string) ( $check['note'] ?? '' ) : (string) $check['status']
 			);
@@ -236,7 +236,7 @@ final class Sitemap_Repository {
 		if ( is_array( $check ) && empty( $check['looks_like_xml'] ) ) {
 			return sprintf(
 				/* translators: %s: sitemap index URL */
-				__( '%s responded, but not with XML — something is serving a page in the sitemap\'s place. Check for a published page at that path or a caching layer in front of it.', 'devxpert-mcp' ),
+				__( '%s responded, but not with XML: something is serving a page in the sitemap\'s place. Check for a published page at that path or a caching layer in front of it.', 'devxpert-mcp' ),
 				(string) $check['url']
 			);
 		}
@@ -249,7 +249,7 @@ final class Sitemap_Repository {
 		// index_check, and an earlier version still reported "reachable and serving XML" — an
 		// assertion about the one thing the caller had just asked us not to test.
 		if ( null === $check ) {
-			return __( 'The sitemap is switched on and configured to include content. Whether it is actually served was not checked — call again with fetch_index=true to confirm the index responds.', 'devxpert-mcp' );
+			return __( 'The sitemap is switched on and configured to include content. Whether it is actually served was not checked: call again with fetch_index=true to confirm the index responds.', 'devxpert-mcp' );
 		}
 
 		return __( 'The sitemap is switched on, reachable and serving XML.', 'devxpert-mcp' );

@@ -42,7 +42,7 @@ final class Manage_Group extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group',
 			'args'           => array(
 				'label'               => __( 'Create or update a social group', 'devxpert-mcp' ),
-				'description'         => __( 'Creates a group or updates an existing one: name, description, privacy status, parent group and group types. Note that `types` REPLACES the group\'s types — use append_types or remove_types to change them one at a time. Group types only exist when the site has enabled them; list-community-taxonomies reports which are available, and an empty list there means the feature is off rather than unconfigured. Use manage-group-settings for what a group can do — its forum, media permissions and who may invite — which lives on a different route. Changing status to hidden removes the group and its activity from every directory and feed, which to members is hard to distinguish from deletion, so change it deliberately. Deleting a group is delete-group, which is gated.', 'devxpert-mcp' ),
+				'description'         => __( 'Creates a group or updates an existing one: name, description, privacy status, parent group and group types. Note that `types` REPLACES the group\'s types: use append_types or remove_types to change them one at a time. Group types only exist when the site has enabled them; list-community-taxonomies reports which are available, and an empty list there means the feature is off rather than unconfigured. Use manage-group-settings for what a group can do (its forum, media permissions and who may invite) which lives on a different route. Changing status to hidden removes the group and its activity from every directory and feed, which to members is hard to distinguish from deletion, so change it deliberately. Deleting a group is delete-group, which is gated.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -192,7 +192,7 @@ final class Manage_Group extends Ability_Definition {
 
 				if ( empty( $params ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'Nothing to update — pass at least one of name, description, status, parent_id, types, append_types or remove_types.', 'devxpert-mcp' ),
+						__( 'Nothing to update: pass at least one of name, description, status, parent_id, types, append_types or remove_types.', 'devxpert-mcp' ),
 						'devxpert_nothing_to_update'
 					);
 				}

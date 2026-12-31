@@ -35,7 +35,7 @@ class List_Sitemap_Urls extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Fetch the served sitemap index and, by default, follow its child sitemaps to enumerate the URLs actually advertised to search engines. This reflects what is being served, which can differ from the current settings when the sitemap file cache is stale — clear it with rank-math/invalidate-sitemap-cache.', 'devxpert-mcp' );
+		return __( 'Fetch the served sitemap index and, by default, follow its child sitemaps to enumerate the URLs actually advertised to search engines. This reflects what is being served, which can differ from the current settings when the sitemap file cache is stale: clear it with rank-math/invalidate-sitemap-cache.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

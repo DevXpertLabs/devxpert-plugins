@@ -74,7 +74,7 @@ final class Search_Community extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/search-community',
 			'args'           => array(
 				'label'               => __( 'Search members, groups, forums and activity at once', 'devxpert-mcp' ),
-				'description'         => __( 'Searches several parts of the community for one term and returns the matches grouped by kind. BuddyBoss\'s Network Search feature has no REST endpoint, so this fans the term out across each component\'s own list route rather than querying a unified index — which means results are ranked within each kind and not against each other. The response always reports which kinds were actually searched and which were skipped because their component is switched off, so a thin result set is never mistaken for a thorough one.', 'devxpert-mcp' ),
+				'description'         => __( 'Searches several parts of the community for one term and returns the matches grouped by kind. BuddyBoss\'s Network Search feature has no REST endpoint, so this fans the term out across each component\'s own list route rather than querying a unified index: which means results are ranked within each kind and not against each other. The response always reports which kinds were actually searched and which were skipped because their component is switched off, so a thin result set is never mistaken for a thorough one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -224,7 +224,7 @@ final class Search_Community extends Ability_Definition {
 					'total_matches' => $total,
 					'searched'      => $searched,
 					'skipped'       => $skipped,
-					'note'          => __( 'Results are ranked within each kind, not across kinds — BuddyBoss exposes no unified search index over REST, so this queries each component separately.', 'devxpert-mcp' ),
+					'note'          => __( 'Results are ranked within each kind, not across kinds: BuddyBoss exposes no unified search index over REST, so this queries each component separately.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

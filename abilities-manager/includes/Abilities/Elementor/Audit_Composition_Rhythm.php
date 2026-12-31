@@ -32,7 +32,7 @@ class Audit_Composition_Rhythm extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Inspect the pacing of the page: how long it runs without variation in section shape. Reports the longest run of consecutive sections built the same way. A restrained page is not treated as a fault — only a page that never changes gear across a long stretch.', 'devxpert-mcp' );
+		return __( 'Inspect the pacing of the page: how long it runs without variation in section shape. Reports the longest run of consecutive sections built the same way. A restrained page is not treated as a fault: only a page that never changes gear across a long stretch.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -86,7 +86,7 @@ class Audit_Composition_Rhythm extends Base_Audit_Ability {
 		return array(
 			'findings'        => $findings,
 			'recommendations' => array() === $findings ? array() : array(
-				array( 'suggestion' => __( 'Interrupt the run — a full-width section, a different split, or simply more space — so the page has a beat somewhere in the middle.', 'devxpert-mcp' ) ),
+				array( 'suggestion' => __( 'Interrupt the run (a full-width section, a different split, or simply more space) so the page has a beat somewhere in the middle.', 'devxpert-mcp' ) ),
 			),
 			'score'           => max( 0, 100 - max( 0, $best_run - 3 ) * 15 ),
 			'extras'          => array( 'longest_run' => $best_run ),

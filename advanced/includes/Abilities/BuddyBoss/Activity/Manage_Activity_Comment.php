@@ -56,7 +56,7 @@ final class Manage_Activity_Comment extends Ability_Definition {
 						),
 						'activity_id' => array(
 							'type'        => 'integer',
-							'description' => 'Required for create — the item being commented on.',
+							'description' => 'Required for create: the item being commented on.',
 						),
 						'comment_id'  => array(
 							'type'        => 'integer',

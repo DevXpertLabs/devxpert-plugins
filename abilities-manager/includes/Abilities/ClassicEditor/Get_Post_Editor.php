@@ -31,7 +31,7 @@ final class Get_Post_Editor extends Base_Classic_Editor_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Which editor a given post will open in, and what decided it: a remembered choice from the last time it was edited, the block markup already in its content, the site default, or the post type\'s own support. Also reports when a remembered choice is being ignored — with user switching turned off there is no per-post logic at all, so a post that remembers the classic editor will still open in whatever the site default says.',
+			'Which editor a given post will open in, and what decided it: a remembered choice from the last time it was edited, the block markup already in its content, the site default, or the post type\'s own support. Also reports when a remembered choice is being ignored: with user switching turned off there is no per-post logic at all, so a post that remembers the classic editor will still open in whatever the site default says.',
 			'devxpert-mcp'
 		);
 	}
@@ -77,7 +77,7 @@ final class Get_Post_Editor extends Base_Classic_Editor_Ability {
 		return array(
 			array(
 				'slug'   => 'content/update-post-meta',
-				'reason' => __( 'To pin a post to one editor, write the post meta key classic-editor-remember with the value classic-editor or block-editor — note those differ from the classic and block the settings use.', 'devxpert-mcp' ),
+				'reason' => __( 'To pin a post to one editor, write the post meta key classic-editor-remember with the value classic-editor or block-editor: note those differ from the classic and block the settings use.', 'devxpert-mcp' ),
 			),
 			array(
 				'slug'   => 'content/delete-post-meta',
@@ -89,7 +89,7 @@ final class Get_Post_Editor extends Base_Classic_Editor_Ability {
 			),
 			array(
 				'slug'   => 'editor/get-editor-settings',
-				'reason' => __( 'If a remembered choice is being ignored, the reason is in the site settings — user switching is off.', 'devxpert-mcp' ),
+				'reason' => __( 'If a remembered choice is being ignored, the reason is in the site settings: user switching is off.', 'devxpert-mcp' ),
 			),
 		);
 	}

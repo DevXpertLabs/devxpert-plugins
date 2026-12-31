@@ -30,7 +30,7 @@ class Find_Related_Content extends Ability_Definition {
 			'name' => 'content-search/find-related-content',
 			'args' => array(
 				'label'               => __( 'Find Related Content', 'devxpert-mcp' ),
-				'description'         => __( 'Return posts related to a given post via shared taxonomy terms (categories + tags by default). Fallback implementation — no learned relevance model.', 'devxpert-mcp' ),
+				'description'         => __( 'Return posts related to a given post via shared taxonomy terms (categories + tags by default). Fallback implementation: no learned relevance model.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content-search',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

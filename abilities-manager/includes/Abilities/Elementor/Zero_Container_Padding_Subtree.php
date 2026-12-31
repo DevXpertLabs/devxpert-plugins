@@ -34,7 +34,7 @@ class Zero_Container_Padding_Subtree extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Remove padding overrides from containers and columns in a subtree so they fall back to the values the site kit defines. Use this when nested containers have accumulated padding that no longer matches anything. Only removes overrides — it does not set padding to zero, so the kit values take over. Every removal is reported with the value it removed.', 'devxpert-mcp' );
+		return __( 'Remove padding overrides from containers and columns in a subtree so they fall back to the values the site kit defines. Use this when nested containers have accumulated padding that no longer matches anything. Only removes overrides: it does not set padding to zero, so the kit values take over. Every removal is reported with the value it removed.', 'devxpert-mcp' );
 	}
 
 	protected function is_destructive(): bool {

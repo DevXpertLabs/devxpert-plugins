@@ -30,7 +30,7 @@ final class Update_Sitemap_Settings extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Turn the XML sitemap on or off. To change WHICH content appears in it, change the indexing settings for that post type or taxonomy with seo/update-archive-settings — Yoast derives sitemap membership from noindex rather than keeping a separate list.',
+			'Turn the XML sitemap on or off. To change WHICH content appears in it, change the indexing settings for that post type or taxonomy with seo/update-archive-settings: Yoast derives sitemap membership from noindex rather than keeping a separate list.',
 			'devxpert-mcp'
 		);
 	}

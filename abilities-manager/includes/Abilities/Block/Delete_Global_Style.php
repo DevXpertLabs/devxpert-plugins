@@ -290,7 +290,7 @@ class Delete_Global_Style extends Ability_Definition {
 			case 'plugin':
 				if ( 'plugin' === $src && false === ( $loc['plugin_active'] ?? true ) ) {
 					/* translators: %s: plugin slug */
-					$warnings[] = sprintf( __( 'Plugin "%s" is inactive — deleted the file directly anyway.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+					$warnings[] = sprintf( __( 'Plugin "%s" is inactive: deleted the file directly anyway.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 				}
 				$result = Global_Styles_File::delete_file( (string) ( $loc['path'] ?? '' ) );
 				if ( is_wp_error( $result ) ) {
@@ -316,7 +316,7 @@ class Delete_Global_Style extends Ability_Definition {
 		if ( ! empty( $remaining ) ) {
 			$warnings[] = __( 'Other copies still exist; WordPress will fall back to the next-highest-priority location (DB → child → parent → plugin).', 'devxpert-mcp' );
 		} else {
-			$warnings[] = __( 'No other copies remain — WordPress will fall back to the merged theme.json defaults.', 'devxpert-mcp' );
+			$warnings[] = __( 'No other copies remain: WordPress will fall back to the merged theme.json defaults.', 'devxpert-mcp' );
 		}
 
 		return array(

@@ -39,7 +39,7 @@ final class Get_Thread extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-thread',
 			'args'           => array(
 				'label'               => __( 'Read one private message thread', 'devxpert-mcp' ),
-				'description'         => __( 'Returns a message thread with its messages in chronological order, oldest first — BuddyBoss returns them newest-first, which reads a conversation backwards. This is private correspondence between members, readable here only because administrators hold the moderate capability, and the response names every participant so it is clear whose messages were opened. Use list-threads to find thread ids.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a message thread with its messages in chronological order, oldest first: BuddyBoss returns them newest-first, which reads a conversation backwards. This is private correspondence between members, readable here only because administrators hold the moderate capability, and the response names every participant so it is clear whose messages were opened. Use list-threads to find thread ids.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

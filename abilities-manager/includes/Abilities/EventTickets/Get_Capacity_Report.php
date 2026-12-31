@@ -30,7 +30,7 @@ final class Get_Capacity_Report extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The whole capacity picture for a post: whether a shared pool is in use and how much of it is left, plus every ticket with its own capacity, mode, stock, sold, pending and available. A ticket in global or capped mode has no meaningful capacity of its own — it draws from the pool — so reading one ticket in isolation tells you nothing about how many seats remain.',
+			'The whole capacity picture for a post: whether a shared pool is in use and how much of it is left, plus every ticket with its own capacity, mode, stock, sold, pending and available. A ticket in global or capped mode has no meaningful capacity of its own (it draws from the pool) so reading one ticket in isolation tells you nothing about how many seats remain.',
 			'devxpert-mcp'
 		);
 	}

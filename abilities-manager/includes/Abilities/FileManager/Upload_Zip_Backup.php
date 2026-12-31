@@ -48,7 +48,7 @@ class Upload_Zip_Backup extends Ability_Definition {
 			'name' => 'file-manager/upload-zip-backup',
 			'args' => array(
 				'label'               => __( 'Upload Zip Backup', 'devxpert-mcp' ),
-				'description'         => __( "Upload a zip archive to wp-content/uploads/devxpert-backups/ for later extraction via zip-extract. Three input modes:\n\n  1) \"data\" (base64) — single-shot, best for small zips.\n  2) \"url\" — server-side fetch via download_url().\n  3) \"data\" + \"chunk\" — session/index/is_final protocol; ≤ 8 MB base64 per chunk, ≤ 64 MB base64 per session, staged under devxpert-staging/.\n\nOn success the response carries file_path (ABSPATH-relative), file_url, size, and sha256; hand file_path to zip-extract on the destination site.", 'devxpert-mcp' ),
+				'description'         => __( "Upload a zip archive to wp-content/uploads/devxpert-backups/ for later extraction via zip-extract. Three input modes:\n\n  1) \"data\" (base64), single-shot, best for small zips.\n  2) \"url\", server-side fetch via download_url().\n  3) \"data\" + \"chunk\"; session/index/is_final protocol; ≤ 8 MB base64 per chunk, ≤ 64 MB base64 per session, staged under devxpert-staging/.\n\nOn success the response carries file_path (ABSPATH-relative), file_url, size, and sha256; hand file_path to zip-extract on the destination site.", 'devxpert-mcp' ),
 				'category'            => 'devxpert-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -303,7 +303,7 @@ class Upload_Zip_Backup extends Ability_Definition {
 				'success' => false,
 				'message' => sprintf(
 					/* translators: 1: expected index, 2: received index */
-					__( 'Chunk received out of order (expected %1$d, got %2$d). Session discarded — start over from index 0.', 'devxpert-mcp' ),
+					__( 'Chunk received out of order (expected %1$d, got %2$d). Session discarded: start over from index 0.', 'devxpert-mcp' ),
 					$expected_index,
 					$index
 				),
@@ -436,7 +436,7 @@ class Upload_Zip_Backup extends Ability_Definition {
 					'success' => false,
 					'message' => sprintf(
 						/* translators: 1: declared total, 2: received count */
-						__( 'Final chunk arrived with index=%2$d but "chunk.total"=%1$d — session discarded.', 'devxpert-mcp' ),
+						__( 'Final chunk arrived with index=%2$d but "chunk.total"=%1$d: session discarded.', 'devxpert-mcp' ),
 						$expected_total,
 						$index
 					),

@@ -312,7 +312,7 @@ class Delete_Block_Style_Variation extends Ability_Definition {
 			case 'plugin':
 				if ( 'plugin' === $src && false === ( $loc['plugin_active'] ?? true ) ) {
 					/* translators: %s: plugin slug */
-					$warnings[] = sprintf( __( 'Plugin "%s" is inactive — deleted the file directly anyway.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+					$warnings[] = sprintf( __( 'Plugin "%s" is inactive: deleted the file directly anyway.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 				}
 				$result = Variation_File::delete_file( (string) ( $loc['path'] ?? '' ) );
 				if ( is_wp_error( $result ) ) {
@@ -338,7 +338,7 @@ class Delete_Block_Style_Variation extends Ability_Definition {
 		if ( ! empty( $remaining ) ) {
 			$warnings[] = __( 'Other copies still exist; WordPress will fall back to the next-highest-priority location.', 'devxpert-mcp' );
 		} else {
-			$warnings[] = __( 'No other copies remain — this variation is fully removed.', 'devxpert-mcp' );
+			$warnings[] = __( 'No other copies remain: this variation is fully removed.', 'devxpert-mcp' );
 		}
 
 		return array(

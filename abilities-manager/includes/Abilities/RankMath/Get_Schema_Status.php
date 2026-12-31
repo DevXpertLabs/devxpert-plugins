@@ -88,7 +88,7 @@ class Get_Schema_Status extends Base_Rank_Math_Ability {
 		$status['message'] = '' === $status['publisher_name']
 			? sprintf(
 				/* translators: %s: resolved schema type */
-				__( 'Rank Math will emit a %s publisher entity, but no publisher name is set — search engines will have an incomplete knowledge-graph entry.', 'devxpert-mcp' ),
+				__( 'Rank Math will emit a %s publisher entity, but no publisher name is set: search engines will have an incomplete knowledge-graph entry.', 'devxpert-mcp' ),
 				$status['effective_schema_type']
 			)
 			: sprintf(

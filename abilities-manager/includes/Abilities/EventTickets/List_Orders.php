@@ -85,7 +85,7 @@ final class List_Orders extends Base_Event_Tickets_Ability {
 		return array(
 			array(
 				'slug'   => 'tickets/get-sales-summary',
-				'reason' => __( 'For totals rather than individual orders — it discloses nothing.', 'devxpert-mcp' ),
+				'reason' => __( 'For totals rather than individual orders: it discloses nothing.', 'devxpert-mcp' ),
 			),
 		);
 	}

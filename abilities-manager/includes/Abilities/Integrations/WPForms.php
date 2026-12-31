@@ -287,7 +287,7 @@ class WPForms extends Devxpert_Integration_Ability_Base implements Devxpert_Tool
 				'slug'        => 'wpforms/describe-editing-schema',
 				'label'       => __( 'Describe Editing Schema', 'devxpert-mcp' ),
 				'description' => __(
-					'Describe the shape WPForms expects when a form is edited — the field types available and the properties each one accepts. Read this before adding or updating a field.',
+					'Describe the shape WPForms expects when a form is edited: the field types available and the properties each one accepts. Read this before adding or updating a field.',
 					'devxpert-mcp'
 				),
 			),

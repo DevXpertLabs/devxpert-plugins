@@ -66,7 +66,7 @@ final class LogFilters {
 			array(
 				'label'               => __( 'List activity log filter values', 'devxpert-mcp' ),
 				'description'         => __(
-					'The values this site\'s activity log actually contains for the columns it indexes — event type, status, connection type, how it was invoked, method, component category and fleet peer — plus every MCP server with its id, slug and label. Call this before filtering with mcp-manager/query-logs: those filters are exact matches, so a guessed value returns an empty result that looks like a quiet site rather than a wrong filter. Filters this does not enumerate (client_name, connector_slug, component_name, invoked_name, server_slug) are readable off the events themselves. Reads only; changes nothing.',
+					'The values this site\'s activity log actually contains for the columns it indexes (event type, status, connection type, how it was invoked, method, component category and fleet peer) plus every MCP server with its id, slug and label. Call this before filtering with mcp-manager/query-logs: those filters are exact matches, so a guessed value returns an empty result that looks like a quiet site rather than a wrong filter. Filters this does not enumerate (client_name, connector_slug, component_name, invoked_name, server_slug) are readable off the events themselves. Reads only; changes nothing.',
 					'devxpert-mcp'
 				),
 				'category'            => QueryLogs::CATEGORY,
@@ -141,7 +141,7 @@ final class LogFilters {
 			'days'    => $days,
 			'filters' => Query::instance()->filter_options( $days ),
 			'servers' => self::servers(),
-			'note'    => __( 'Every filter on mcp-manager/query-logs is an exact match — pass one of these values verbatim rather than a fragment. This lists the columns the log indexes for filtering; client_name, connector_slug, component_name, invoked_name and server_slug are also filterable, and their values are visible on the events mcp-manager/query-logs returns.', 'devxpert-mcp' ),
+			'note'    => __( 'Every filter on mcp-manager/query-logs is an exact match: pass one of these values verbatim rather than a fragment. This lists the columns the log indexes for filtering; client_name, connector_slug, component_name, invoked_name and server_slug are also filterable, and their values are visible on the events mcp-manager/query-logs returns.', 'devxpert-mcp' ),
 		);
 	}
 

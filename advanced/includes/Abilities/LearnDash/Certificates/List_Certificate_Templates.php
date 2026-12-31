@@ -35,7 +35,7 @@ final class List_Certificate_Templates extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-certificate-templates',
 			'args'           => array(
 				'label'               => __( 'List LearnDash certificate templates', 'devxpert-mcp' ),
-				'description'         => __( 'List the certificate templates on this site. Each reports whether it is a Certificate Builder template or a legacy one — determined by reading the template\'s actual block content rather than its meta flag, which can disagree — plus which courses, quizzes or groups currently use it. A template in use by nothing issues no certificates.', 'devxpert-mcp' ),
+				'description'         => __( 'List the certificate templates on this site. Each reports whether it is a Certificate Builder template or a legacy one (determined by reading the template\'s actual block content rather than its meta flag, which can disagree) plus which courses, quizzes or groups currently use it. A template in use by nothing issues no certificates.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

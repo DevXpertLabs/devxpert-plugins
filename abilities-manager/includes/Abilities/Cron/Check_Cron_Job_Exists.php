@@ -29,7 +29,7 @@ class Check_Cron_Job_Exists extends Ability_Definition {
 			'name' => 'cron/check-cron-job-exists',
 			'args' => array(
 				'label'               => __( 'Check If Cron Job Exists', 'devxpert-mcp' ),
-				'description'         => __( 'Return whether a scheduled event exists for a hook (and optional args). Backed by wp_next_scheduled() — true if a future run is registered.', 'devxpert-mcp' ),
+				'description'         => __( 'Return whether a scheduled event exists for a hook (and optional args). Backed by wp_next_scheduled(): true if a future run is registered.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-cron',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

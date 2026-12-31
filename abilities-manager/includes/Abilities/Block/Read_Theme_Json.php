@@ -99,7 +99,7 @@ class Read_Theme_Json extends Ability_Definition {
 		return array(
 			array(
 				'slug'   => 'blocks/get-style-guide',
-				'reason' => __( 'If you only need design tokens — palette, typography scale, spacing scale, gradients, duotones — the style guide returns a normalized summary without the full theme.json tree and WordPress internals.', 'devxpert-mcp' ),
+				'reason' => __( 'If you only need design tokens (palette, typography scale, spacing scale, gradients, duotones) the style guide returns a normalized summary without the full theme.json tree and WordPress internals.', 'devxpert-mcp' ),
 				'saves'  => __( '~5-8x fewer tokens for typical design-system reads', 'devxpert-mcp' ),
 			),
 		);

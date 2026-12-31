@@ -140,7 +140,7 @@ final class Fetch_Translations extends Base_Loco_Ability {
 				'message'         => '' !== $wanted
 					? sprintf(
 						/* translators: %s: locale. */
-						__( 'WordPress has no %s language packs due. Either everything is current, or nothing official exists — translations/list-available-languages tells you which.', 'devxpert-mcp' ),
+						__( 'WordPress has no %s language packs due. Either everything is current, or nothing official exists: translations/list-available-languages tells you which.', 'devxpert-mcp' ),
 						$wanted
 					)
 					: __( 'WordPress has no language packs due. Either everything is current, or no bundle on this site has official translations.', 'devxpert-mcp' ),

@@ -31,7 +31,7 @@ final class Update_Post_Type_Seo extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change the Yoast settings for one post type — title and description templates, indexing, metabox visibility, schema defaults. Each key is routed to the settings area that owns it, so a mixed patch still passes through Yoast\'s per-group validation. Read seo/get-post-type-seo first for the exact key names.',
+			'Change the Yoast settings for one post type: title and description templates, indexing, metabox visibility, schema defaults. Each key is routed to the settings area that owns it, so a mixed patch still passes through Yoast\'s per-group validation. Read seo/get-post-type-seo first for the exact key names.',
 			'devxpert-mcp'
 		);
 	}

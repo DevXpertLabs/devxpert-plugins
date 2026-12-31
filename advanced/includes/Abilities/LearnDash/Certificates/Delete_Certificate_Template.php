@@ -35,7 +35,7 @@ final class Delete_Certificate_Template extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-certificate-template',
 			'args'           => array(
 				'label'               => __( 'Delete a LearnDash certificate template (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Delete a certificate template. DESTRUCTIVE. Requires confirm_title to exactly match the template\'s current title. If any course, quiz or group still uses it, they are left with a dangling reference and their learners silently stop getting certificates — LearnDash neither cleans this up nor warns — so that case additionally requires confirm_orphan_references=true, and the response lists exactly what was affected. Prefer force=false, which trashes the template and is reversible.', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a certificate template. DESTRUCTIVE. Requires confirm_title to exactly match the template\'s current title. If any course, quiz or group still uses it, they are left with a dangling reference and their learners silently stop getting certificates (LearnDash neither cleans this up nor warns) so that case additionally requires confirm_orphan_references=true, and the response lists exactly what was affected. Prefer force=false, which trashes the template and is reversible.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -30,7 +30,7 @@ final class Remove_Acf_Flex_Layout extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Remove one layout from a flexible-content field by its 1-based index. Later layouts shift down by one. Rejected with a typed error on a plain repeater — use custom-fields/remove-acf-repeater-row for those. Requires ACF PRO.',
+			'Remove one layout from a flexible-content field by its 1-based index. Later layouts shift down by one. Rejected with a typed error on a plain repeater: use custom-fields/remove-acf-repeater-row for those. Requires ACF PRO.',
 			'devxpert-mcp'
 		);
 	}

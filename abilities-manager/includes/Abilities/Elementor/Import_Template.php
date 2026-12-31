@@ -68,7 +68,7 @@ class Import_Template extends Ability_Definition {
 		$overwrite_id = absint( $input['overwrite_id'] ?? 0 );
 
 		if ( empty( $data ) || ! isset( $data['content'] ) || ! is_array( $data['content'] ) ) {
-			return array( 'success' => false, 'message' => __( 'Invalid export payload — content array required.', 'devxpert-mcp' ), 'error_code' => 'invalid_payload' );
+			return array( 'success' => false, 'message' => __( 'Invalid export payload: content array required.', 'devxpert-mcp' ), 'error_code' => 'invalid_payload' );
 		}
 		$template_type = isset( $data['template_type'] ) ? sanitize_key( (string) $data['template_type'] ) : 'page';
 

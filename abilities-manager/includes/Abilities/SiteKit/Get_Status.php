@@ -32,7 +32,7 @@ class Get_Status extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Report whether Site Kit by Google is set up and connected: the plugin version, whether setup was completed for the site, whether the WordPress user running this ability has connected their own Google account, which Google account that is, whether Google has verified site ownership, and which modules are active and connected. Also returns next_step, a plain sentence naming the one thing to do next. Run this first whenever another Site Kit ability reports that something is not connected — Site Kit stores one Google token per WordPress user, so a site can be fully set up while the current user still has no access.', 'devxpert-mcp' );
+		return __( 'Report whether Site Kit by Google is set up and connected: the plugin version, whether setup was completed for the site, whether the WordPress user running this ability has connected their own Google account, which Google account that is, whether Google has verified site ownership, and which modules are active and connected. Also returns next_step, a plain sentence naming the one thing to do next. Run this first whenever another Site Kit ability reports that something is not connected: Site Kit stores one Google token per WordPress user, so a site can be fully set up while the current user still has no access.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

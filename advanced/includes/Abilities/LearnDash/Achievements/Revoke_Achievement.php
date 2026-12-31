@@ -38,7 +38,7 @@ final class Revoke_Achievement extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/revoke-achievement',
 			'args'           => array(
 				'label'               => __( 'Revoke earned LearnDash achievements from a learner (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Remove badges a learner has earned. DESTRUCTIVE and irreversible — the award records are deleted outright and the learner\'s points total drops. Takes award_ids, which are the per-award row ids returned by list-user-achievements, not achievement post ids; a learner can hold the same badge more than once and each earn is separate. Requires confirm_user_email to match the learner. Deleting the achievement definition itself is a different and much wider operation — see delete-achievement.', 'devxpert-mcp' ),
+				'description'         => __( 'Remove badges a learner has earned. DESTRUCTIVE and irreversible: the award records are deleted outright and the learner\'s points total drops. Takes award_ids, which are the per-award row ids returned by list-user-achievements, not achievement post ids; a learner can hold the same badge more than once and each earn is separate. Requires confirm_user_email to match the learner. Deleting the achievement definition itself is a different and much wider operation: see delete-achievement.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -50,7 +50,7 @@ final class Revoke_Achievement extends Ability_Definition {
 					'properties' => array(
 						'user'               => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'award_ids'          => array(
 							'type'        => 'array',

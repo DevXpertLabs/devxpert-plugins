@@ -65,7 +65,7 @@ final class LearnDash_Guard {
 	/**
 	 * Human-readable category label for the abilities-manager UI.
 	 */
-	public const CATEGORY_LABEL = 'Devxpert — LearnDash';
+	public const CATEGORY_LABEL = 'Devxpert: LearnDash';
 
 	/**
 	 * Top-level `tab_group` for the abilities-manager Integrations page.
@@ -1519,7 +1519,7 @@ final class LearnDash_Guard {
 
 			if ( empty( $payload ) && empty( $input['settings'] ) ) {
 				return self::failure(
-					__( 'Nothing to update — supply at least one post field or a settings object.', 'devxpert-mcp' ),
+					__( 'Nothing to update: supply at least one post field or a settings object.', 'devxpert-mcp' ),
 					'learndash_empty_update'
 				);
 			}

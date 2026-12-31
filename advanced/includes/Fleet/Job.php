@@ -995,7 +995,7 @@ final class Job {
 				'devxpert_pro_fleet_bad_chunk',
 				sprintf(
 					/* translators: 1: the argument named for chunking, 2: comma-separated argument names. */
-					__( 'There is no list at "%1$s" to split. Use a dotted path when the list is nested — for a toolset call it is usually "parameters.<name>". The top-level arguments given are: %2$s', 'devxpert-mcp' ),
+					__( 'There is no list at "%1$s" to split. Use a dotted path when the list is nested: for a toolset call it is usually "parameters.<name>". The top-level arguments given are: %2$s', 'devxpert-mcp' ),
 					$argument,
 					array() === $arguments ? __( '(none)', 'devxpert-mcp' ) : implode( ', ', array_keys( $arguments ) )
 				),

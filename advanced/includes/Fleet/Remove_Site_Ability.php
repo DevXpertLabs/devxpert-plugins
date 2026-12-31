@@ -147,7 +147,7 @@ final class Remove_Site_Ability {
 		if ( '' === $needle ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_missing_site',
-				__( 'Name the site to remove — either its site key or its address.', 'devxpert-mcp' ),
+				__( 'Name the site to remove: either its site key or its address.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -190,7 +190,7 @@ final class Remove_Site_Ability {
 			'access_revoked' => false,
 			'message'        => sprintf(
 				/* translators: %s: site label. */
-				__( 'This hub no longer manages %s. The site still holds this hub\'s access key — to revoke it, remove this hub from that site\'s own Fleet settings.', 'devxpert-mcp' ),
+				__( 'This hub no longer manages %s. The site still holds this hub\'s access key: to revoke it, remove this hub from that site\'s own Fleet settings.', 'devxpert-mcp' ),
 				(string) $site['label']
 			),
 		);

@@ -49,7 +49,7 @@ class Create_Backup extends Base_Aioseo_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Snapshot the current All in One SEO settings so they can be restored later. Cheap and safe — take one before any bulk settings change, and the whole change becomes reversible with aioseo/manage-backup. Each call adds another backup, except that AIOSEO keys them by the second, so two calls within the same second produce one.', 'devxpert-mcp' );
+		return __( 'Snapshot the current All in One SEO settings so they can be restored later. Cheap and safe: take one before any bulk settings change, and the whole change becomes reversible with aioseo/manage-backup. Each call adds another backup, except that AIOSEO keys them by the second, so two calls within the same second produce one.', 'devxpert-mcp' );
 	}
 
 	/**

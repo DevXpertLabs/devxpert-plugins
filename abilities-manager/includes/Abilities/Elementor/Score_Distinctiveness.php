@@ -34,7 +34,7 @@ class Score_Distinctiveness extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Turn the structural repetition signals on a page into a single 0-100 distinctiveness score, with the components that produced it shown separately so the number can be argued with. Measures shape variety, ratio variety and furniture density — structure only. It cannot see colour, imagery or copy, and a high score is not a claim that a page looks good.', 'devxpert-mcp' );
+		return __( 'Turn the structural repetition signals on a page into a single 0-100 distinctiveness score, with the components that produced it shown separately so the number can be argued with. Measures shape variety, ratio variety and furniture density: structure only. It cannot see colour, imagery or copy, and a high score is not a claim that a page looks good.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -83,7 +83,7 @@ class Score_Distinctiveness extends Base_Audit_Ability {
 			),
 			'extras'          => array(
 				'components' => $components,
-				'basis'      => __( 'Structural signals only — this cannot see colour, typography, imagery or copy.', 'devxpert-mcp' ),
+				'basis'      => __( 'Structural signals only: this cannot see colour, typography, imagery or copy.', 'devxpert-mcp' ),
 			),
 		);
 	}

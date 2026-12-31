@@ -30,7 +30,7 @@ final class Get_Post_Type_Editor_Support extends Base_Classic_Editor_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Which editors each post type allows — the classic editor needs the post type to support "editor", and the block editor needs it to be block-editor eligible. Post type support has the last word over every other setting: a post type the block editor cannot handle will open in the classic editor whatever the site default, the user preference or the post\'s remembered choice say. Answers "why will this post type not use blocks" before anyone tries to change it.',
+			'Which editors each post type allows: the classic editor needs the post type to support "editor", and the block editor needs it to be block-editor eligible. Post type support has the last word over every other setting: a post type the block editor cannot handle will open in the classic editor whatever the site default, the user preference or the post\'s remembered choice say. Answers "why will this post type not use blocks" before anyone tries to change it.',
 			'devxpert-mcp'
 		);
 	}
@@ -74,7 +74,7 @@ final class Get_Post_Type_Editor_Support extends Base_Classic_Editor_Ability {
 		return array(
 			array(
 				'slug'   => 'content/list-post-types',
-				'reason' => __( 'For the post types themselves — labels, capabilities, whether they are public — rather than which editors they allow.', 'devxpert-mcp' ),
+				'reason' => __( 'For the post types themselves (labels, capabilities, whether they are public) rather than which editors they allow.', 'devxpert-mcp' ),
 			),
 		);
 	}

@@ -28,7 +28,7 @@ class Create_Form extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Create a contact form. Supplying only a title gives Contact Form 7\'s default template — name, email, subject, message and a submit button — which is usually the right starting point; add fields afterwards with contact-form-7/add-form-field. Supply a form template only if you already know the tag syntax. The new form is not visible to visitors until its shortcode is placed on a page.', 'devxpert-mcp' );
+		return __( 'Create a contact form. Supplying only a title gives Contact Form 7\'s default template (name, email, subject, message and a submit button) which is usually the right starting point; add fields afterwards with contact-form-7/add-form-field. Supply a form template only if you already know the tag syntax. The new form is not visible to visitors until its shortcode is placed on a page.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

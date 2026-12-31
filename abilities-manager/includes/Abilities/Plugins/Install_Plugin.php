@@ -53,7 +53,7 @@ class Install_Plugin extends Ability_Definition {
 						),
 						'version'  => array(
 							'type'        => 'string',
-							'description' => __( 'Install this exact published version instead of the latest. Matched exactly — 4.3 will not install 4.3.1. versions/list-asset-versions returns the valid values.', 'devxpert-mcp' ),
+							'description' => __( 'Install this exact published version instead of the latest. Matched exactly: 4.3 will not install 4.3.1. versions/list-asset-versions returns the valid values.', 'devxpert-mcp' ),
 						),
 						'activate' => array(
 							'type'        => 'boolean',

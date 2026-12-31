@@ -34,7 +34,7 @@ final class Send_Raw_Email extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/send-raw-email',
 			'args'           => array(
 				'label'               => __( 'Send a raw email via MailerPress', 'devxpert-mcp' ),
-				'description'         => __( 'Send a one-off transactional email via MailerPress\'s currently-active provider. Bypasses campaigns entirely — just delivers `html` to `to` with the given subject. External side-effect: an email is actually dispatched. Optional `key` selects a specific provider by service key (defaults to active provider).', 'devxpert-mcp' ),
+				'description'         => __( 'Send a one-off transactional email via MailerPress\'s currently-active provider. Bypasses campaigns entirely: just delivers `html` to `to` with the given subject. External side-effect: an email is actually dispatched. Optional `key` selects a specific provider by service key (defaults to active provider).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

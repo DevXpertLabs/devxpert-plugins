@@ -41,7 +41,7 @@ final class Send_Message extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/send-message',
 			'args'           => array(
 				'label'               => __( 'Send a private message or reply to a thread', 'devxpert-mcp' ),
-				'description'         => __( 'Sends a private message. Pass recipients to start a new thread, or thread_id to reply to an existing one. THIS CANNOT BE UNDONE: the message lands in real inboxes and usually sends email, and deleting the thread later removes it from the sender\'s view but not from the recipients\'. sender_id makes the message appear to come from that member with nothing to indicate an administrator wrote it — use it deliberately, and note the response always reports who it was attributed to. Use search-recipients to resolve names to ids before sending.', 'devxpert-mcp' ),
+				'description'         => __( 'Sends a private message. Pass recipients to start a new thread, or thread_id to reply to an existing one. THIS CANNOT BE UNDONE: the message lands in real inboxes and usually sends email, and deleting the thread later removes it from the sender\'s view but not from the recipients\'. sender_id makes the message appear to come from that member with nothing to indicate an administrator wrote it: use it deliberately, and note the response always reports who it was attributed to. Use search-recipients to resolve names to ids before sending.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

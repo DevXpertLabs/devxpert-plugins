@@ -29,7 +29,7 @@ class Delete_Term extends Ability_Definition {
 			'name' => 'taxonomies/delete-term',
 			'args' => array(
 				'label'               => __( 'Delete Term', 'devxpert-mcp' ),
-				'description'         => __( 'Delete a term in a taxonomy via DELETE /wp/v2/{rest_base}/{id}. Terms do not support trash — force=true is sent implicitly.', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a term in a taxonomy via DELETE /wp/v2/{rest_base}/{id}. Terms do not support trash: force=true is sent implicitly.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-taxonomies',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

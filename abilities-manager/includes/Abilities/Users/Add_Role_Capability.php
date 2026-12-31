@@ -36,7 +36,7 @@ class Add_Role_Capability extends Ability_Definition {
 			'name' => 'users/add-role-capability',
 			'args' => array(
 				'label'               => __( 'Add Role Capability', 'devxpert-mcp' ),
-				'description'         => __( 'Grant a single capability to an existing WordPress role. Idempotent — regranting a capability the role already holds is a no-op success.', 'devxpert-mcp' ),
+				'description'         => __( 'Grant a single capability to an existing WordPress role. Idempotent: regranting a capability the role already holds is a no-op success.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-users',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

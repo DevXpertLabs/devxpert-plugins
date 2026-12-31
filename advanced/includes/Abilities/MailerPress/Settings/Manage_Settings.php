@@ -40,7 +40,7 @@ final class Manage_Settings extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/manage-settings',
 			'args'           => array(
 				'label'               => __( 'Manage MailerPress settings (omnibus)', 'devxpert-mcp' ),
-				'description'         => __( 'Read / write MailerPress plugin settings via a single omnibus surface. `action` picks the operation: `get-active-provider` (info read), `connect-provider` (add or update a provider), `disconnect-provider` (drop the active provider), `set-primary-email-service` (choose active provider), `export-settings` (dump), `import-settings` (restore). Sub-params depend on the action — see per-action notes.', 'devxpert-mcp' ),
+				'description'         => __( 'Read / write MailerPress plugin settings via a single omnibus surface. `action` picks the operation: `get-active-provider` (info read), `connect-provider` (add or update a provider), `disconnect-provider` (drop the active provider), `set-primary-email-service` (choose active provider), `export-settings` (dump), `import-settings` (restore). Sub-params depend on the action: see per-action notes.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

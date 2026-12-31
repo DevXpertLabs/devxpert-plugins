@@ -334,7 +334,7 @@ class Create_Global_Style extends Ability_Definition {
 			}
 			$child = Global_Styles_File::get_child_theme_dir();
 			if ( null !== $child && $child !== $dir ) {
-				$warnings[] = __( 'Writing to the parent theme — your changes will be lost when the theme updates. Prefer source=child_theme.', 'devxpert-mcp' );
+				$warnings[] = __( 'Writing to the parent theme: your changes will be lost when the theme updates. Prefer source=child_theme.', 'devxpert-mcp' );
 			}
 		}
 
@@ -426,7 +426,7 @@ class Create_Global_Style extends Ability_Definition {
 		$warnings = $this->ignored_warnings();
 		if ( ! $plugin['active'] ) {
 			/* translators: %s: plugin slug */
-			$warnings[] = sprintf( __( 'Plugin "%s" is inactive — its theme.json will not register until the plugin is activated.', 'devxpert-mcp' ), $plugin_slug );
+			$warnings[] = sprintf( __( 'Plugin "%s" is inactive: its theme.json will not register until the plugin is activated.', 'devxpert-mcp' ), $plugin_slug );
 		}
 
 		return array(
@@ -454,7 +454,7 @@ class Create_Global_Style extends Ability_Definition {
 		$warnings = array();
 		foreach ( $this->ignored as $path ) {
 			/* translators: %s: JSON path that was not saved. */
-			$warnings[] = sprintf( __( 'ignored: %s — outside the section you named, so it was not saved.', 'devxpert-mcp' ), $path );
+			$warnings[] = sprintf( __( 'ignored: %s is outside the section you named, so it was not saved.', 'devxpert-mcp' ), $path );
 		}
 
 		return $warnings;

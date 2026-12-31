@@ -38,7 +38,7 @@ final class Delete_Thread extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-thread',
 			'args'           => array(
 				'label'               => __( 'Delete a message thread from one member\'s mailbox', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE. Removes a message thread from ONE participant\'s mailbox — the other participants keep their copies, so this does not erase the conversation from the site. For the member it does affect there is no trash and no undo. Requires confirm_message_count to match the number of messages in the thread, because a subject line says nothing about how much correspondence it covers. Use manage-thread with archived=true to get a thread out of the way reversibly.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE. Removes a message thread from ONE participant\'s mailbox: the other participants keep their copies, so this does not erase the conversation from the site. For the member it does affect there is no trash and no undo. Requires confirm_message_count to match the number of messages in the thread, because a subject line says nothing about how much correspondence it covers. Use manage-thread with archived=true to get a thread out of the way reversibly.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

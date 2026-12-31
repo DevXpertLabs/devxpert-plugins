@@ -34,7 +34,7 @@ final class List_User_Courses extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-user-courses',
 			'args'           => array(
 				'label'               => __( 'List the courses a LearnDash learner can access', 'devxpert-mcp' ),
-				'description'         => __( 'List every course a learner can access, whether that access came from direct enrolment, from a group they belong to, or from the course being open to everyone. Returns each course with the learner\'s status and completion percentage. Pass the learner as a user id, login or email. Note this is "can access", not "was enrolled in" — use get-access-info on a single course to see which of the three applies.', 'devxpert-mcp' ),
+				'description'         => __( 'List every course a learner can access, whether that access came from direct enrolment, from a group they belong to, or from the course being open to everyone. Returns each course with the learner\'s status and completion percentage. Pass the learner as a user id, login or email. Note this is "can access", not "was enrolled in": use get-access-info on a single course to see which of the three applies.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -46,7 +46,7 @@ final class List_User_Courses extends Ability_Definition {
 					'properties' => array(
 						'user'             => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'include_progress' => array(
 							'type'        => 'boolean',

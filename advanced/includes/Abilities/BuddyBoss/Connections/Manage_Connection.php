@@ -41,7 +41,7 @@ final class Manage_Connection extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-connection',
 			'args'           => array(
 				'label'               => __( 'List, request, accept or remove member connections', 'devxpert-mcp' ),
-				'description'         => __( 'Handles both kinds of link between members: friendships, which are mutual and need accepting, and following, which is one-way and immediate. action=list shows CONFIRMED friendships by default — note that BuddyBoss\'s own default is the opposite, returning only pending requests, which reads as an answer while being very nearly its inverse; pass state=pending for those. action=request sends a friend request, accept and reject answer one, remove ends an existing friendship, and follow/unfollow work on the separate Follow feature. A site may have either component enabled without the other, and each action reports which it used.', 'devxpert-mcp' ),
+				'description'         => __( 'Handles both kinds of link between members: friendships, which are mutual and need accepting, and following, which is one-way and immediate. action=list shows CONFIRMED friendships by default: note that BuddyBoss\'s own default is the opposite, returning only pending requests, which reads as an answer while being very nearly its inverse; pass state=pending for those. action=request sends a friend request, accept and reject answer one, remove ends an existing friendship, and follow/unfollow work on the separate Follow feature. A site may have either component enabled without the other, and each action reports which it used.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -151,7 +151,7 @@ final class Manage_Connection extends Ability_Definition {
 
 		if ( $user_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'list needs user_id — whose connections to read. Without it BuddyBoss would answer for the account running this request.', 'devxpert-mcp' ),
+				__( 'list needs user_id: whose connections to read. Without it BuddyBoss would answer for the account running this request.', 'devxpert-mcp' ),
 				'devxpert_missing_user_id'
 			);
 		}
@@ -202,7 +202,7 @@ final class Manage_Connection extends Ability_Definition {
 				'returned'    => count( $rows ),
 				'total'       => BuddyBoss_Guard::total_from( $response ),
 				'note'        => 'pending' === $state
-					? __( 'These are unanswered requests. `direction` says whether this member sent it (outgoing) or received it (incoming) — only incoming ones can be accepted by them.', 'devxpert-mcp' )
+					? __( 'These are unanswered requests. `direction` says whether this member sent it (outgoing) or received it (incoming): only incoming ones can be accepted by them.', 'devxpert-mcp' )
 					: null,
 			)
 		);
@@ -252,7 +252,7 @@ final class Manage_Connection extends Ability_Definition {
 				'action'       => 'request',
 				'initiator_id' => $initiator,
 				'friend_id'    => $target,
-				'note'         => __( 'A request was sent. It is pending until the other member accepts — it is not a connection yet.', 'devxpert-mcp' ),
+				'note'         => __( 'A request was sent. It is pending until the other member accepts: it is not a connection yet.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -326,7 +326,7 @@ final class Manage_Connection extends Ability_Definition {
 			array(
 				'action'        => 'remove',
 				'friendship_id' => $friendship_id,
-				'note'          => __( 'The connection was ended. Both members can request again — this is not a block; use manage-block for that.', 'devxpert-mcp' ),
+				'note'          => __( 'The connection was ended. Both members can request again: this is not a block; use manage-block for that.', 'devxpert-mcp' ),
 			)
 		);
 	}

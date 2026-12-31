@@ -39,7 +39,7 @@ final class Get_Activity extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-activity',
 			'args'           => array(
 				'label'               => __( 'Get one activity item and its comments', 'devxpert-mcp' ),
-				'description'         => __( 'Returns a single activity item — author, component, type, privacy, spam flag and content — together with its comment thread. The comments matter more than the item usually does: deleting an activity item deletes every comment beneath it, and that subtree is often far larger than the post that started it. The comment count returned here is the number delete-activity checks confirm_comment_count against, so read this first when planning a deletion.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a single activity item (author, component, type, privacy, spam flag and content) together with its comment thread. The comments matter more than the item usually does: deleting an activity item deletes every comment beneath it, and that subtree is often far larger than the post that started it. The comment count returned here is the number delete-activity checks confirm_comment_count against, so read this first when planning a deletion.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

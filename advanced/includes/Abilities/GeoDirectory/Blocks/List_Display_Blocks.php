@@ -76,7 +76,7 @@ final class List_Display_Blocks extends Ability_Definition {
 		'map-pinpoint'         => array( 'map_pinpoint', 'map', 'A single pinpoint map.' ),
 
 		// Single-listing (detail) template page.
-		'single-tabs'          => array( 'single_tabs', 'single', 'The tabbed section on a listing page. Its contents are configured separately — see geodirectory/list-listing-tabs.' ),
+		'single-tabs'          => array( 'single_tabs', 'single', 'The tabbed section on a listing page. Its contents are configured separately: see geodirectory/list-listing-tabs.' ),
 		'single-taxonomies'    => array( 'single_taxonomies', 'single', "The listing's categories and tags." ),
 		'single-reviews'       => array( 'single_reviews', 'single', 'The reviews list and review form.' ),
 		'single-next-prev'     => array( 'single_next_prev', 'single', 'Previous/next listing navigation.' ),

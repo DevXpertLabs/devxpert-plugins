@@ -132,7 +132,7 @@ final class Design_Audit_Runner {
 			// The score is a MEAN across audits, so audits that found nothing pull it up:
 			// a page with real findings can still read in the eighties. Stated here so the
 			// number is interpreted rather than trusted — the findings are the substance.
-			'score_basis'     => __( 'Mean score across every audit that returned one. Audits finding nothing score 100, so this rises with the number of audits run — read the findings, not the number.', 'devxpert-mcp' ),
+			'score_basis'     => __( 'Mean score across every audit that returned one. Audits finding nothing score 100, so this rises with the number of audits run: read the findings, not the number.', 'devxpert-mcp' ),
 			'lowest_score'    => array() === $scores_seen ? null : min( $scores_seen ),
 			'source_policy'   => 'elementor_docs_first',
 			'guidance_basis'  => 'grounded in Elementor.com official documentation',

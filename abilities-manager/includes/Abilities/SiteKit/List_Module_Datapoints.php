@@ -31,7 +31,7 @@ class List_Module_Datapoints extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'List the datapoints one Site Kit module can serve — the named requests its own dashboard makes, such as "report", "searchanalytics", "properties" or "webdatastreams". Pair it with site-kit/get-module-data to reach anything the named abilities in this suite do not already cover. The names are read from the installed Site Kit build, so they describe this site rather than a documented set that may differ by version.', 'devxpert-mcp' );
+		return __( 'List the datapoints one Site Kit module can serve: the named requests its own dashboard makes, such as "report", "searchanalytics", "properties" or "webdatastreams". Pair it with site-kit/get-module-data to reach anything the named abilities in this suite do not already cover. The names are read from the installed Site Kit build, so they describe this site rather than a documented set that may differ by version.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

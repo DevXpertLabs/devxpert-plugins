@@ -35,7 +35,7 @@ class Sync_Component_Variant extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Make repeated instances of the same widget type agree on their styling, by finding the most common variant among them and applying it to the rest. Useful where the same button or icon box has drifted apart across a page. Only styling settings are copied — never the text, link, image or any other content, so each instance keeps saying what it said.', 'devxpert-mcp' );
+		return __( 'Make repeated instances of the same widget type agree on their styling, by finding the most common variant among them and applying it to the rest. Useful where the same button or icon box has drifted apart across a page. Only styling settings are copied: never the text, link, image or any other content, so each instance keeps saying what it said.', 'devxpert-mcp' );
 	}
 
 	protected function is_destructive(): bool {

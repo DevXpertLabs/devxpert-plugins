@@ -132,7 +132,7 @@ final class Delete_Listing_Tab extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: tab id, 2: listing post type */
-						__( 'Guardrail lookup failed — no tab with id %1$d exists for %2$s. Delete aborted.', 'devxpert-mcp' ),
+						__( 'Guardrail lookup failed: no tab with id %1$d exists for %2$s. Delete aborted.', 'devxpert-mcp' ),
 						$id,
 						$post_type
 					),

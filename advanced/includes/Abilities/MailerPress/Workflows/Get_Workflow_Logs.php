@@ -32,7 +32,7 @@ final class Get_Workflow_Logs extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-workflow-logs',
 			'args'           => array(
 				'label'               => __( 'Get MailerPress workflow execution logs', 'devxpert-mcp' ),
-				'description'         => __( 'Paginated per-job execution log for a workflow. `status` filter accepts only FAILED or COMPLETED — MailerPress internally normalizes EXITED to FAILED for display. Use for post-run diagnostics.', 'devxpert-mcp' ),
+				'description'         => __( 'Paginated per-job execution log for a workflow. `status` filter accepts only FAILED or COMPLETED: MailerPress internally normalizes EXITED to FAILED for display. Use for post-run diagnostics.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

@@ -28,7 +28,7 @@ class Get_Additional_Settings extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return a form\'s additional settings as parsed key/value pairs, flagging which are behaviour switches this suite can write. These are easy to miss and consequential — skip_mail turns off all mail for a form while the form still reports success to visitors, and demo_mode stops submissions being processed at all. Check here first when a form appears to work but nothing arrives.', 'devxpert-mcp' );
+		return __( 'Return a form\'s additional settings as parsed key/value pairs, flagging which are behaviour switches this suite can write. These are easy to miss and consequential: skip_mail turns off all mail for a form while the form still reports success to visitors, and demo_mode stops submissions being processed at all. Check here first when a form appears to work but nothing arrives.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

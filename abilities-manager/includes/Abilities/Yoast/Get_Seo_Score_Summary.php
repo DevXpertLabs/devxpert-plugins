@@ -29,7 +29,7 @@ final class Get_Seo_Score_Summary extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'How the site\'s published posts distribute across Yoast\'s SEO score bands — good, needs improvement, bad, and not analysed. The one-call answer to "how is our SEO doing", and the way to see how much of the site has never been analysed at all.',
+			'How the site\'s published posts distribute across Yoast\'s SEO score bands: good, needs improvement, bad, and not analysed. The one-call answer to "how is our SEO doing", and the way to see how much of the site has never been analysed at all.',
 			'devxpert-mcp'
 		);
 	}

@@ -33,7 +33,7 @@ class List_404_Errors extends Base_Redirection_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return the 404 error log — URLs that visitors requested and that returned nothing. Grouped by URL with a hit count by default, so you can see which missing URLs matter most and turn them into redirects with redirects/create-redirect. Pass group_by: none for individual log rows. Read-only.', 'devxpert-mcp' );
+		return __( 'Return the 404 error log: URLs that visitors requested and that returned nothing. Grouped by URL with a hit count by default, so you can see which missing URLs matter most and turn them into redirects with redirects/create-redirect. Pass group_by: none for individual log rows. Read-only.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

@@ -69,7 +69,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-litespeed-cache',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — LiteSpeed Cache', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: LiteSpeed Cache', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for managing LiteSpeed Cache: purging, cache and optimisation settings, lazy loading, the crawler, database reporting, object and browser cache, and configuration presets.', 'devxpert-mcp' ),
 			)
 		);

@@ -38,7 +38,7 @@ final class Convert_To_Builder extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/convert-certificate-to-builder',
 			'args'           => array(
 				'label'               => __( 'Convert a legacy LearnDash certificate to the builder (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Convert a legacy certificate template to a Certificate Builder one. DESTRUCTIVE: the entire legacy body is replaced by an empty builder template. The old content is backed up to the ld_certificate_builder_old_content meta first, which is the only way to recover it, so requires confirm_title to match the template. A background image is needed for the result to be viewable — pass background_attachment_id, or set one afterwards with manage-certificate-template. Already-converted templates are refused rather than re-emptied.', 'devxpert-mcp' ),
+				'description'         => __( 'Convert a legacy certificate template to a Certificate Builder one. DESTRUCTIVE: the entire legacy body is replaced by an empty builder template. The old content is backed up to the ld_certificate_builder_old_content meta first, which is the only way to recover it, so requires confirm_title to match the template. A background image is needed for the result to be viewable: pass background_attachment_id, or set one afterwards with manage-certificate-template. Already-converted templates are refused rather than re-emptied.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -62,7 +62,7 @@ final class Convert_To_Builder extends Ability_Definition {
 						'background_attachment_id' => array(
 							'type'        => 'integer',
 							'minimum'     => 1,
-							'description' => 'Media library attachment id to use as the background. Strongly recommended — without one the converted template cannot be viewed.',
+							'description' => 'Media library attachment id to use as the background. Strongly recommended: without one the converted template cannot be viewed.',
 						),
 					),
 				),

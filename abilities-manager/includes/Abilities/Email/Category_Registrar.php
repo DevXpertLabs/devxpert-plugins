@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-email',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Email Delivery', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Email Delivery', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for email delivery: how the site sends mail, whether it can, and a real test send.', 'devxpert-mcp' ),
 			)
 		);

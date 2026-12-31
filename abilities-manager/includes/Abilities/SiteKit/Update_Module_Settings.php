@@ -38,7 +38,7 @@ class Update_Module_Settings extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Change the stored settings of one Site Kit module: which Analytics 4 property and measurement ID the site reports to, which Search Console property it reads, which Tag Manager container it uses, whether each module places its snippet on the page, and who is excluded from tracking. Pass only the keys you want changed — everything else is left alone. Read the current values first with site-kit/get-module-settings; a key that does not already exist on the module is ignored and named back to you rather than silently dropped. Changing a connection setting such as propertyID makes Site Kit reassign that module\'s owner to the WordPress user running this ability, which decides whose Google credentials serve the module\'s data to anyone reading a shared dashboard — the response reports when that happened. ownerID itself and any credential keys are refused.', 'devxpert-mcp' );
+		return __( 'Change the stored settings of one Site Kit module: which Analytics 4 property and measurement ID the site reports to, which Search Console property it reads, which Tag Manager container it uses, whether each module places its snippet on the page, and who is excluded from tracking. Pass only the keys you want changed: everything else is left alone. Read the current values first with site-kit/get-module-settings; a key that does not already exist on the module is ignored and named back to you rather than silently dropped. Changing a connection setting such as propertyID makes Site Kit reassign that module\'s owner to the WordPress user running this ability, which decides whose Google credentials serve the module\'s data to anyone reading a shared dashboard: the response reports when that happened. ownerID itself and any credential keys are refused.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -123,7 +123,7 @@ class Update_Module_Settings extends Base_Site_Kit_Ability {
 		$parts[] = array() === $result['changed']
 			? sprintf(
 				/* translators: %s: module slug */
-				__( 'Nothing changed on the Site Kit "%s" module — every key already held the value given.', 'devxpert-mcp' ),
+				__( 'Nothing changed on the Site Kit "%s" module: every key already held the value given.', 'devxpert-mcp' ),
 				$slug
 			)
 			: sprintf(
@@ -137,7 +137,7 @@ class Update_Module_Settings extends Base_Site_Kit_Ability {
 		if ( array() !== $result['ignored'] ) {
 			$parts[] = sprintf(
 				/* translators: %s: comma-separated list of ignored keys */
-				__( 'Ignored %s — no such setting on this module.', 'devxpert-mcp' ),
+				__( 'Ignored %s: no such setting on this module.', 'devxpert-mcp' ),
 				implode( ', ', $result['ignored'] )
 			);
 		}

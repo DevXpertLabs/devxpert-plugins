@@ -62,7 +62,7 @@ class Update_Seo_Scores extends Base_Rank_Math_Ability {
 				'type'        => 'string',
 				'enum'        => Post_Meta_Repository::SCORE_SOURCES,
 				'default'     => 'agent',
-				'description' => __( 'Where these scores came from. Use "agent" when you graded the post yourself against the rubric from rank-math/analyze-post-content — this is the normal case and the default. Use "rank-math-analyzer" only for numbers Rank Math\'s own browser analyzer produced, such as those read off its Update SEO Scores tool. Recording this honestly is the point: the two do not always agree.', 'devxpert-mcp' ),
+				'description' => __( 'Where these scores came from. Use "agent" when you graded the post yourself against the rubric from rank-math/analyze-post-content: this is the normal case and the default. Use "rank-math-analyzer" only for numbers Rank Math\'s own browser analyzer produced, such as those read off its Update SEO Scores tool. Recording this honestly is the point: the two do not always agree.', 'devxpert-mcp' ),
 			),
 		);
 	}

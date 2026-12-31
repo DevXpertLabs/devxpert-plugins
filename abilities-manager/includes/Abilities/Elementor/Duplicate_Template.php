@@ -70,7 +70,7 @@ class Duplicate_Template extends Ability_Definition {
 			return array( 'success' => false, 'message' => __( 'Source template not found.', 'devxpert-mcp' ), 'error_code' => 'post_not_found' );
 		}
 		if ( '' === $title ) {
-			$title = $src->post_title . ' — copy';
+			$title = $src->post_title . ' copy';
 		}
 
 		$dup_id = wp_insert_post( array(

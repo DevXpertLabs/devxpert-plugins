@@ -31,7 +31,7 @@ class Search_Content_Items extends Ability_Definition {
 			'name' => 'content-search/search-content-items',
 			'args' => array(
 				'label'               => __( 'Search Content Items', 'devxpert-mcp' ),
-				'description'         => __( 'Search post-type items by keyword. Backed by WP_Query `s=` (LIKE-based title + content search). Score is a simple 0/1 relevance stub — WP core\'s search does not produce ranked scores natively.', 'devxpert-mcp' ),
+				'description'         => __( 'Search post-type items by keyword. Backed by WP_Query `s=` (LIKE-based title + content search). Score is a simple 0/1 relevance stub: WP core\'s search does not produce ranked scores natively.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content-search',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

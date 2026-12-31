@@ -30,7 +30,7 @@ class Insert_Db_Row extends Ability_Definition {
 			'name' => 'database/insert-db-row',
 			'args' => array(
 				'label'               => __( 'Insert Row', 'devxpert-mcp' ),
-				'description'         => __( 'Inserts a single row into a database table using $wpdb->insert() (values are auto-escaped). Not idempotent — each call adds a new row.', 'devxpert-mcp' ),
+				'description'         => __( 'Inserts a single row into a database table using $wpdb->insert() (values are auto-escaped). Not idempotent: each call adds a new row.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-database',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

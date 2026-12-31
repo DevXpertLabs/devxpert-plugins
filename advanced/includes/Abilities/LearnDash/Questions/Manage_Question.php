@@ -54,7 +54,7 @@ final class Manage_Question extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-question',
 			'args'           => array(
 				'label'               => __( 'Create or update a LearnDash quiz question', 'devxpert-mcp' ),
-				'description'         => __( 'Create a new question in a quiz, or update an existing one. Set action=create with quiz_id, title and answers, or action=update with question_id. Answers are required on create — LearnDash rejects a question without them, and rightly so, since a question with no answers cannot be scored. Give each answer as {answer, correct, points}; at least one should be correct for the single and multiple types. Unlike the other write abilities this one goes through LearnDash\'s own REST controller, because a question is stored both as a post and as a ProQuiz record holding the answers, and only that controller keeps the two halves in sync. It therefore requires LearnDash\'s REST API to be enabled and will say so plainly if it is not.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new question in a quiz, or update an existing one. Set action=create with quiz_id, title and answers, or action=update with question_id. Answers are required on create: LearnDash rejects a question without them, and rightly so, since a question with no answers cannot be scored. Give each answer as {answer, correct, points}; at least one should be correct for the single and multiple types. Unlike the other write abilities this one goes through LearnDash\'s own REST controller, because a question is stored both as a post and as a ProQuiz record holding the answers, and only that controller keeps the two halves in sync. It therefore requires LearnDash\'s REST API to be enabled and will say so plainly if it is not.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -92,7 +92,7 @@ final class Manage_Question extends Ability_Definition {
 						'status'      => array(
 							'type'        => 'string',
 							'enum'        => array( 'publish', 'draft', 'pending', 'private' ),
-							'description' => 'Post status. Defaults to publish on create — a draft question does not appear in the quiz.',
+							'description' => 'Post status. Defaults to publish on create: a draft question does not appear in the quiz.',
 						),
 						'points'      => array(
 							'type'        => 'integer',
@@ -108,7 +108,7 @@ final class Manage_Question extends Ability_Definition {
 						'answers'     => array(
 							'type'        => 'array',
 							'minItems'    => 1,
-							'description' => 'The answer set. REQUIRED on create. On update, supplying this replaces the whole set — omit it to leave the existing answers untouched.',
+							'description' => 'The answer set. REQUIRED on create. On update, supplying this replaces the whole set: omit it to leave the existing answers untouched.',
 							'items'       => array(
 								'type'       => 'object',
 								'required'   => array( 'answer' ),
@@ -249,7 +249,7 @@ final class Manage_Question extends Ability_Definition {
 				// letting a bare rest_missing_callback_param surface.
 				if ( empty( $params['answers'] ) ) {
 					return LearnDash_Guard::failure(
-						__( 'answers is required when creating a question — a question with no answers cannot be scored. Supply at least one entry as {answer, correct, points}.', 'devxpert-mcp' ),
+						__( 'answers is required when creating a question: a question with no answers cannot be scored. Supply at least one entry as {answer, correct, points}.', 'devxpert-mcp' ),
 						'learndash_missing_answers'
 					);
 				}
@@ -269,7 +269,7 @@ final class Manage_Question extends Ability_Definition {
 
 				if ( empty( $params ) ) {
 					return LearnDash_Guard::failure(
-						__( 'Nothing to update — supply at least one of title, content, status or points.', 'devxpert-mcp' ),
+						__( 'Nothing to update: supply at least one of title, content, status or points.', 'devxpert-mcp' ),
 						'learndash_empty_update'
 					);
 				}

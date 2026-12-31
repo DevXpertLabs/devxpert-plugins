@@ -38,7 +38,7 @@ class Create_Directory extends Ability_Definition {
 			'name' => 'file-manager/create-directory',
 			'args' => array(
 				'label'               => __( 'Create Directory', 'devxpert-mcp' ),
-				'description'         => __( 'Create a directory inside the WordPress installation. Path is relative to the WordPress directories: a leading wp-content/ resolves against WP_CONTENT_DIR, so it reaches the live content directory even on hosts that place it outside ABSPATH. Default recursive:true uses wp_mkdir_p (creates any missing parents); recursive:false requires the parent to exist. Idempotent — returns success with created:false when the target already exists as a directory. Refuses when the target exists as a file.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a directory inside the WordPress installation. Path is relative to the WordPress directories: a leading wp-content/ resolves against WP_CONTENT_DIR, so it reaches the live content directory even on hosts that place it outside ABSPATH. Default recursive:true uses wp_mkdir_p (creates any missing parents); recursive:false requires the parent to exist. Idempotent: returns success with created:false when the target already exists as a directory. Refuses when the target exists as a file.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

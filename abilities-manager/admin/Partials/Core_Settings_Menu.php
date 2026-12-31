@@ -209,7 +209,7 @@ final class Core_Settings_Menu {
 		echo '<p>';
 		printf(
 			/* translators: %s: the ability slug, wrapped in a <code> tag. */
-			wp_kses( __( 'The <code>%s</code> ability turns a text prompt into a real image and adds it to the Media Library in one step — processed exactly like an uploaded file, so all the standard image sizes (thumbnail, medium, large and any your theme or plugins register) are generated too. It can also attach the image to a post and set it as the post\'s featured image.', 'devxpert-mcp' ), array( 'code' => array() ) ),
+			wp_kses( __( 'The <code>%s</code> ability turns a text prompt into a real image and adds it to the Media Library in one step: processed exactly like an uploaded file, so all the standard image sizes (thumbnail, medium, large and any your theme or plugins register) are generated too. It can also attach the image to a post and set it as the post\'s featured image.', 'devxpert-mcp' ), array( 'code' => array() ) ),
 			'media/generate-image'
 		);
 		echo '</p>';
@@ -221,19 +221,19 @@ final class Core_Settings_Menu {
 		echo '<ul class="ul-disc" style="margin-top:0;">';
 
 		echo '<li>';
-		esc_html_e( 'WordPress 7.0 or newer — it uses the AI client that ships inside WordPress, so no additional plugin is required.', 'devxpert-mcp' );
+		esc_html_e( 'WordPress 7.0 or newer: it uses the AI client that ships inside WordPress, so no additional plugin is required.', 'devxpert-mcp' );
 		echo '</li>';
 
 		echo '<li>';
 		printf(
 			/* translators: %s: URL of the Connectors settings screen. */
-			wp_kses( __( 'An AI connector with an API key, set up under <a href="%s">Settings &rarr; Connectors</a>. It works with whichever provider you have a key for — the built-in connectors include Anthropic, Google, OpenAI and Cloudflare Workers AI (which has a free daily allowance), and more can be added — so you are not tied to any single provider or key.', 'devxpert-mcp' ), array( 'a' => array( 'href' => array() ) ) ),
+			wp_kses( __( 'An AI connector with an API key, set up under <a href="%s">Settings &rarr; Connectors</a>. It works with whichever provider you have a key for, the built-in connectors include Anthropic, Google, OpenAI and Cloudflare Workers AI (which has a free daily allowance), and more can be added, so you are not tied to any single provider or key.', 'devxpert-mcp' ), array( 'a' => array( 'href' => array() ) ) ),
 			esc_url( $connectors_url )
 		);
 		echo '</li>';
 
 		echo '<li>';
-		esc_html_e( 'A connector that actually offers image generation. Not every provider or model can create images — text-only ones (for example a chat-only model such as Anthropic / Claude) cannot — so pick one with image models, such as Google, OpenAI or Cloudflare Workers AI. The ability picks a configured image-capable model for you, or you can name a provider and model yourself.', 'devxpert-mcp' );
+		esc_html_e( 'A connector that actually offers image generation. Not every provider or model can create images, text-only ones (for example a chat-only model such as Anthropic / Claude) cannot, so pick one with image models, such as Google, OpenAI or Cloudflare Workers AI. The ability picks a configured image-capable model for you, or you can name a provider and model yourself.', 'devxpert-mcp' );
 		echo '</li>';
 
 		echo '</ul>';
@@ -241,7 +241,7 @@ final class Core_Settings_Menu {
 		echo '<p style="margin-bottom:0;">';
 		printf(
 			/* translators: %s: URL of the Connectors settings screen. */
-			wp_kses( __( 'Each run makes a paid request to your connector, so the ability asks for a confirmation (<code>confirm: true</code>) before it generates. If no image-capable connector is set up, it returns a clear message pointing to <a href="%s">Settings &rarr; Connectors</a> instead of failing — nothing is charged.', 'devxpert-mcp' ), array( 'code' => array(), 'a' => array( 'href' => array() ) ) ),
+			wp_kses( __( 'Each run makes a paid request to your connector, so the ability asks for a confirmation (<code>confirm: true</code>) before it generates. If no image-capable connector is set up, it returns a clear message pointing to <a href="%s">Settings &rarr; Connectors</a> instead of failing: nothing is charged.', 'devxpert-mcp' ), array( 'code' => array(), 'a' => array( 'href' => array() ) ) ),
 			esc_url( $connectors_url )
 		);
 		echo '</p>';
@@ -249,7 +249,7 @@ final class Core_Settings_Menu {
 		echo '</div>';
 
 		echo '<p>';
-		esc_html_e( 'The settings below control the file types the upload-media ability will accept. Entries here are merged into WordPress\'s allowlist only during upload-media calls — regular Media Library uploads via wp-admin are NOT affected. Add-only for core defaults; entries you add here can be removed from the same list.', 'devxpert-mcp' );
+		esc_html_e( 'The settings below control the file types the upload-media ability will accept. Entries here are merged into WordPress\'s allowlist only during upload-media calls: regular Media Library uploads via wp-admin are NOT affected. Add-only for core defaults; entries you add here can be removed from the same list.', 'devxpert-mcp' );
 		echo '</p>';
 	}
 
@@ -294,7 +294,7 @@ final class Core_Settings_Menu {
 			<?php esc_html_e( 'One entry per line in the form "ext = mime/type". Examples:', 'devxpert-mcp' ); ?>
 		</p>
 		<ul class="description" style="margin-top: 0.25em; margin-left: 1.5em; list-style: disc;">
-			<li><code>svg = image/svg+xml</code> — <?php esc_html_e( '⚠ SVG files can contain scripts; only enable if you trust every uploader.', 'devxpert-mcp' ); ?></li>
+			<li><code>svg = image/svg+xml</code> <?php esc_html_e( '⚠ SVG files can contain scripts; only enable if you trust every uploader.', 'devxpert-mcp' ); ?></li>
 			<li><code>webp = image/webp</code></li>
 			<li><code>avif = image/avif</code></li>
 			<li><code>heic = image/heic</code></li>

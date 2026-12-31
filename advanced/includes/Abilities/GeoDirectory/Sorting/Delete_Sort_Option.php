@@ -135,7 +135,7 @@ final class Delete_Sort_Option extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: sort option id, 2: listing post type */
-						__( 'Guardrail lookup failed — no sort option with id %1$d exists for %2$s. Delete aborted.', 'devxpert-mcp' ),
+						__( 'Guardrail lookup failed: no sort option with id %1$d exists for %2$s. Delete aborted.', 'devxpert-mcp' ),
 						$id,
 						$post_type
 					),
@@ -170,7 +170,7 @@ final class Delete_Sort_Option extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: submitted confirm_name, 2: option id, 3: actual title, 4: sort direction */
-						__( 'Guardrail mismatch: confirm_name %1$s does not match sort option %2$d\'s current title %3$s (%4$s). Delete aborted. Remember that each sort direction is a separate option — check you have the right id.', 'devxpert-mcp' ),
+						__( 'Guardrail mismatch: confirm_name %1$s does not match sort option %2$d\'s current title %3$s (%4$s). Delete aborted. Remember that each sort direction is a separate option: check you have the right id.', 'devxpert-mcp' ),
 						$confirm_name,
 						$id,
 						$actual_title,

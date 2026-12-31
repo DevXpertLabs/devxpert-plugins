@@ -29,7 +29,7 @@ final class Apply_Preset extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Replace the whole LiteSpeed configuration with one of five shipped presets: essentials, basic, advanced, aggressive or extreme, weakest to strongest. LiteSpeed takes an automatic backup first, which litespeed/restore-preset-backup can roll back to — that is why this confirms rather than being marked destructive. Anything above advanced changes front-end rendering and should be tested immediately.',
+			'Replace the whole LiteSpeed configuration with one of five shipped presets: essentials, basic, advanced, aggressive or extreme, weakest to strongest. LiteSpeed takes an automatic backup first, which litespeed/restore-preset-backup can roll back to: that is why this confirms rather than being marked destructive. Anything above advanced changes front-end rendering and should be tested immediately.',
 			'devxpert-mcp'
 		);
 	}
@@ -101,7 +101,7 @@ final class Apply_Preset extends Base_LiteSpeed_Ability {
 			'backups' => Toolbox_Repository::backups(),
 			'message' => sprintf(
 				/* translators: %s: preset name */
-				__( 'Applied the "%s" preset. A backup was taken first — see litespeed/list-preset-backups. Test the front end now.', 'devxpert-mcp' ),
+				__( 'Applied the "%s" preset. A backup was taken first: see litespeed/list-preset-backups. Test the front end now.', 'devxpert-mcp' ),
 				$preset
 			),
 		);

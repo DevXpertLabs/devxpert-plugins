@@ -39,7 +39,7 @@ final class Attach_Step extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/attach-step',
 			'args'           => array(
 				'label'               => __( 'Attach a step to a LearnDash course', 'devxpert-mcp' ),
-				'description'         => __( 'Attach an existing lesson, topic or quiz to a course under a chosen parent. Valid pairings: a course accepts lessons and quizzes; a lesson accepts topics and quizzes; a topic accepts quizzes only. Omit parent_id to attach directly to the course. The step must already exist — create it with manage-lesson, manage-topic or manage-quiz first. Setting set_primary=true (the default) makes this course the step\'s primary course, which matters when a step is shared across several courses.', 'devxpert-mcp' ),
+				'description'         => __( 'Attach an existing lesson, topic or quiz to a course under a chosen parent. Valid pairings: a course accepts lessons and quizzes; a lesson accepts topics and quizzes; a topic accepts quizzes only. Omit parent_id to attach directly to the course. The step must already exist: create it with manage-lesson, manage-topic or manage-quiz first. Setting set_primary=true (the default) makes this course the step\'s primary course, which matters when a step is shared across several courses.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -62,7 +62,7 @@ final class Attach_Step extends Ability_Definition {
 						'parent_id'   => array(
 							'type'        => 'integer',
 							'minimum'     => 1,
-							'description' => 'The parent step to nest under — a lesson or topic id. Omit to attach directly to the course.',
+							'description' => 'The parent step to nest under: a lesson or topic id. Omit to attach directly to the course.',
 						),
 						'set_primary' => array(
 							'type'        => 'boolean',

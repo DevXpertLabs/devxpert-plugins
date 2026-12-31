@@ -49,7 +49,7 @@ class Install_Theme extends Ability_Definition {
 						),
 						'version'  => array(
 							'type'        => 'string',
-							'description' => __( 'Install this exact published version instead of the latest. Matched exactly — 3.3 will not install 3.3.1. versions/list-asset-versions returns the valid values.', 'devxpert-mcp' ),
+							'description' => __( 'Install this exact published version instead of the latest. Matched exactly: 3.3 will not install 3.3.1. versions/list-asset-versions returns the valid values.', 'devxpert-mcp' ),
 						),
 						'activate' => array(
 							'type'        => 'boolean',

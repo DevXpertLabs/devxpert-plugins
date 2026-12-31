@@ -67,8 +67,8 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-yoast-seo',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Yoast SEO', 'devxpert-mcp' ),
-				'description' => __( 'Abilities for Yoast SEO: site-wide settings, term and taxonomy SEO, indexables and archives, XML sitemaps, indexation and diagnostics — the surface Yoast\'s own post-scoped abilities do not reach.', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Yoast SEO', 'devxpert-mcp' ),
+				'description' => __( 'Abilities for Yoast SEO: site-wide settings, term and taxonomy SEO, indexables and archives, XML sitemaps, indexation and diagnostics; the surface Yoast\'s own post-scoped abilities do not reach.', 'devxpert-mcp' ),
 			)
 		);
 	}

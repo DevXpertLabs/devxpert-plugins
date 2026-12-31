@@ -29,7 +29,7 @@ class Delete_Menu extends Ability_Definition {
 			'name' => 'menus/delete-menu',
 			'args' => array(
 				'label'               => __( 'Delete Menu', 'devxpert-mcp' ),
-				'description'         => __( 'Delete a nav menu via DELETE /wp/v2/menus/{id}. Menus do not support trash — force=true is sent implicitly.', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a nav menu via DELETE /wp/v2/menus/{id}. Menus do not support trash: force=true is sent implicitly.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-menus',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

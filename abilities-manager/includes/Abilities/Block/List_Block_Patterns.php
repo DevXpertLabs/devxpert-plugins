@@ -40,7 +40,7 @@ class List_Block_Patterns extends Ability_Definition {
 			'name' => 'blocks/list-block-patterns',
 			'args' => array(
 				'label'               => __( 'List Block Patterns', 'devxpert-mcp' ),
-				'description'         => __( 'Lists block patterns across all storage layers — database (wp_block CPT), theme /patterns folders (child + parent), and plugin /patterns folders. Pass "slug" to find every location that holds a specific pattern (detection step for Update / Delete).', 'devxpert-mcp' ),
+				'description'         => __( 'Lists block patterns across all storage layers: database (wp_block CPT), theme /patterns folders (child + parent), and plugin /patterns folders. Pass "slug" to find every location that holds a specific pattern (detection step for Update / Delete).', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

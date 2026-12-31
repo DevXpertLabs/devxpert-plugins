@@ -35,7 +35,7 @@ class Detect_Seo_Plugins extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Detect leftover data from other SEO plugins — Yoast, All in One SEO, SEOPress, Schema Pro and others — that Rank Math could import, along with what each offers (settings, post meta, terms, redirections). Detection only: running the import is chunked and long-running, so do that from Rank Math\'s own import screen.', 'devxpert-mcp' );
+		return __( 'Detect leftover data from other SEO plugins (Yoast, All in One SEO, SEOPress, Schema Pro and others) that Rank Math could import, along with what each offers (settings, post meta, terms, redirections). Detection only: running the import is chunked and long-running, so do that from Rank Math\'s own import screen.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

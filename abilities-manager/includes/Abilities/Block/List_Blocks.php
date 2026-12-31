@@ -150,7 +150,7 @@ class List_Blocks extends Ability_Definition {
 					'keyword'  => $keyword,
 					'source'   => $source,
 				),
-				'message' => __( 'No blocks are registered. Check that WordPress core blocks have loaded — this usually means the init hook has not fired yet.', 'devxpert-mcp' ),
+				'message' => __( 'No blocks are registered. Check that WordPress core blocks have loaded: this usually means the init hook has not fired yet.', 'devxpert-mcp' ),
 			);
 		}
 

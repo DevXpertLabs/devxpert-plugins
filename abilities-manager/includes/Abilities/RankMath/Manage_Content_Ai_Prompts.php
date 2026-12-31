@@ -32,7 +32,7 @@ class Manage_Content_Ai_Prompts extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Save, update or mark-recent entries in the local Content AI prompt library. These are stored on this site only — no credits are spent and nothing is sent to Rank Math\'s service.', 'devxpert-mcp' );
+		return __( 'Save, update or mark-recent entries in the local Content AI prompt library. These are stored on this site only: no credits are spent and nothing is sent to Rank Math\'s service.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

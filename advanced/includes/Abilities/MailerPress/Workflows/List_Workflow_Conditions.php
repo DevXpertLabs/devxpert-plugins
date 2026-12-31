@@ -32,7 +32,7 @@ final class List_Workflow_Conditions extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-workflow-conditions',
 			'args'           => array(
 				'label'               => __( 'List MailerPress workflow conditions', 'devxpert-mcp' ),
-				'description'         => __( 'Available condition operators + fields for workflow rules. Already envelope-shaped `{operators: [...], fields: [...]}` — no wrapping needed.', 'devxpert-mcp' ),
+				'description'         => __( 'Available condition operators + fields for workflow rules. Already envelope-shaped `{operators: [...], fields: [...]}`; no wrapping needed.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

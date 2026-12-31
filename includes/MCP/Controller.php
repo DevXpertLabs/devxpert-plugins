@@ -558,7 +558,7 @@ final class Controller {
 		if ( ServerTypes::LEGACY === $type ) {
 			$guidance = sprintf(
 				/* translators: %s: the server guide's ability name. */
-				__( 'This server exposes WordPress abilities through three tools: discover-abilities to find them, get-ability-info to read one\'s parameters, and execute-ability to run it. Call %s first — it reports every category, namespace and group on this site with a count for each, so you can narrow on the first attempt instead of guessing a filter value.', 'devxpert-mcp' ),
+				__( 'This server exposes WordPress abilities through three tools: discover-abilities to find them, get-ability-info to read one\'s parameters, and execute-ability to run it. Call %s first: it reports every category, namespace and group on this site with a count for each, so you can narrow on the first attempt instead of guessing a filter value.', 'devxpert-mcp' ),
 				ServerGuide::SLUG
 			);
 		} elseif ( ServerTypes::DEVXPERT === $type ) {
@@ -574,7 +574,7 @@ final class Controller {
 			// something it can.
 			$guidance = sprintf(
 				/* translators: 1: the toolset guide's ability name, 2: the integrations toolset's ability name. */
-				__( 'This server exposes Toolsets. Each one takes action=discover to list what it holds, action=info to read an ability\'s parameters, and action=execute to run it — the same three everywhere, so learn them once. Call %1$s first: it names every Toolset on this site with what it covers and how to reach it. Note that your tool list was fixed when you connected and cannot be refreshed, so a capability may exist here without a tool of its own in your list — %2$s reaches those.', 'devxpert-mcp' ),
+				__( 'This server exposes Toolsets. Each one takes action=discover to list what it holds, action=info to read an ability\'s parameters, and action=execute to run it: the same three everywhere, so learn them once. Call %1$s first: it names every Toolset on this site with what it covers and how to reach it. Note that your tool list was fixed when you connected and cannot be refreshed, so a capability may exist here without a tool of its own in your list: %2$s reaches those.', 'devxpert-mcp' ),
 				'toolset/server-guide',
 				'toolset/integrations'
 			);

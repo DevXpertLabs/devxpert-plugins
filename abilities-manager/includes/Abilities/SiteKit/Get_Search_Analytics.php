@@ -107,7 +107,7 @@ class Get_Search_Analytics extends Base_Site_Kit_Ability {
 		$result['message'] = 0 === $count
 			// An empty result is almost never an error here, and saying so saves a
 			// round of debugging a connection that is working fine.
-			? __( 'Search Console returned no rows for that period. That usually means the range is too recent — its data lags about two days — or the page filter matched nothing it has data for.', 'devxpert-mcp' )
+			? __( 'Search Console returned no rows for that period. That usually means the range is too recent (its data lags about two days) or the page filter matched nothing it has data for.', 'devxpert-mcp' )
 			: sprintf(
 				/* translators: %d: number of rows */
 				__( 'Search Console returned %d rows.', 'devxpert-mcp' ),

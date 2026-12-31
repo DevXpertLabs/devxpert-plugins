@@ -34,7 +34,7 @@ class Get_Analytics_Summary extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return a Rank Math analytics summary for a date range, with period-over-period comparison: the dashboard rollup, search performance, keyword totals, per-post-type performance, the optimization score breakdown, or one post\'s figures. Requires a connected Search Console — without it the ability says so rather than returning empty data that reads as zero traffic.', 'devxpert-mcp' );
+		return __( 'Return a Rank Math analytics summary for a date range, with period-over-period comparison: the dashboard rollup, search performance, keyword totals, per-post-type performance, the optimization score breakdown, or one post\'s figures. Requires a connected Search Console: without it the ability says so rather than returning empty data that reads as zero traffic.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

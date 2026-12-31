@@ -107,7 +107,7 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 	 */
 	public function get_description(): string {
 		return __(
-			'Choose which connection methods this server publishes on the front end, through the [devxpert_mcp_embed] shortcode or the MCP Connection Guide block. The master toggle is off by default, and the per-method toggles are additional gates on top of any Access Control rules — a visitor who cannot reach the server never sees the embed.',
+			'Choose which connection methods this server publishes on the front end, through the [devxpert_mcp_embed] shortcode or the MCP Connection Guide block. The master toggle is off by default, and the per-method toggles are additional gates on top of any Access Control rules: a visitor who cannot reach the server never sees the embed.',
 			'devxpert-mcp'
 		);
 	}
@@ -412,7 +412,7 @@ final class EmbedsTab extends AbstractReactMountServerTab {
 	 */
 	public function get_noscript_notice(): string {
 		return __(
-			'This tab needs JavaScript. Enable it to change these settings — the current state is shown below, read-only.',
+			'This tab needs JavaScript. Enable it to change these settings: the current state is shown below, read-only.',
 			'devxpert-mcp'
 		);
 	}

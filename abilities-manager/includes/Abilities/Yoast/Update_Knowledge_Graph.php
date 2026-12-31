@@ -27,7 +27,7 @@ final class Update_Knowledge_Graph extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Who the site represents — a person or an organisation — and the details search engines attach to that entity: name, alternate name, logo, and for a person the linked user. This drives Yoast\'s schema output and the site\'s identity in search results.',
+			'Who the site represents (a person or an organisation) and the details search engines attach to that entity: name, alternate name, logo, and for a person the linked user. This drives Yoast\'s schema output and the site\'s identity in search results.',
 			'devxpert-mcp'
 		);
 	}

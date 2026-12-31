@@ -65,7 +65,7 @@ final class Create_Template extends Ability_Definition {
 						),
 						'content'    => array(
 							'type'        => 'object',
-							'description' => 'Block-editor JSON tree. Required — MailerPress rejects empty-content templates.',
+							'description' => 'Block-editor JSON tree. Required: MailerPress rejects empty-content templates.',
 						),
 						'usage_type' => array(
 							'type'        => 'string',

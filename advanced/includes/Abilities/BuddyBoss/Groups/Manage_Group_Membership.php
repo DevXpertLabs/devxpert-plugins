@@ -53,7 +53,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group-membership',
 			'args'           => array(
 				'label'               => __( 'Add, remove, promote, ban or unban a group member', 'devxpert-mcp' ),
-				'description'         => __( 'Changes one member\'s standing in a group. add joins them; remove takes them out but lets them rejoin; ban takes them out and stops them returning; unban reverses that; promote makes them an organizer (role=admin) or moderator (role=mod); demote returns them to plain member. Removing and banning are NOT the same outcome — pick deliberately. This checks the member\'s current standing before writing, so an action that cannot apply is refused with a clear reason rather than an opaque 500 from BuddyBoss.', 'devxpert-mcp' ),
+				'description'         => __( 'Changes one member\'s standing in a group. add joins them; remove takes them out but lets them rejoin; ban takes them out and stops them returning; unban reverses that; promote makes them an organizer (role=admin) or moderator (role=mod); demote returns them to plain member. Removing and banning are NOT the same outcome: pick deliberately. This checks the member\'s current standing before writing, so an action that cannot apply is refused with a clear reason rather than an opaque 500 from BuddyBoss.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -298,7 +298,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 	private function outcome_note( string $action ): ?string {
 		switch ( $action ) {
 			case 'remove':
-				return __( 'Removed from the group. They can rejoin — use ban instead if they should not be able to.', 'devxpert-mcp' );
+				return __( 'Removed from the group. They can rejoin: use ban instead if they should not be able to.', 'devxpert-mcp' );
 			case 'ban':
 				return __( 'Banned. They are out of the group and cannot rejoin until unbanned.', 'devxpert-mcp' );
 			case 'unban':
