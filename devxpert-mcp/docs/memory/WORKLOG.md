@@ -521,3 +521,30 @@ around the users/usermeta denylist (admin-only, not MCP-public by default). OWAS
 - Pre-existing, not touched: `oauth-discovery` suite cannot load (missing `ServerFixtureTrait`);
   `activity-log-db` has 6 failures on unchanged code.
 - UPSTREAM.md and bin/upstream-diff.sh now record 13f3874 / 8bb2b9f as last reviewed.
+
+## 2026-12-31 — F115 One plugin: Abilities Manager bundled, advanced features always on
+
+- Owner decisions: one plugin; the Abilities Manager is a bundled module; the advanced features are always on and
+  never called "Pro"; a standalone Abilities Manager install is switched off and its data kept.
+- Part B: `pro/` became `advanced/` (`Devxpert_Advanced\`, `DEVXPERT_ADVANCED_*`, `devxpert-advanced.php`); the
+  on/off switch (`ProActivation`) is gone. Stored and wire names keep `pro`: `devxpert_pro_*` tables, options,
+  hooks, handles, the `devxpert-pro/mcp-embed` block. `devxpert_pro_active` is deleted on activation and uninstall.
+- Part A: `devxpert-abilities-manager/` moved to `devxpert-mcp/abilities-manager/` without its vendor, lib, composer
+  and repo files. Loader `abilities-manager/abilities-manager.php`; classes autoload from the host composer.json.
+  Text domain is `devxpert-mcp` (7,216 PHP and 548 JS calls). Filter `devxpert_mcp_load_abilities_manager`.
+- Takeover: `devxpert-mcp.php` returns false on `devxpert_abilities_manager_load_plugin` and drops the standalone from
+  `active_plugins`. `AbilitiesManagerTakeover` holds the shared "delete data on uninstall" option at 0 while the old
+  folder exists, then restores it; notice offers to delete the old plugin.
+- Removed: Quick Connect `/install-plugin` route and step 4, `AbilitiesManagerPromoCard`, `ServerTypes`
+  `DEVXPERT_REQUIRES` (Devxpert and Fleet types require nothing now).
+- Uninstall: the module's teardown runs before the core gate (it checks its own option), skipped while the old
+  standalone folder exists.
+- Tests: core suites unchanged from before apart from the rewritten requirement / install tests. The core suites skip
+  the module unless `DEVXPERT_TEST_ABILITIES_MANAGER=1` (as `DEVXPERT_TEST_ADVANCED=1` for advanced). Abilities
+  Manager suite 3,747 tests, same 16 failures and 3 errors as the standalone copy had; `Test_Boot_Resilience` and
+  `Test_Version_Markers_Agree` removed (they tested the standalone main file and readme). PHPStan clean.
+- Scratch site: old pair active with marker data, then update: old plugin inactive, marker row and settings kept,
+  module loads from the new path, notice shown, delete-data held then restored after deleting the old folder.
+  `wp plugin uninstall` checked three ways (module setting on, off, old folder still present). Note: `wp plugin
+  delete` skips uninstall code.
+- zoctech.local: old folder keeps only its untracked node_modules and .claude settings; not removed.
