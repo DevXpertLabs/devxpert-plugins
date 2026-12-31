@@ -165,8 +165,8 @@ class MenuRegistrar {
 	 * ## Why this lives here
 	 *
 	 * Five repositories register pages under this one parent — this package,
-	 * the Abilities Manager, the MCP Manager, Devxpert Pro, and Freemius on
-	 * Pro's behalf. Each chose an `admin_menu` priority in isolation, so the
+	 * the Abilities Manager, the MCP Manager, the advanced features, and a
+	 * licensing SDK on their behalf. Each chose an `admin_menu` priority in isolation, so the
 	 * order a site ends up with is an accident of which numbers happened to
 	 * be picked and which plugins happen to be active. Nobody could state the
 	 * intended order, because no file contained it.
@@ -179,11 +179,11 @@ class MenuRegistrar {
 	 * ## Priority 1100
 	 *
 	 * After everything that registers a page — Consultations is the latest at
-	 * 1010 — and before `PHP_INT_MAX`, which Devxpert Pro uses to group its
+	 * 1010 — and before `PHP_INT_MAX`, which the advanced features use to group its
 	 * Freemius rows. That grouping lifts `devxpert-pro-account` out and
 	 * re-inserts it directly after the Add-ons entry, so Add-ons appears in
-	 * the list below immediately before Pro: the row itself is hidden by CSS,
-	 * and its only remaining job is to be the anchor that puts Pro in the
+	 * the list below immediately before the advanced features: the row itself is hidden by CSS,
+	 * and its only remaining job is to be the anchor that puts the advanced features in the
 	 * right place. Fighting that would mean two passes arguing; placing the
 	 * anchor correctly means they agree.
 	 *
@@ -227,7 +227,7 @@ class MenuRegistrar {
 				'devxpert_mcp_logs',          // Logs
 				'devxpert-notices',           // Notices
 				'devxpert_mcp_troubleshoot',  // Troubleshoot
-				'devxpert-pro-account',       // Pro
+				'devxpert-pro-account',       // Advanced features
 			)
 		);
 

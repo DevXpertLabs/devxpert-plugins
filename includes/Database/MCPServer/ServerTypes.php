@@ -125,13 +125,6 @@ final class ServerTypes {
 	public const TOOLS_FILTER = 'devxpert_mcp_server_type_tools';
 
 	/**
-	 * Plugin folder slug of the sibling that supplies the Devxpert type's tools.
-	 *
-	 * @var string
-	 */
-	private const DEVXPERT_REQUIRES = 'devxpert-abilities-manager';
-
-	/**
 	 * Resolve the full type registry.
 	 *
 	 * Deliberately NOT memoized — a companion plugin may register its callback
@@ -690,10 +683,6 @@ final class ServerTypes {
 			return '';
 		}
 
-		if ( self::DEVXPERT_REQUIRES === $plugin_slug ) {
-			return __( 'Devxpert Abilities Manager', 'devxpert-mcp' );
-		}
-
 		if ( ! function_exists( 'get_plugins' ) ) {
 			return $plugin_slug;
 		}
@@ -767,17 +756,17 @@ final class ServerTypes {
 				// these names, and this reads them. The sibling may still
 				// re-register the slug and win (D41 unchanged).
 				'tools'       => ToolsetRegistrar::tool_slugs(),
-				'requires'    => self::DEVXPERT_REQUIRES,
+				// The Abilities Manager that supplies these tools ships inside this plugin.
+				'requires'    => null,
 				// The PREFERRED default — new servers are Devxpert servers
 				// wherever that is possible, matching the Recommended badge
 				// this type's seeded server carries.
 				//
 				// Two entries carry `is_default` on purpose; that is what
 				// `default_slug()` is built for. It takes the LAST flagged
-				// entry WHOSE REQUIREMENT IS MET, and this one sits after
-				// `mcp-adapter` and requires the add-on — so it wins on a site
-				// that has the add-on, and yields to the floor above on a site
-				// that does not. Neither case needs a second code path.
+				// entry WHOSE REQUIREMENT IS MET. This one sits after
+				// `mcp-adapter` and has no requirement now that the Abilities
+				// Manager ships inside this plugin, so it always wins.
 				'is_default'  => true,
 				'server'      => array(
 					'server_name'            => 'Devxpert',
@@ -807,17 +796,9 @@ final class ServerTypes {
 				// client would, so giving this route its own vocabulary would
 				// mean maintaining two answers to the same question.
 				'tools'       => ToolsetRegistrar::tool_slugs(),
-				// The SAME requirement as the Devxpert type, because it serves
-				// the same toolsets — they come from devxpert-abilities-manager,
-				// so without it this route has nothing to offer either.
-				//
-				// This was `null` for a while on the belief that declaring it
-				// would make `SetupRequired` name the wrong plugin. It does
-				// not: that message names devxpert-abilities-manager, which is
-				// exactly what this type requires. The `null` bought nothing
-				// and cost the availability check — the type claimed to be
-				// available on a site where its tools could not exist.
-				'requires'    => self::DEVXPERT_REQUIRES,
+				// No requirement: its toolsets come from the Abilities Manager,
+				// which ships inside this plugin.
+				'requires'    => null,
 				// Never the default for a new server. An operator reaching for
 				// "Add Server" wants something to connect an AI client to, and
 				// this type is the one kind that cannot be connected to.

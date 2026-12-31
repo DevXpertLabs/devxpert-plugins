@@ -147,7 +147,7 @@ final class Registry {
 			// was hidden, and was removed outright once devxpert-pro took over
 			// the frontend embed surface. F026 then moved the transport
 			// subsystem it read through, so nothing embed-related remains in
-			// this plugin but the meta table Pro stores its per-server
+			// this plugin but the meta table the advanced features store its per-server
 			// settings in. devxpert-pro registers its own tab against
 			// `AbstractReactMountServerTab`, so it reaches this screen
 			// without an entry here.

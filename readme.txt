@@ -88,6 +88,8 @@ Find it under **Devxpert → Logs**, or on any individual server's own tab.
 
 Overrides live in their own table. The WordPress ability registry is never modified.
 
+This is the Abilities Manager, which used to be a separate plugin and is now built in. If you had the separate Devxpert Abilities Manager installed, updating switches it off and keeps all its abilities and settings. You can then delete it from the Plugins screen.
+
 = Reproduce a Plugin Conflict Without Breaking the Site =
 
 **Conflict Testing** toggles any plugin's effective active state for one browser session **without writing to `active_plugins`**, so your AI can bisect a conflict for you. A sandbox probe refuses any plugin that would fatal-error the site.
@@ -133,7 +135,7 @@ Turn on CLI connections under **Devxpert → Settings → MCP**, run the command
 
 = What is included? =
 
-Devxpert MCP is the server, the connectors and the access control. The abilities it serves come from WordPress core and from any plugin that registers abilities through the WordPress Abilities API.
+Everything is in this one plugin: the MCP server, the connectors and access control, the Abilities Manager with its ability library, and the advanced features (Fleet, embeds and the extra integrations). Nothing else needs installing, and there is no paid version. It also serves abilities from WordPress core and from any plugin that registers them through the WordPress Abilities API.
 
 = Can I see what the AI did to my site? =
 
@@ -231,9 +233,9 @@ The Troubleshoot screen and the Site Health check send test requests to your own
 
 == Development ==
 
-The JavaScript and CSS in `build/` and `pro/build/` are compiled. The readable source is public at https://github.com/DevXpertLabs/devxpert-ai-plugins/tree/main/devxpert-mcp, in `src/` and `pro/src/`.
+The JavaScript and CSS in `build/` and `advanced/build/` are compiled. The readable source is public at https://github.com/DevXpertLabs/devxpert-ai-plugins/tree/main/devxpert-mcp, in `src/` and `advanced/src/`.
 
-To build, use Node 18 or newer and run `npm install` and then `npm run build` in the `devxpert-mcp` folder. This compiles `src/` into `build/` and `pro/src/` into `pro/build/`. PHP libraries in `vendor/` are installed with `composer install --no-dev`.
+To build, use Node 18 or newer and run `npm install` and then `npm run build` in the `devxpert-mcp` folder. This compiles `src/` into `build/` and `advanced/src/` into `advanced/build/`. PHP libraries in `vendor/` are installed with `composer install --no-dev`.
 
 == Support ==
 
@@ -257,7 +259,7 @@ Support: [devxpert.com](https://devxpert.com/).
 == Upgrade Notice ==
 
 = 0.5.0 =
-A new look with a side menu, and the Devxpert screens now open at their own address; old links still work. The advanced features are now free and need no license. No database change and no reconnecting needed.
+One plugin now: the Abilities Manager and the advanced features are built in and free. A separate Devxpert Abilities Manager is switched off with its data kept, and can then be deleted. New look with a side menu; old links still work. No reconnecting needed.
 
 = 0.4.9 =
 Adds an Import / Export tab for copying a server's settings to another site. No database change, and nothing changes until you import a file. Files never contain credentials, imported servers stay off unless the file enables them, and a restorable snapshot is saved first.
@@ -292,7 +294,8 @@ The Devxpert server is recommended again and preselected in Quick Connect. Exist
 * **New look.** Every Devxpert screen now uses one layout: a side menu, a Home screen and server settings grouped into six sections. Screens share one width, and the setup wizard shows its steps in a list with the buttons fixed at the bottom.
 * **The Devxpert screens have their own address.** They open at `/devxpert-ai/` without the WordPress dashboard around them. All the old admin links still work.
 * **New Devxpert AI role.** It is for people who run your AI connections and should not get the rest of wp-admin. Nobody is given it automatically.
-* **The advanced features are free for everyone.** The license check has been removed. Turn them on or off from the Devxpert screen; their settings are kept while they are off.
+* **One plugin.** The Abilities Manager is now built in, so there is nothing else to install. If you had the separate Devxpert Abilities Manager, updating switches it off and keeps its abilities and settings; you can then delete it. Its "Delete data on uninstall" setting is held off until you do, so deleting the old copy never removes the data the built-in one now uses.
+* **The advanced features are included and free for everyone.** Fleet, embeds and the extra integrations are part of every install, with no license or key.
 * **No more Google Fonts.** The Notices screen used to load fonts from Google. It now uses fonts already on your computer, so it makes no outside requests.
 * **Safer request handling.** Values read from the request and from server headers are now unslashed and sanitized everywhere.
 * The readme now lists every external service the plugin can contact, and the plugin name is shortened to Devxpert MCP.

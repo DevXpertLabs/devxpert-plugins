@@ -253,7 +253,7 @@ final class Main {
 		// per-server setting. Its one caller today is devxpert-pro's Embeds
 		// tab (`_embeds_enabled` + `_embeds_clients`), which reaches it across
 		// the plugin boundary — this plugin writes nothing here itself, and
-		// must keep booting the table regardless, or Pro's settings have
+		// must keep booting the table regardless, or the advanced features' settings have
 		// nowhere to live.
 		//
 		// This table is also why a per-server setting needs no schema change:
@@ -493,12 +493,10 @@ final class Main {
 		 * plugin_action_links_<basename> is the row-specific filter — fires
 		 * only for this plugin's row on the Plugins screen (FR-003).
 		 */
-		// "Activate Pro" switch on the Devxpert dashboard.
-		$pro_activation = \Devxpert_MCP\Admin\Partials\ProActivation::instance();
-		$this->loader->add_action( 'devxpert_dashboard_after_cards', $pro_activation, 'render_card' );
-		$this->loader->add_action( 'admin_post_' . \Devxpert_MCP\Admin\Partials\ProActivation::ACTION_ACTIVATE, $pro_activation, 'handle_activate' );
-		$this->loader->add_action( 'admin_post_' . \Devxpert_MCP\Admin\Partials\ProActivation::ACTION_DEACTIVATE, $pro_activation, 'handle_deactivate' );
-		$this->loader->add_action( 'admin_notices', $pro_activation, 'render_notice' );
+		// The standalone Abilities Manager, once retired: notice + shared-data guard.
+		$am_takeover = \Devxpert_MCP\Admin\Partials\AbilitiesManagerTakeover::instance();
+		$this->loader->add_action( 'admin_init', $am_takeover, 'guard_shared_data' );
+		$this->loader->add_action( 'admin_notices', $am_takeover, 'render_notice' );
 
 		$menu = \Devxpert_MCP\Admin\Partials\Menu::instance();
 		$this->loader->add_action( 'admin_menu', $menu, 'register_submenu' );
@@ -1464,7 +1462,7 @@ final class Main {
 		 *
 		 * Both halves had to move together. The shortcode rendered only
 		 * servers whose F037 embed toggles were on, and the Embeds tab — the
-		 * only UI that ever wrote those toggles — had already gone to Pro in
+		 * only UI that ever wrote those toggles — had already gone to the advanced features in
 		 * 0.11.0, leaving this registration able to render nothing but an
 		 * empty string. D40's composition rule travelled with the code
 		 * unchanged; see that decision's amendment note.

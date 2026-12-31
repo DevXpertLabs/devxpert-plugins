@@ -15,11 +15,8 @@
  *      ability-call time by `PermissionOverrideProcessor`. Gated by 6
  *      defensive layers documented in DEC-F030-PERMISSION-CALLBACK-OPERATOR-
  *      OPT-IN-BYPASS.
- *   2. AbilitiesManagerPromoCard — recommends the sibling
- *      `devxpert-abilities-manager` plugin for fine-grained per-ability
- *      access-control rules; includes a "Prefer to use code?" <details>
- *      block documenting the WP core filter (`wp_register_ability_args`,
- *      P999999) for developers who don't want the sibling plugin.
+ *   2. A "Prefer to use code?" <details> block documenting the WP core
+ *      filter (`wp_register_ability_args`, P999999) the override hooks.
  *
  * @package    Devxpert_MCP
  * @subpackage Admin/Partials/ServerTabs
@@ -28,7 +25,7 @@
 
 namespace Devxpert_MCP\Admin\Partials\ServerTabs;
 
-use Devxpert_MCP\Admin\Partials\ServerTabs\Partials\AbilitiesManagerPromoCard;
+use Devxpert_MCP\Includes\Abilities\PermissionOverrideProcessor;
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
@@ -104,7 +101,7 @@ final class AccessControlTab extends AbstractServerTab {
 		echo '<div class="devxpert-mcp-pom">';
 		$this->render_pom_header();
 		$this->render_permission_override_form( $server );
-		AbilitiesManagerPromoCard::instance()->render_code_details();
+		$this->render_code_details();
 		echo '</div>';
 	}
 
@@ -271,5 +268,41 @@ final class AccessControlTab extends AbstractServerTab {
 			wp_json_encode( $form_id ),
 			wp_json_encode( $confirm_msg )
 		);
+	}
+
+	/**
+	 * Developer note: the WordPress filter the permission override hooks, with a snippet.
+	 *
+	 * @return void
+	 */
+	private function render_code_details(): void {
+		echo '<details class="devxpert-mcp-pom__details">';
+		echo '<summary>' . esc_html__( 'Prefer to use code? Hook the WordPress filter this plugin uses.', 'devxpert-mcp' ) . '</summary>';
+
+		echo '<p>';
+		printf(
+			/* translators: 1: WP core filter name, 2: F030 filter priority. */
+			esc_html__( 'This plugin registers on the WordPress core filter %1$s at priority %2$d. Hook the same filter at a higher priority to override the override for a specific slug, server, or user. No additional plugin required.', 'devxpert-mcp' ),
+			'<code>wp_register_ability_args</code>',
+			(int) PermissionOverrideProcessor::PRIORITY
+		);
+		echo '</p>';
+
+		$snippet_priority = (int) PermissionOverrideProcessor::PRIORITY + 1;
+		$snippet          = "<?php\n"
+			. "// Override the F030 override for one specific ability slug.\n"
+			. "add_filter( 'wp_register_ability_args', function ( array \$args, string \$slug ): array {\n"
+			. "    if ( 'my-plugin/my-ability' !== \$slug ) {\n"
+			. "        return \$args;\n"
+			. "    }\n"
+			. "    \$args['permission_callback'] = static function (): bool {\n"
+			. "        return current_user_can( 'manage_options' );\n"
+			. "    };\n"
+			. "    return \$args;\n"
+			. "}, {$snippet_priority}, 2 );";
+
+		echo '<pre><code>' . esc_html( $snippet ) . '</code></pre>';
+
+		echo '</details>';
 	}
 }

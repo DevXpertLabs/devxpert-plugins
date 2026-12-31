@@ -92,8 +92,8 @@ final class QuickConnectController {
 	 *   - Step 4  (abilities-manager gate) — skipped when the plugin is active
 	 *   - Step 5  (abilities picker) — skipped when all abilities are enabled
 	 *   - Step 6  (enable endpoint) — skipped when the server is already enabled
-	 *   - Step 8  (Pro pitch) — only shown when method=connectors AND pro is missing
-	 *   - Step 9  (Pro activate) — only shown when method=connectors AND pro is inactive
+	 *   - Step 8  (retired upsell step, no longer shown)
+	 *   - Step 9  (retired activation step, no longer shown)
 	 *   - Step 10 (Connectors detail) — only shown when method=connectors AND pro is active
 	 *   - Step 11 (MCP Client detail) — only shown when method=client
 	 *   - Step 12 (npm detail) — only shown when method=npm
@@ -107,15 +107,6 @@ final class QuickConnectController {
 	 * Valid method values accepted on step 7 (connection method).
 	 */
 	private const VALID_METHODS = array( 'connectors', 'client', 'npm', 'wpcli' );
-
-	/**
-	 * Plugin slugs the /install-plugin route is allowed to install from wp.org.
-	 * Any slug not on this whitelist is rejected 400 (defense in depth on top
-	 * of the install_plugins/activate_plugins capability check).
-	 */
-	private const INSTALLABLE_PLUGIN_SLUGS = array(
-		'devxpert-abilities-manager',
-	);
 
 	/**
 	 * Singleton instance.
@@ -184,27 +175,6 @@ final class QuickConnectController {
 				'permission_callback' => array( $this, 'permission_check' ),
 			)
 		);
-		register_rest_route(
-			self::REST_NAMESPACE,
-			self::ROUTE_PREFIX . '/install-plugin',
-			array(
-				'methods'             => WP_REST_Server::CREATABLE,
-				'callback'            => array( $this, 'handle_install_plugin' ),
-				'permission_callback' => array( $this, 'install_plugin_permission_check' ),
-			)
-		);
-	}
-
-	/**
-	 * Permission callback for /install-plugin. Requires BOTH capabilities so
-	 * a user who can install but not activate (or vice versa) gets rejected
-	 * up front rather than half-way through the pipeline.
-	 *
-	 * @since 0.2.11
-	 * @return bool
-	 */
-	public function install_plugin_permission_check(): bool {
-		return current_user_can( 'install_plugins' ) && current_user_can( 'activate_plugins' );
 	}
 
 	/**
@@ -475,179 +445,6 @@ final class QuickConnectController {
 	public function handle_complete() {
 		delete_transient( self::SCRATCHPAD_KEY_PREFIX . get_current_user_id() );
 		return new WP_REST_Response( null, 204 );
-	}
-
-	// ─────────────────────────────────────────────────────────────────────
-	// Route: POST /quick-connect/install-plugin
-	// ─────────────────────────────────────────────────────────────────────
-
-	/**
-	 * Resolve an installed plugin's main file from its FOLDER slug.
-	 *
-	 * Matches by directory prefix rather than assuming `slug/slug.php` — see the
-	 * caller for why that convention cannot be trusted. The trailing slash on the
-	 * prefix is what stops `acf` matching `acf-pro`.
-	 *
-	 * @since 0.1.0
-	 * @param string $slug Plugin folder slug.
-	 * @return string|null `folder/file.php`, or null when not installed.
-	 */
-	private function find_installed_plugin_file( string $slug ): ?string {
-		$fallback = null;
-
-		// A plugin DIRECTORY can hold more than one file carrying a plugin
-		// header, and `get_plugins()` lists each. Taking whichever comes first
-		// could activate a secondary file, so prefer the conventionally-named
-		// one when the directory actually contains it — that keeps the previous
-		// behaviour everywhere it was already correct — and fall back to the
-		// first directory match, which is what makes `ihaf.php` and
-		// `wp_mail_smtp.php` resolvable at all.
-		//
-		// The preference is expressed by INSPECTING what exists, never by
-		// building `slug/slug.php` and hoping. That distinction is the whole
-		// point, and `bin/verify-f021-gates.sh` enforces it.
-		foreach ( array_keys( (array) get_plugins() ) as $candidate ) {
-			$candidate = (string) $candidate;
-
-			if ( 0 !== strpos( $candidate, $slug . '/' ) ) {
-				continue;
-			}
-
-			if ( basename( $candidate, '.php' ) === $slug ) {
-				return $candidate;
-			}
-
-			if ( null === $fallback ) {
-				$fallback = $candidate;
-			}
-		}
-
-		return $fallback;
-	}
-
-	/**
-	 * Install (if missing) and activate a whitelisted plugin from WordPress.org.
-	 *
-	 * Only accepts slugs on `INSTALLABLE_PLUGIN_SLUGS`. If the plugin is
-	 * already installed, skips the download step and only activates. If it's
-	 * already active, returns success (idempotent).
-	 *
-	 * Inherits TASK-SEC-003 error-hygiene constraint from the class docblock —
-	 * upgrader / activate errors are logged but never surfaced verbatim.
-	 *
-	 * @since 0.2.11
-	 * @param WP_REST_Request $request Incoming request.
-	 * @return WP_REST_Response|WP_Error
-	 */
-	public function handle_install_plugin( WP_REST_Request $request ) {
-		$slug = isset( $request['slug'] ) ? sanitize_key( (string) $request['slug'] ) : '';
-		if ( ! in_array( $slug, self::INSTALLABLE_PLUGIN_SLUGS, true ) ) {
-			return new WP_Error(
-				'devxpert_mcp_quick_connect_invalid_plugin',
-				esc_html__( 'That plugin cannot be installed from here.', 'devxpert-mcp' ),
-				array( 'status' => 400 )
-			);
-		}
-
-		require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-		require_once ABSPATH . 'wp-admin/includes/misc.php';
-		require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-
-		// Resolve the plugin's REAL main file by DIRECTORY. The `slug/slug.php`
-		// convention is not a rule WordPress enforces: three plugins active on
-		// the dev site break it (`insert-headers-and-footers/ihaf.php`,
-		// `sfwd-lms/sfwd_lms.php`, `wp-mail-smtp/wp_mail_smtp.php`). It happens
-		// to hold for both allow-listed slugs today, so guessing would work
-		// until someone adds a third — at which point Quick Connect would
-		// reinstall a plugin that is already present and then fail to activate
-		// it. Deliberately NO convention fallback: an unresolvable file is an
-		// error, not a guess.
-		$plugin_file = $this->find_installed_plugin_file( $slug );
-
-		if ( null === $plugin_file ) {
-			$api = plugins_api(
-				'plugin_information',
-				array(
-					'slug'   => $slug,
-					'fields' => array( 'sections' => false ),
-				)
-			);
-			if ( is_wp_error( $api ) ) {
-				error_log( sprintf( '[devxpert-mcp] plugins_api failed for %s: %s', $slug, $api->get_error_message() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Deliberate diagnostics per file-header error-hygiene policy (internal log only, never surfaced to the client).
-				return new WP_Error(
-					'devxpert_mcp_quick_connect_install_failed',
-					esc_html__( 'Could not find that plugin on WordPress.org. Try installing it manually from Plugins → Add New.', 'devxpert-mcp' ),
-					array( 'status' => 502 )
-				);
-			}
-
-			$upgrader = new \Plugin_Upgrader( new \WP_Ajax_Upgrader_Skin() );
-			$result   = $upgrader->install( $api->download_link );
-			if ( is_wp_error( $result ) ) {
-				error_log( sprintf( '[devxpert-mcp] Plugin_Upgrader::install failed for %s: %s', $slug, $result->get_error_message() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Deliberate diagnostics per file-header error-hygiene policy (internal log only, never surfaced to the client).
-				return new WP_Error(
-					'devxpert_mcp_quick_connect_install_failed',
-					esc_html__( 'Installation failed. Try installing manually from Plugins → Add New.', 'devxpert-mcp' ),
-					array( 'status' => 500 )
-				);
-			}
-			if ( false === $result || null === $result ) {
-				return new WP_Error(
-					'devxpert_mcp_quick_connect_install_failed',
-					esc_html__( 'Installation failed. Try installing manually from Plugins → Add New.', 'devxpert-mcp' ),
-					array( 'status' => 500 )
-				);
-			}
-
-			// Re-resolve: the plugin was not installed when we looked, so there
-			// was no file to name. WordPress caches the plugin list, so clear it
-			// or the freshly installed plugin stays invisible.
-			wp_clean_plugins_cache();
-			$plugin_file = $this->find_installed_plugin_file( $slug );
-		}
-
-		if ( null === $plugin_file ) {
-			error_log( sprintf( '[devxpert-mcp] could not resolve a plugin file for %s after install', $slug ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Deliberate diagnostics per file-header error-hygiene policy (internal log only, never surfaced to the client).
-			return new WP_Error(
-				'devxpert_mcp_quick_connect_install_failed',
-				esc_html__( 'Installation failed. Try installing manually from Plugins → Add New.', 'devxpert-mcp' ),
-				array( 'status' => 500 )
-			);
-		}
-
-		if ( ! is_plugin_active( $plugin_file ) ) {
-			// The plugin's own activation hook runs inside activate_plugin(), and that is someone
-			// else's code. When it throws, the Error unwinds through the REST dispatcher and PHP's
-			// fatal output replaces the JSON body, so the wizard reported "The response is not a
-			// valid JSON response" instead of a failed activation. Core writes `active_plugins`
-			// after the hook, so a throw leaves the plugin inactive either way; the cause goes to
-			// the log. Ported from upstream MCP Manager 0.4.10.
-			try {
-				$activate = activate_plugin( $plugin_file );
-			} catch ( \Throwable $e ) {
-				error_log( sprintf( '[devxpert-mcp] activation hook for %s threw: %s in %s:%d', $plugin_file, $e->getMessage(), $e->getFile(), $e->getLine() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Deliberate diagnostics per file-header error-hygiene policy (internal log only, never surfaced to the client).
-				$activate = new WP_Error( 'devxpert_mcp_quick_connect_activate_threw', 'Activation hook threw.' );
-			}
-
-			if ( is_wp_error( $activate ) ) {
-				error_log( sprintf( '[devxpert-mcp] activate_plugin failed for %s: %s', $plugin_file, $activate->get_error_message() ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Deliberate diagnostics per file-header error-hygiene policy (internal log only, never surfaced to the client).
-				return new WP_Error(
-					'devxpert_mcp_quick_connect_activate_failed',
-					esc_html__( 'Activation failed. Try activating from Plugins.', 'devxpert-mcp' ),
-					array( 'status' => 500 )
-				);
-			}
-		}
-
-		return rest_ensure_response(
-			array(
-				'installed' => true,
-				'active'    => true,
-				'plugin'    => $plugin_file,
-			)
-		);
 	}
 
 	// ─────────────────────────────────────────────────────────────────────
@@ -989,7 +786,7 @@ final class QuickConnectController {
 		return array(
 			'total'            => $total,
 			'enabledForServer' => $enabled_for_server,
-			'hasManagerPlugin' => 'active' === $this->plugin_activation_state( 'devxpert-abilities-manager/devxpert-abilities-manager.php' ),
+			'hasManagerPlugin' => true, // The Abilities Manager ships inside this plugin.
 		);
 	}
 
@@ -1004,56 +801,14 @@ final class QuickConnectController {
 	 * @return array<string,mixed>
 	 */
 	private function collect_plugin_states(): array {
-		// F095 — no Pro state is reported any more. Connectors is a free
-		// capability, so the wizard has nothing to gate on and the steps that
-		// consumed `devxpertPro`, `devxpertProLicensed` and `trialEndDate`
-		// are gone. The abilities-manager entries stay: that plugin is still a
-		// genuine optional dependency.
-		$manager_file  = 'devxpert-abilities-manager/devxpert-abilities-manager.php';
-		$manager_state = $this->plugin_activation_state( $manager_file );
-
+		// The Abilities Manager ships inside this plugin, so it is always
+		// active and the wizard never offers to install or activate it.
 		return array(
-			'abilitiesManager'            => $manager_state,
-			'abilitiesManagerActivateUrl' => 'inactive' === $manager_state
-				? $this->plugin_activate_url( $manager_file )
-				: null,
+			'abilitiesManager'            => 'active',
+			'abilitiesManagerActivateUrl' => null,
 		);
 	}
 
-
-	/**
-	 * Build a nonced `plugins.php?action=activate&plugin=...` URL.
-	 *
-	 * @param string $plugin_file Relative plugin file (e.g. `foo/foo.php`).
-	 * @return string Absolute admin URL with the activate-plugin nonce.
-	 */
-	private function plugin_activate_url( string $plugin_file ): string {
-		$url = admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( $plugin_file ) );
-		return wp_nonce_url( $url, 'activate-plugin_' . $plugin_file );
-	}
-
-	/**
-	 * Resolve one plugin's activation state to `'missing'|'inactive'|'active'`.
-	 * Mirrors the F040 promo card's tri-state semantics.
-	 *
-	 * @param string $plugin_file Relative plugin file (e.g. `foo/foo.php`).
-	 * @return string
-	 */
-	private function plugin_activation_state( string $plugin_file ): string {
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-		if ( is_plugin_active( $plugin_file ) ) {
-			return 'active';
-		}
-		if ( function_exists( 'get_plugins' ) ) {
-			$installed = get_plugins();
-			if ( isset( $installed[ $plugin_file ] ) ) {
-				return 'inactive';
-			}
-		}
-		return 'missing';
-	}
 
 	// ─────────────────────────────────────────────────────────────────────
 	// Scratchpad + helpers
