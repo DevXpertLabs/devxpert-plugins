@@ -1,31 +1,28 @@
-# Ai-test — Devxpert AI & MCP plugins
+# Devxpert MCP
 
-Two WordPress plugins that connect AI assistants (Claude, ChatGPT, Gemini, Grok, Cursor and others) to a WordPress site over MCP.
+One WordPress plugin that connects AI assistants (Claude, ChatGPT, Gemini, Grok, Cursor and others) to a WordPress site over MCP.
 
-| Folder | Plugin | What it does |
-|---|---|---|
-| `devxpert-mcp/` | **Devxpert MCP** | MCP servers, connectors (OAuth), access control, logs, Quick Connect wizard. Includes the **Pro** module in `pro/` (Fleet, n8n, MCP embeds, membership access rules, extra integrations), switched on with the **Activate Pro** button on the Devxpert dashboard. |
-| `devxpert-abilities-manager/` | **Devxpert Abilities Manager** | The library of WordPress abilities the MCP servers expose, with per-ability controls. |
+| Folder | What it is |
+|---|---|
+| `devxpert-mcp/` | The plugin: MCP servers, connectors (OAuth), access control, logs and the Quick Connect wizard. |
+| `devxpert-mcp/abilities-manager/` | The Abilities Manager, built in: the library of WordPress abilities the MCP servers expose, with per-ability controls. It used to be the separate Devxpert Abilities Manager plugin. |
+| `devxpert-mcp/advanced/` | The advanced features, always on and free: Fleet, n8n, MCP embeds, membership access rules and extra integrations. |
 
 ## Install
 
-1. Copy both folders into `wp-content/plugins/`.
-2. Activate **Devxpert MCP** and **Devxpert Abilities Manager**.
+1. Copy `devxpert-mcp/` into `wp-content/plugins/`.
+2. Activate **Devxpert MCP**.
 3. Open **Devxpert → Connect** to link an AI assistant.
-4. Optional: **Devxpert** dashboard → **Activate Pro**.
 
-`vendor/` (Composer) and `build/` (compiled JS/CSS) are committed so the plugins run as-is. To rebuild: `composer install` and `npm install --legacy-peer-deps && npm run build` inside each plugin.
+If the separate Devxpert Abilities Manager is installed, Devxpert MCP switches it off and keeps its abilities and settings. Delete it from the Plugins screen afterwards.
+
+`vendor/` (Composer) and `build/` (compiled JS/CSS) are committed so the plugins run as-is. To rebuild: `composer install` and `npm install --legacy-peer-deps && npm run build` inside `devxpert-mcp/` and inside `devxpert-mcp/abilities-manager/`.
 
 Requires WordPress 6.9+ and PHP 8.1+.
 
 ## Releases (production ZIPs)
 
-Each plugin has its own **release branch** holding only its production files (no specs, tests, docs, source or `node_modules`):
-
-| Plugin | Release branch | ZIP |
-|---|---|---|
-| Devxpert MCP | `release/devxpert-mcp` | GitHub Releases → `devxpert-mcp-v<version>` |
-| Devxpert Abilities Manager | `release/devxpert-abilities-manager` | GitHub Releases → `devxpert-abilities-manager-v<version>` |
+The release branch `release/devxpert-mcp` holds only the production files (no specs, tests, docs, source or `node_modules`); the ZIP is on GitHub Releases as `devxpert-mcp-v<version>`. The old `release/devxpert-abilities-manager` branch and its releases are no longer updated.
 
 How it works: every push to `main` that changes a plugin runs **Actions → Release plugins**, which packages that plugin, updates its release branch, and attaches `<plugin>-<version>.zip` to a GitHub Release. To ship a new version, bump `Version:` in the plugin's main PHP file (and its `*_VERSION` constant) and push. Without a version bump the ZIP on the current release is refreshed. You can also run the workflow by hand from the Actions tab.
 
@@ -40,13 +37,6 @@ Build a ZIP locally:
 ```
 
 Files left out of a package are listed in each plugin's `.distignore`.
-
-## Adding a password to "Activate Pro"
-
-See `devxpert-mcp/admin/Partials/ProActivation.php`:
-
-- `devxpert_pro_activation_form_fields` — print a password field in the form.
-- `devxpert_pro_activation_allowed` — return `true` to allow, or a `WP_Error` to refuse.
 
 ## Credits
 

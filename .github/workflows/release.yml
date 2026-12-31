@@ -1,6 +1,7 @@
 name: Release plugins
 
-# For each plugin that changed on main:
+# For each plugin that changed on main (now only devxpert-mcp; the Abilities
+# Manager is bundled inside it since 0.5.0):
 #   1. package it for production (.github/scripts/build-release.sh),
 #   2. update its release branch (release/<plugin>) with exactly those files,
 #   3. publish a GitHub Release "<plugin>-v<version>" with the installable ZIP.
@@ -12,7 +13,6 @@ on:
     branches: [main]
     paths:
       - 'devxpert-mcp/**'
-      - 'devxpert-abilities-manager/**'
       - '.github/scripts/build-release.sh'
       - '.github/workflows/release.yml'
   workflow_dispatch:
@@ -21,7 +21,7 @@ on:
         description: 'Plugin to release'
         type: choice
         default: all
-        options: [all, devxpert-mcp, devxpert-abilities-manager]
+        options: [all, devxpert-mcp]
 
 permissions:
   contents: write
@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [devxpert-mcp, devxpert-abilities-manager]
+        plugin: [devxpert-mcp]
     env:
       PLUGIN: ${{ matrix.plugin }}
       BRANCH: release/${{ matrix.plugin }}
