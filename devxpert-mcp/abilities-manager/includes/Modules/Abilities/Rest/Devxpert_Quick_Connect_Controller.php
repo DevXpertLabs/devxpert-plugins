@@ -126,23 +126,8 @@ class Devxpert_Quick_Connect_Controller {
 			)
 		);
 
-		register_rest_route(
-			Devxpert_Abilities_Rest_Controller::REST_NAMESPACE,
-			'/' . self::REST_BASE . '/install-plugin',
-			array(
-				array(
-					'methods'             => \WP_REST_Server::CREATABLE,
-					'callback'            => array( $this, 'install_plugin' ),
-					'permission_callback' => array( $this, 'check_install_permission' ),
-					'args'                => array(
-						'slug' => array(
-							'type'     => 'string',
-							'required' => true,
-						),
-					),
-				),
-			)
-		);
+		// No install route: this module ships inside Devxpert MCP, the only
+		// plugin that route could install, so it is always present already.
 	}
 
 	/**

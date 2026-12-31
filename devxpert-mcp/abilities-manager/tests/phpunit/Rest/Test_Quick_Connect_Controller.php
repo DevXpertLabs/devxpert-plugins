@@ -66,7 +66,7 @@ class Test_Quick_Connect_Controller extends TestCase {
 	}
 
 	/**
-	 * Both routes register under the shared devxpert/v1 namespace.
+	 * The state route registers under the shared devxpert/v1 namespace; there is no install route.
 	 */
 	public function test_registers_both_routes_under_shared_namespace(): void {
 		Controller::instance()->register_routes();
@@ -74,7 +74,8 @@ class Test_Quick_Connect_Controller extends TestCase {
 		$routes = array_keys( $GLOBALS['devxpert_test_registered_routes'] );
 
 		$this->assertContains( 'devxpert/v1/quick-connect/state', $routes );
-		$this->assertContains( 'devxpert/v1/quick-connect/install-plugin', $routes );
+		// Bundled in Devxpert MCP, so there is nothing for an install route to install.
+		$this->assertNotContains( 'devxpert/v1/quick-connect/install-plugin', $routes );
 	}
 
 	/**
