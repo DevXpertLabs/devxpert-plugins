@@ -63,7 +63,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-all-in-one-seo',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — All in One SEO', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: All in One SEO', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for All in One SEO: the typed settings panels AIOSEO exposes no writer for, its per-post-type and per-taxonomy search appearance, sitemap health and regeneration, settings backups, and bulk SEO meta.', 'devxpert-mcp' ),
 			)
 		);

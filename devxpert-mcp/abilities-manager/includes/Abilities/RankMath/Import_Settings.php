@@ -37,7 +37,7 @@ class Import_Settings extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Import a Rank Math settings payload produced by rank-math/export-settings. Each included panel REPLACES the current settings for that panel wholesale — it does not merge — so any setting absent from the payload reverts to its stored default. Rank Math creates a backup first and its key is returned, so the change can be undone with rank-math/manage-backup.', 'devxpert-mcp' );
+		return __( 'Import a Rank Math settings payload produced by rank-math/export-settings. Each included panel REPLACES the current settings for that panel wholesale (it does not merge) so any setting absent from the payload reverts to its stored default. Rank Math creates a backup first and its key is returned, so the change can be undone with rank-math/manage-backup.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -97,7 +97,7 @@ class Import_Settings extends Base_Rank_Math_Ability {
 		$result['message'] = '' !== $result['backup_key']
 			? sprintf(
 				/* translators: 1: comma-separated panel names, 2: backup key */
-				__( 'Imported settings for %1$s. A backup was created first with key "%2$s" — restore it with rank-math/manage-backup to undo.', 'devxpert-mcp' ),
+				__( 'Imported settings for %1$s. A backup was created first with key "%2$s": restore it with rank-math/manage-backup to undo.', 'devxpert-mcp' ),
 				implode( ', ', $result['panels_imported'] ),
 				$result['backup_key']
 			)

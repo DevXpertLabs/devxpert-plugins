@@ -64,7 +64,7 @@ const DatabaseSettings = ( { restNamespace, restBase } ) => {
 		<div className="devxpert-db-settings">
 			<p className="devxpert-db-settings__intro">
 				{ __(
-					'These controls apply to every database ability an AI client can reach. They protect the site from mistakes made by your own agent — they are not a boundary against an administrator, who can change them here.',
+					'These controls apply to every database ability an AI client can reach. They protect the site from mistakes made by your own agent: they are not a boundary against an administrator, who can change them here.',
 					'devxpert-mcp'
 				) }
 			</p>

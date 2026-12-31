@@ -124,8 +124,8 @@
 		var label = document.createElement('label');
 		label.className = 'devxpert-mcp-n8n__label';
 		label.textContent = data.regenerated
-			? i18n.tokenRegenerated || 'Bearer token (regenerated — your previous token was revoked):'
-			: i18n.tokenIssued || 'Bearer token (copy it now — shown once):';
+			? i18n.tokenRegenerated || 'Bearer token (regenerated: your previous token was revoked):'
+			: i18n.tokenIssued || 'Bearer token (copy it now: shown once):';
 		wrap.appendChild(label);
 
 		var input = document.createElement('input');
@@ -269,7 +269,7 @@
 			'devxpert-mcp-connector__label devxpert-mcp-n8n__field-label';
 		label.textContent =
 			i18n.appPasswordIssued ||
-			'Application Password (copy it now — shown once):';
+			'Application Password (copy it now: shown once):';
 		outer.appendChild(label);
 
 		// Input + Reveal + Copy in a horizontal flex row.

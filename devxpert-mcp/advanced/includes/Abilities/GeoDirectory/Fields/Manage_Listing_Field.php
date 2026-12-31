@@ -98,7 +98,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 						),
 						'htmlvar_name'       => array(
 							'type'        => 'string',
-							'description' => 'The field key — this is the name used when writing listings, and the database column name. Required for action=create. Changing it on an existing field is a schema rename and will orphan existing data.',
+							'description' => 'The field key: this is the name used when writing listings, and the database column name. Required for action=create. Changing it on an existing field is a schema rename and will orphan existing data.',
 						),
 						'admin_title'        => array(
 							'type'        => 'string',
@@ -151,7 +151,7 @@ final class Manage_Listing_Field extends Ability_Definition {
 						),
 						'css_class'          => array(
 							'type'        => 'string',
-							'description' => 'Extra CSS classes on the field wrapper — the hook for custom styling.',
+							'description' => 'Extra CSS classes on the field wrapper: the hook for custom styling.',
 						),
 						'field_icon'         => array(
 							'type'        => 'string',

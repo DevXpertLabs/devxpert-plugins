@@ -295,7 +295,7 @@ final class Child_Client {
 				'devxpert_pro_fleet_rejected',
 				sprintf(
 					/* translators: %s: site label. */
-					__( '%s refused the request. It may have removed this hub — ask for a new security ID and connect again.', 'devxpert-mcp' ),
+					__( '%s refused the request. It may have removed this hub: ask for a new security ID and connect again.', 'devxpert-mcp' ),
 					(string) $site['label']
 				)
 			);

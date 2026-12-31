@@ -58,7 +58,7 @@ final class List_Forums extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-forums',
 			'args'           => array(
 				'label'               => __( 'List the discussion forums, including sub-forums', 'devxpert-mcp' ),
-				'description'         => __( 'Returns the forums on this site with their ids, titles, parents, depth, status and topic counts — the id is what list-topics and every forum write needs. Sub-forums ARE included by default: the underlying BuddyBoss route can only return the children of one parent and treats a missing parent as top-level, so a plain request would list the root forums and silently omit everything nested under them. Hidden forums are included too. Pass parent to list one branch, or set include_subforums false for the root level alone. Forums attached to a group are marked, since those are administered through the group rather than on their own.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the forums on this site with their ids, titles, parents, depth, status and topic counts: the id is what list-topics and every forum write needs. Sub-forums ARE included by default: the underlying BuddyBoss route can only return the children of one parent and treats a missing parent as top-level, so a plain request would list the root forums and silently omit everything nested under them. Hidden forums are included too. Pass parent to list one branch, or set include_subforums false for the root level alone. Forums attached to a group are marked, since those are administered through the group rather than on their own.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -78,7 +78,7 @@ final class List_Forums extends Ability_Definition {
 						'include_subforums' => array(
 							'type'        => 'boolean',
 							'default'     => true,
-							'description' => 'Walk into sub-forums. Set false for one level only — much cheaper, but incomplete on any nested site.',
+							'description' => 'Walk into sub-forums. Set false for one level only: much cheaper, but incomplete on any nested site.',
 						),
 						'max_depth'         => array(
 							'type'        => 'integer',

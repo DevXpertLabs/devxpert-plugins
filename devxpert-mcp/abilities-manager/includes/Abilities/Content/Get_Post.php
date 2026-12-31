@@ -97,7 +97,7 @@ class Get_Post extends Ability_Definition {
 		return array(
 			array(
 				'slug'   => 'blocks/outline-post-blocks',
-				'reason' => __( 'If you only need the block structure or want to locate a specific block, outline returns paths + short text previews without the full post_content — kilobytes instead of hundreds.', 'devxpert-mcp' ),
+				'reason' => __( 'If you only need the block structure or want to locate a specific block, outline returns paths + short text previews without the full post_content: kilobytes instead of hundreds.', 'devxpert-mcp' ),
 				'saves'  => __( '~20x fewer tokens on a 97 KB body', 'devxpert-mcp' ),
 			),
 		);

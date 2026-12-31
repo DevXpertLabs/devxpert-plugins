@@ -49,7 +49,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-debugging',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Debugging', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Debugging', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for debugging a WordPress site, including conflict testing (toggle plugins on/off without modifying wp_options.active_plugins) and future debugging sub-groups such as log tail, transient inspection, and Query Monitor toggling.', 'devxpert-mcp' ),
 			)
 		);

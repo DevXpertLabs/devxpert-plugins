@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-classic-editor',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Classic Editor', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Classic Editor', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for the Classic Editor plugin: the effective editor configuration and the layer that decided it, the site-wide default and the per-user switch, which editor a given post will open in and why, and which editors each post type allows.', 'devxpert-mcp' ),
 			)
 		);

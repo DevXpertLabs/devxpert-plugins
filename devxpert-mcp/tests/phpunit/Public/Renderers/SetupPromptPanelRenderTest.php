@@ -460,6 +460,24 @@ final class SetupPromptPanelRenderTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * New names use a middle dot; names made before 0.5.0 used an em dash.
+	 * Both must count against the server they name, or every existing
+	 * credential would vanish from the count on update.
+	 */
+	public function test_both_the_current_and_the_legacy_separator_are_read(): void {
+		$server = 'Prompt Panel Fixture';
+		$parts  = array( CredentialNaming::PREFIX, $server, 'claude-code', '2026-10-28' );
+
+		$current = implode( CredentialNaming::SEPARATOR, $parts );
+		$legacy  = implode( CredentialNaming::LEGACY_SEPARATOR, $parts );
+
+		$this->assertStringNotContainsString( '—', $current, 'New credential names carry no em dash.' );
+		$this->assertTrue( CredentialNaming::is_for_server( $current, $server ) );
+		$this->assertTrue( CredentialNaming::is_for_server( $legacy, $server ) );
+		$this->assertFalse( CredentialNaming::is_for_server( $legacy, 'Prompt Panel' ) );
+	}
+
+	/**
 	 * The count is scoped to THIS server. A credential issued for a different
 	 * server must not inflate it, or the number means nothing.
 	 */

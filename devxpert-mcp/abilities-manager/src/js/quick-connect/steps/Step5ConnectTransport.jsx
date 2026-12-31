@@ -304,7 +304,7 @@ const Step5ConnectTransport = () => {
 						</>
 					}
 					subtitle={__(
-						"WordPress's own adapter. Installed manually from GitHub — we'll show you how.",
+						"WordPress's own adapter. Installed manually from GitHub: we'll show you how.",
 						'devxpert-mcp'
 					)}
 				/>
@@ -342,7 +342,7 @@ const Step5ConnectTransport = () => {
 							</>
 						}
 						subtitle={__(
-							"Elementor's own server. Your Devxpert abilities ride along with it — nothing to install.",
+							"Elementor's own server. Your Devxpert abilities ride along with it: nothing to install.",
 							'devxpert-mcp'
 						)}
 					/>
@@ -375,11 +375,11 @@ const Step5ConnectTransport = () => {
 					>
 						{'active' === elementorState
 							? __(
-									"Elementor MCP is running, and your Devxpert abilities are available through it. In your AI client, connect to this site's Elementor MCP server — or reconnect if it is already set up, so it picks up the Devxpert tools. Then continue to finish.",
+									"Elementor MCP is running, and your Devxpert abilities are available through it. In your AI client, connect to this site's Elementor MCP server: or reconnect if it is already set up, so it picks up the Devxpert tools. Then continue to finish.",
 									'devxpert-mcp'
 								)
 							: __(
-									"Elementor MCP is not switched on yet. Turn it on at Elementor → Elementor MCP, then connect your AI client to this site's Elementor MCP server — or reconnect an existing connection so it picks up the Devxpert tools.",
+									"Elementor MCP is not switched on yet. Turn it on at Elementor → Elementor MCP, then connect your AI client to this site's Elementor MCP server: or reconnect an existing connection so it picks up the Devxpert tools.",
 									'devxpert-mcp'
 								)}
 						{!!elementorUrl && (

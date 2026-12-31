@@ -35,7 +35,7 @@ final class Get_Integrity_Settings extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-integrity-settings',
 			'args'           => array(
 				'label'               => __( 'Get the LearnDash Integrity content-protection settings', 'devxpert-mcp' ),
-				'description'         => __( 'Read the LearnDash Integrity settings — the content-theft protections such as disabling right-click, text selection, copy and print on course content. Keys absent from the response are simply unset and fall back to the add-on\'s own defaults; they are not reported as disabled, because those are different things.', 'devxpert-mcp' ),
+				'description'         => __( 'Read the LearnDash Integrity settings: the content-theft protections such as disabling right-click, text selection, copy and print on course content. Keys absent from the response are simply unset and fall back to the add-on\'s own defaults; they are not reported as disabled, because those are different things.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

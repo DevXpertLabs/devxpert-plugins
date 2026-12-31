@@ -48,7 +48,7 @@ final class Manage_Achievement extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-achievement',
 			'args'           => array(
 				'label'               => __( 'Create or update a LearnDash achievement', 'devxpert-mcp' ),
-				'description'         => __( 'Create a new achievement badge or update an existing one. Set action=create with a title and trigger, or action=update with an achievement_id. The trigger decides what earns it — see list-achievement-triggers for the valid keys. Scope it with course_id, lesson_id, topic_id, quiz_id or group_id: pass a post id to restrict it, the string "all" as a wildcard, or omit for triggers where it does not apply. Set occurrences to 0 for unlimited repeats. Note that an achievement only fires when published, so status defaults to publish here rather than draft.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new achievement badge or update an existing one. Set action=create with a title and trigger, or action=update with an achievement_id. The trigger decides what earns it: see list-achievement-triggers for the valid keys. Scope it with course_id, lesson_id, topic_id, quiz_id or group_id: pass a post id to restrict it, the string "all" as a wildcard, or omit for triggers where it does not apply. Set occurrences to 0 for unlimited repeats. Note that an achievement only fires when published, so status defaults to publish here rather than draft.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -99,7 +99,7 @@ final class Manage_Achievement extends Ability_Definition {
 						'status'         => array(
 							'type'        => 'string',
 							'enum'        => array( 'publish', 'draft', 'pending', 'private' ),
-							'description' => 'Post status. Defaults to publish — anything else and the achievement never fires.',
+							'description' => 'Post status. Defaults to publish: anything else and the achievement never fires.',
 						),
 						'course_id'      => array(
 							'type'        => array( 'integer', 'string' ),
@@ -192,7 +192,7 @@ final class Manage_Achievement extends Ability_Definition {
 
 				if ( '' === $new_trigger ) {
 					return LearnDash_Guard::failure(
-						__( 'A trigger is required to create an achievement — without one it can never be earned. See list-achievement-triggers.', 'devxpert-mcp' ),
+						__( 'A trigger is required to create an achievement: without one it can never be earned. See list-achievement-triggers.', 'devxpert-mcp' ),
 						'learndash_missing_trigger'
 					);
 				}

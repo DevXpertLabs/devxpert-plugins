@@ -29,7 +29,7 @@ final class Get_Autoload_Summary extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The size and count of autoloaded options — the data WordPress loads on every single request. A large autoload total is one of the most common causes of a site that is slow everywhere at once, and it is invisible from the front end.',
+			'The size and count of autoloaded options: the data WordPress loads on every single request. A large autoload total is one of the most common causes of a site that is slow everywhere at once, and it is invisible from the front end.',
 			'devxpert-mcp'
 		);
 	}

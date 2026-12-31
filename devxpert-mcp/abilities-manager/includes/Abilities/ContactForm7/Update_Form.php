@@ -30,7 +30,7 @@ class Update_Form extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Change any subset of a form\'s properties: title, locale, form template, either mail template, validation messages or additional settings. Properties you omit are left exactly as they are. Read the form first with contact-form-7/get-form — this replaces whole properties rather than merging into them, so sending a partial mail object would drop the fields you left out.', 'devxpert-mcp' );
+		return __( 'Change any subset of a form\'s properties: title, locale, form template, either mail template, validation messages or additional settings. Properties you omit are left exactly as they are. Read the form first with contact-form-7/get-form: this replaces whole properties rather than merging into them, so sending a partial mail object would drop the fields you left out.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -81,7 +81,7 @@ class Update_Form extends Base_Contact_Form_7_Ability {
 		return array(
 			array(
 				'slug'   => 'contact-form-7/get-form',
-				'reason' => 'Read the current properties first — this ability replaces whole properties rather than merging into them.',
+				'reason' => 'Read the current properties first: this ability replaces whole properties rather than merging into them.',
 			),
 		);
 	}

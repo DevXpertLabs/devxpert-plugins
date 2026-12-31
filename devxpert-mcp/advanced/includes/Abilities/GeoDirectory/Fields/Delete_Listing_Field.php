@@ -43,7 +43,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-listing-field',
 			'args'           => array(
 				'label'               => __( 'Delete a GeoDirectory listing field (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete a custom field from a listing type. THIS DROPS THE DATABASE COLUMN and discards that field\'s value for every listing of this type — it is not recoverable. Requires confirm_name matching the field\'s htmlvar_name AND confirm_data_loss. To simply hide a field while keeping its data, use manage-listing-field with is_active: false instead.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a custom field from a listing type. THIS DROPS THE DATABASE COLUMN and discards that field\'s value for every listing of this type: it is not recoverable. Requires confirm_name matching the field\'s htmlvar_name AND confirm_data_loss. To simply hide a field while keeping its data, use manage-listing-field with is_active: false instead.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -141,7 +141,7 @@ final class Delete_Listing_Field extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: 1: field id, 2: listing post type */
-						__( 'Guardrail lookup failed — could not read field %1$d for %2$s. Delete aborted.', 'devxpert-mcp' ),
+						__( 'Guardrail lookup failed: could not read field %1$d for %2$s. Delete aborted.', 'devxpert-mcp' ),
 						$id,
 						$post_type
 					),

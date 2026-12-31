@@ -142,7 +142,7 @@ final class Event_Repository {
 			'recurring_event',
 			sprintf(
 				/* translators: %d: post ID */
-				__( 'Event %d is a recurring event. Recurrence is an Events Calendar Pro feature and this suite cannot edit a series safely — a write here would change the parent event without touching its occurrences. Edit it in the calendar UI instead.', 'devxpert-mcp' ),
+				__( 'Event %d is a recurring event. Recurrence is an Events Calendar Pro feature and this suite cannot edit a series safely: a write here would change the parent event without touching its occurrences. Edit it in the calendar UI instead.', 'devxpert-mcp' ),
 				$post_id
 			)
 		);
@@ -458,7 +458,7 @@ final class Event_Repository {
 		if ( defined( 'EMPTY_TRASH_DAYS' ) && 0 === (int) EMPTY_TRASH_DAYS ) {
 			return new WP_Error(
 				'trash_disabled',
-				__( 'Trash is disabled on this site (EMPTY_TRASH_DAYS is 0), so this would delete permanently rather than trash. Refusing — remove it from the calendar UI if that is what you intend.', 'devxpert-mcp' )
+				__( 'Trash is disabled on this site (EMPTY_TRASH_DAYS is 0), so this would delete permanently rather than trash. Refusing: remove it from the calendar UI if that is what you intend.', 'devxpert-mcp' )
 			);
 		}
 

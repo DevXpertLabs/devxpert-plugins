@@ -113,7 +113,7 @@ class Get_Widget_Management_Status extends Ability_Definition {
 		if ( ! empty( $status['orphaned_sidebars'] ) ) {
 			$message .= ' ' . sprintf(
 				/* translators: %s: comma-separated sidebar ids */
-				__( 'Widgets are still stored against %s, which no active theme registers — they will not render.', 'devxpert-mcp' ),
+				__( 'Widgets are still stored against %s, which no active theme registers: they will not render.', 'devxpert-mcp' ),
 				implode( ', ', $status['orphaned_sidebars'] )
 			);
 		}

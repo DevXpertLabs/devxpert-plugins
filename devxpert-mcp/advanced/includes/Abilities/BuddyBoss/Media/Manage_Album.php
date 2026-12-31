@@ -38,7 +38,7 @@ final class Manage_Album extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-album',
 			'args'           => array(
 				'label'               => __( 'Create, rename, list or delete photo albums', 'devxpert-mcp' ),
-				'description'         => __( 'Manages the albums that hold photos and videos. Albums are flat — they contain media but not other albums — which is why documents use folders and manage-folder instead. action=list shows the albums, create and update manage one, and delete removes an album ALONG WITH the media inside it, so the delete path requires confirm_item_count to match how many items that is. Pass group_id to work with a group\'s albums rather than a member\'s.', 'devxpert-mcp' ),
+				'description'         => __( 'Manages the albums that hold photos and videos. Albums are flat (they contain media but not other albums) which is why documents use folders and manage-folder instead. action=list shows the albums, create and update manage one, and delete removes an album ALONG WITH the media inside it, so the delete path requires confirm_item_count to match how many items that is. Pass group_id to work with a group\'s albums rather than a member\'s.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -230,7 +230,7 @@ final class Manage_Album extends Ability_Definition {
 
 			if ( empty( $params ) ) {
 				return BuddyBoss_Guard::failure(
-					__( 'Nothing to update — pass title or privacy.', 'devxpert-mcp' ),
+					__( 'Nothing to update: pass title or privacy.', 'devxpert-mcp' ),
 					'devxpert_nothing_to_update'
 				);
 			}

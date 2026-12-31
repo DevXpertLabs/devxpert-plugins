@@ -29,7 +29,7 @@ class Get_Tagline extends Ability_Definition {
 			'name' => 'settings/get-tagline',
 			'args' => array(
 				'label'               => __( 'Get Tagline', 'devxpert-mcp' ),
-				'description'         => __( 'Returns the current site tagline (the "blogdescription" option — a short description shown beside the site title in many themes).', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the current site tagline (the "blogdescription" option: a short description shown beside the site title in many themes).', 'devxpert-mcp' ),
 				'category'            => 'devxpert-settings',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

@@ -103,6 +103,6 @@ final class McpManager extends Base_Toolset_Ability {
 	 * @return string
 	 */
 	protected function toolset_description(): string {
-		return __( 'This site\'s own MCP activity log — what reached this site, what it ran, and whether it worked. Read one server\'s traffic or every server at once, filter by event type, status, connection type, client, connector, fleet peer, component or a date range, and page through large results with a cursor. Also returns the distinct filter values this site actually holds, a period summary, and one request with the ability runs that happened inside it. action=discover lists this group; action=info returns schemas; action=execute runs one ability.', 'devxpert-mcp' );
+		return __( 'This site\'s own MCP activity log: what reached this site, what it ran, and whether it worked. Read one server\'s traffic or every server at once, filter by event type, status, connection type, client, connector, fleet peer, component or a date range, and page through large results with a cursor. Also returns the distinct filter values this site actually holds, a period summary, and one request with the ability runs that happened inside it. action=discover lists this group; action=info returns schemas; action=execute runs one ability.', 'devxpert-mcp' );
 	}
 }

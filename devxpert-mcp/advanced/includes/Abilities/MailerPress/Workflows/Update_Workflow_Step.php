@@ -72,7 +72,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/update-workflow-step',
 			'args'           => array(
 				'label'               => __( 'Update one MailerPress workflow step', 'devxpert-mcp' ),
-				'description'         => __( 'Edit a single node of an existing automation in place — its settings, next_step_id, alternative_step_id, or canvas position — leaving every other node untouched. Use this for a wrong delay, a wrong template id, or a mis-wired branch. Unlike a full workflow update it cannot disturb other steps, rebuild branches, or delete automation campaigns, and it preserves subscribers\' in-flight progress. It cannot add or remove nodes, or change a node\'s type or key; use update-workflow for structural changes.', 'devxpert-mcp' ),
+				'description'         => __( 'Edit a single node of an existing automation in place (its settings, next_step_id, alternative_step_id, or canvas position) leaving every other node untouched. Use this for a wrong delay, a wrong template id, or a mis-wired branch. Unlike a full workflow update it cannot disturb other steps, rebuild branches, or delete automation campaigns, and it preserves subscribers\' in-flight progress. It cannot add or remove nodes, or change a node\'s type or key; use update-workflow for structural changes.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -94,7 +94,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 						),
 						'settings'            => array(
 							'type'        => 'object',
-							'description' => 'Replacement settings for this node — replaces them wholesale rather than merging, so send the complete object. The canvas position is carried over automatically unless you also pass `position`. Omit to leave settings untouched.',
+							'description' => 'Replacement settings for this node: replaces them wholesale rather than merging, so send the complete object. The canvas position is carried over automatically unless you also pass `position`. Omit to leave settings untouched.',
 						),
 						'next_step_id'        => array(
 							'type'        => array( 'string', 'null' ),
@@ -160,7 +160,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 			if ( ! $has_change ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Nothing to change — supply at least one of settings, next_step_id, alternative_step_id, or position.', 'devxpert-mcp' ),
+					'message'    => __( 'Nothing to change: supply at least one of settings, next_step_id, alternative_step_id, or position.', 'devxpert-mcp' ),
 					'error_code' => 'empty_step_patch',
 				);
 			}
@@ -308,7 +308,7 @@ final class Update_Workflow_Step extends Ability_Definition {
 					'row_id'       => $row_id,
 					'changed_keys' => array_keys( $data ),
 					'steps_total'  => count( $known ),
-					'note'         => __( 'Updated in place — no other step was rewritten, no branch rebuilt, and no campaign affected.', 'devxpert-mcp' ),
+					'note'         => __( 'Updated in place: no other step was rewritten, no branch rebuilt, and no campaign affected.', 'devxpert-mcp' ),
 					'normalized'   => $normalized_note,
 				),
 			);

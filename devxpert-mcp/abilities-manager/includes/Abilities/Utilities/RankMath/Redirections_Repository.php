@@ -584,7 +584,7 @@ final class Redirections_Repository {
 			if ( in_array( $raw_code, array( '410', '451' ), true ) ) {
 				$warnings[] = sprintf(
 					/* translators: 1: redirection id, 2: HTTP status code */
-					__( 'Redirection %1$d uses status %2$s, which has no destination. Nginx has no equivalent of Apache\'s [G] flag, so the generated rewrite line has an empty target and nginx will reject it — replace that line with a "return %2$s;" directive in a matching location block.', 'devxpert-mcp' ),
+					__( 'Redirection %1$d uses status %2$s, which has no destination. Nginx has no equivalent of Apache\'s [G] flag, so the generated rewrite line has an empty target and nginx will reject it: replace that line with a "return %2$s;" directive in a matching location block.', 'devxpert-mcp' ),
 					(int) ( $item['id'] ?? 0 ),
 					$raw_code
 				);

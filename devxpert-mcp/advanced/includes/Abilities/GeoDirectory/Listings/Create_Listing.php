@@ -105,7 +105,7 @@ final class Create_Listing extends Ability_Definition {
 						),
 						'street'        => array(
 							'type'        => 'string',
-							'description' => 'Street address. Required on a default install. Note there is NO `address` parameter — the address field is exploded into these parts.',
+							'description' => 'Street address. Required on a default install. Note there is NO `address` parameter: the address field is exploded into these parts.',
 						),
 						'city'          => array(
 							'type'        => 'string',
@@ -225,7 +225,7 @@ final class Create_Listing extends Ability_Definition {
 			if ( empty( $params ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Nothing to create — supply at least a title. Call geodirectory/list-listing-fields to see what this listing type accepts.', 'devxpert-mcp' ),
+					'message'    => __( 'Nothing to create: supply at least a title. Call geodirectory/list-listing-fields to see what this listing type accepts.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_empty_payload',
 				);
 			}

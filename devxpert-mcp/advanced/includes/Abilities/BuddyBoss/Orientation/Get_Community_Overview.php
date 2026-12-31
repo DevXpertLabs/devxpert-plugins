@@ -52,7 +52,7 @@ final class Get_Community_Overview extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-community-overview',
 			'args'           => array(
 				'label'               => __( 'Get an overview of this BuddyBoss community', 'devxpert-mcp' ),
-				'description'         => __( 'START HERE on any BuddyBoss site. Reports which of the sixteen components are switched on, the community\'s size, the site-wide settings, and what the current user is permitted to do. BuddyBoss only registers a component\'s REST routes while that component is active, so roughly two thirds of the abilities in this group are unreachable on a typical site — this tells you which, in one call, instead of one failed request at a time. Narrow with sections to skip parts you do not need. Settings are read-only here by design: writing them could disable the very REST switches these abilities depend on.', 'devxpert-mcp' ),
+				'description'         => __( 'START HERE on any BuddyBoss site. Reports which of the sixteen components are switched on, the community\'s size, the site-wide settings, and what the current user is permitted to do. BuddyBoss only registers a component\'s REST routes while that component is active, so roughly two thirds of the abilities in this group are unreachable on a typical site: this tells you which, in one call, instead of one failed request at a time. Narrow with sections to skip parts you do not need. Settings are read-only here by design: writing them could disable the very REST switches these abilities depend on.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -67,7 +67,7 @@ final class Get_Community_Overview extends Ability_Definition {
 								'type' => 'string',
 								'enum' => array( 'components', 'counts', 'settings', 'permissions' ),
 							),
-							'description' => 'Which parts to return. Defaults to components, counts and permissions — settings is omitted unless asked for, because it is long.',
+							'description' => 'Which parts to return. Defaults to components, counts and permissions: settings is omitted unless asked for, because it is long.',
 						),
 					),
 				),
@@ -123,7 +123,7 @@ final class Get_Community_Overview extends Ability_Definition {
 
 			$data['limits'] = array(
 				__( 'Admin moderation is not exposed by BuddyBoss over REST: members can be blocked and content reported, but there is no route to suspend a member or hide content site-wide.', 'devxpert-mcp' ),
-				__( 'Forums can be created and edited but not deleted — deleting one cascades to every topic and reply inside it.', 'devxpert-mcp' ),
+				__( 'Forums can be created and edited but not deleted: deleting one cascades to every topic and reply inside it.', 'devxpert-mcp' ),
 				__( 'Site settings and component activation are read-only here. They can rewrite the REST switches these abilities depend on.', 'devxpert-mcp' ),
 			);
 
@@ -165,7 +165,7 @@ final class Get_Community_Overview extends Ability_Definition {
 			'inactive'       => $inactive,
 			'active_count'   => count( $active ),
 			'inactive_count' => count( $inactive ),
-			'note'           => __( 'Abilities whose component appears under inactive will decline with buddyboss_component_inactive until it is switched on. Documents and videos have no component of their own — BuddyBoss keeps them switched together with media.', 'devxpert-mcp' ),
+			'note'           => __( 'Abilities whose component appears under inactive will decline with buddyboss_component_inactive until it is switched on. Documents and videos have no component of their own: BuddyBoss keeps them switched together with media.', 'devxpert-mcp' ),
 		);
 	}
 

@@ -65,7 +65,7 @@ class Rollback_Theme extends Base_Asset_Rollback {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Move an installed theme onto a specific version — older or newer — by replacing its files with that version\'s package from WordPress.org, or from a local archive kept by WP Rollback for a privately-hosted theme. Customizer settings and content live outside the theme folder and are untouched, as are child themes. The active theme is refused unless force: true, because the change is visible to visitors immediately. The previous copy is backed up first and restored automatically if the package fails to apply. Requires confirm: true.', 'devxpert-mcp' );
+		return __( 'Move an installed theme onto a specific version (older or newer) by replacing its files with that version\'s package from WordPress.org, or from a local archive kept by WP Rollback for a privately-hosted theme. Customizer settings and content live outside the theme folder and are untouched, as are child themes. The active theme is refused unless force: true, because the change is visible to visitors immediately. The previous copy is backed up first and restored automatically if the package fails to apply. Requires confirm: true.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -73,7 +73,7 @@ class Rollback_Theme extends Base_Asset_Rollback {
 	 * @return string
 	 */
 	protected function confirmation_message(): string {
-		return __( 'This replaces the theme\'s files with a different version. Customizer settings, content and child themes are kept, and the previous copy is restored automatically if the package fails to apply — but templates that changed between versions will change how the site renders. Pass confirm: true to proceed.', 'devxpert-mcp' );
+		return __( 'This replaces the theme\'s files with a different version. Customizer settings, content and child themes are kept, and the previous copy is restored automatically if the package fails to apply: but templates that changed between versions will change how the site renders. Pass confirm: true to proceed.', 'devxpert-mcp' );
 	}
 
 	/**

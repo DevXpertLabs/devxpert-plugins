@@ -119,7 +119,7 @@ final class Delete_List extends Ability_Definition {
 			if ( '' === $actual_name ) {
 				return array(
 					'success'    => false,
-					'message'    => sprintf( /* translators: %d: list id */ __( 'Guardrail lookup failed — list id %d not found in the first 200 lists. Delete aborted.', 'devxpert-mcp' ), $id ),
+					'message'    => sprintf( /* translators: %d: list id */ __( 'Guardrail lookup failed: list id %d not found in the first 200 lists. Delete aborted.', 'devxpert-mcp' ), $id ),
 					'error_code' => 'delete_guardrail_lookup_failed',
 				);
 			}

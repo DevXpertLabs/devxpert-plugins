@@ -35,7 +35,7 @@ final class Delete_Workflow extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/delete-workflow',
 			'args'           => array(
 				'label'               => __( 'Delete a MailerPress workflow', 'devxpert-mcp' ),
-				'description'         => __( 'Destructively delete a workflow + its steps + associated A/B tests. Requires `confirm_name` matching the workflow\'s current name — a defense-in-depth guardrail against id-only deletes.', 'devxpert-mcp' ),
+				'description'         => __( 'Destructively delete a workflow + its steps + associated A/B tests. Requires `confirm_name` matching the workflow\'s current name: a defense-in-depth guardrail against id-only deletes.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -88,7 +88,7 @@ final class Delete_Workflow extends Ability_Definition {
 			// Look up current name to enforce the guardrail.
 			$lookup = MailerPress_Guard::to_envelope( MailerPress_Guard::dispatch_rest( 'GET', 'workflows/' . $id, array() ) );
 			if ( empty( $lookup['success'] ) || empty( $lookup['data']['automation']['name'] ) ) {
-				return array( 'success' => false, 'message' => __( 'Workflow not found — cannot verify confirm_name.', 'devxpert-mcp' ), 'error_code' => 'delete_guardrail_lookup_failed' );
+				return array( 'success' => false, 'message' => __( 'Workflow not found: cannot verify confirm_name.', 'devxpert-mcp' ), 'error_code' => 'delete_guardrail_lookup_failed' );
 			}
 			$actual_name = (string) $lookup['data']['automation']['name'];
 			if ( $actual_name !== $confirm_name ) {

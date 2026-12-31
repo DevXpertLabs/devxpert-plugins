@@ -43,7 +43,7 @@ final class Manage_Group_Settings extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-group-settings',
 			'args'           => array(
 				'label'               => __( 'Read or change a group\'s settings', 'devxpert-mcp' ),
-				'description'         => __( 'Reads and writes what a group can DO — its forum, invite permissions, media rules and privacy controls — as opposed to manage-group, which writes what a group IS. Always call action=get first: the available settings are decided at runtime by which components and add-ons are active, so there is no fixed list and this is the only way to learn the field names for a given site. action=set takes a fields object of those names. BuddyBoss silently ignores names it does not recognise, so the response reports the section state afterwards rather than echoing what you sent — compare it to confirm the change landed. Privacy is protected on partial writes: BuddyBoss resets an omitted group-status to public rather than leaving it alone, so the current value is re-submitted unless you name one.', 'devxpert-mcp' ),
+				'description'         => __( 'Reads and writes what a group can DO (its forum, invite permissions, media rules and privacy controls) as opposed to manage-group, which writes what a group IS. Always call action=get first: the available settings are decided at runtime by which components and add-ons are active, so there is no fixed list and this is the only way to learn the field names for a given site. action=set takes a fields object of those names. BuddyBoss silently ignores names it does not recognise, so the response reports the section state afterwards rather than echoing what you sent: compare it to confirm the change landed. Privacy is protected on partial writes: BuddyBoss resets an omitted group-status to public rather than leaving it alone, so the current value is re-submitted unless you name one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -65,7 +65,7 @@ final class Manage_Group_Settings extends Ability_Definition {
 						'section'  => array(
 							'type'        => 'string',
 							'default'     => 'group-settings',
-							'description' => 'Which settings section, by BuddyBoss nav slug: `group-settings` holds privacy, invite and post permissions; `edit-details` holds name and description; `forum` appears only when group forums are active; add-ons register more (LearnDash adds `courses`). Not a fixed list — pass an unknown one and the error names what this group actually offers.',
+							'description' => 'Which settings section, by BuddyBoss nav slug: `group-settings` holds privacy, invite and post permissions; `edit-details` holds name and description; `forum` appears only when group forums are active; add-ons register more (LearnDash adds `courses`). Not a fixed list: pass an unknown one and the error names what this group actually offers.',
 						),
 						'fields'   => array(
 							'type'        => 'object',
@@ -134,7 +134,7 @@ final class Manage_Group_Settings extends Ability_Definition {
 						'group_id' => $group_id,
 						'section'  => $section,
 						'fields'   => $this->flatten( $envelope['data'] ),
-						'note'     => __( 'These field names are what action=set accepts. They vary by site — do not carry them between installations.', 'devxpert-mcp' ),
+						'note'     => __( 'These field names are what action=set accepts. They vary by site: do not carry them between installations.', 'devxpert-mcp' ),
 					)
 				);
 			}

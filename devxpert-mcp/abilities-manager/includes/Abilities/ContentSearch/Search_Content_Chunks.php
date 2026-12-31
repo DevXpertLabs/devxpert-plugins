@@ -31,7 +31,7 @@ class Search_Content_Chunks extends Ability_Definition {
 			'name' => 'content-search/search-content-chunks',
 			'args' => array(
 				'label'               => __( 'Search Content Chunks', 'devxpert-mcp' ),
-				'description'         => __( 'Split search-matching post content into paragraph-length chunks and return the ones that contain the query substring. Fallback implementation — no persistent chunk table. Backed by the same WP_Query `s=` search as content-search-items.', 'devxpert-mcp' ),
+				'description'         => __( 'Split search-matching post content into paragraph-length chunks and return the ones that contain the query substring. Fallback implementation: no persistent chunk table. Backed by the same WP_Query `s=` search as content-search-items.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content-search',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

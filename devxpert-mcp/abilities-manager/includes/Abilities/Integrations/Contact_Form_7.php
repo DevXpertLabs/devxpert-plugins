@@ -66,7 +66,7 @@ final class Contact_Form_7 implements Devxpert_Toolset_Integration {
 	 */
 	public function toolset_description(): string {
 		return __(
-			'Contact Form 7: list and read forms, create and duplicate them, edit the fields in a form template, edit both mail templates and check their tags resolve, change validation messages and per-form behaviour settings, and run Contact Form 7\'s own configuration validator. Forms are only reachable by visitors once their shortcode is placed on a page. Every ability requires administrator rights, and deleting a form is irreversible — Contact Form 7 bypasses the trash. Narrow action=discover with sub_group: cf7-forms (the form lifecycle), cf7-fields (the template and its fields), cf7-mail (notifications and mail tags), cf7-messages (validation text) and cf7-settings (behaviour switches and validation). action=execute runs one ability.',
+			'Contact Form 7: list and read forms, create and duplicate them, edit the fields in a form template, edit both mail templates and check their tags resolve, change validation messages and per-form behaviour settings, and run Contact Form 7\'s own configuration validator. Forms are only reachable by visitors once their shortcode is placed on a page. Every ability requires administrator rights, and deleting a form is irreversible: Contact Form 7 bypasses the trash. Narrow action=discover with sub_group: cf7-forms (the form lifecycle), cf7-fields (the template and its fields), cf7-mail (notifications and mail tags), cf7-messages (validation text) and cf7-settings (behaviour switches and validation). action=execute runs one ability.',
 			'devxpert-mcp'
 		);
 	}

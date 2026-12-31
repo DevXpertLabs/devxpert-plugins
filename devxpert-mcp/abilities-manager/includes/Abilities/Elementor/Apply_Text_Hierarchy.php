@@ -35,7 +35,7 @@ class Apply_Text_Hierarchy extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Fix heading levels in a subtree so they descend without skipping: the first heading becomes the top level present and the rest follow in order. Skipped levels are the single most common accessibility fault on builder pages, because a screen reader announces structure that is not there. Only the HTML tag changes — size, colour and every other style are untouched.', 'devxpert-mcp' );
+		return __( 'Fix heading levels in a subtree so they descend without skipping: the first heading becomes the top level present and the rest follow in order. Skipped levels are the single most common accessibility fault on builder pages, because a screen reader announces structure that is not there. Only the HTML tag changes: size, colour and every other style are untouched.', 'devxpert-mcp' );
 	}
 
 	protected function is_destructive(): bool {

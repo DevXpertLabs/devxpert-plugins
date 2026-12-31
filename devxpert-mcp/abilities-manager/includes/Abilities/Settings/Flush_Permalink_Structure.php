@@ -33,7 +33,7 @@ class Flush_Permalink_Structure extends Ability_Definition {
 			'name' => 'settings/flush-permalink-structure',
 			'args' => array(
 				'label'               => __( 'Reset / Flush Permalinks', 'devxpert-mcp' ),
-				'description'         => __( 'Rebuilds WordPress rewrite rules — useful after registering custom post types, taxonomies, or rewrite endpoints. Pass hard=true to also regenerate .htaccess (Apache) where supported.', 'devxpert-mcp' ),
+				'description'         => __( 'Rebuilds WordPress rewrite rules: useful after registering custom post types, taxonomies, or rewrite endpoints. Pass hard=true to also regenerate .htaccess (Apache) where supported.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-settings',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

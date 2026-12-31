@@ -63,7 +63,7 @@ final class MailerPress_Guard {
 	 * Human-readable category label rendered in the abilities-manager UI's
 	 * category header + on the mcp-manager Abilities table.
 	 */
-	public const CATEGORY_LABEL = 'Devxpert — MailerPress';
+	public const CATEGORY_LABEL = 'Devxpert: MailerPress';
 
 	/**
 	 * Top-level `tab_group` value used by the abilities-manager Integrations
@@ -120,7 +120,7 @@ final class MailerPress_Guard {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operator-facing diagnostics; the wire body stays sanitized.
 			error_log(
 				sprintf(
-					'devxpert-pro MailerPress ability exception: %s in %s:%d — %s',
+					'devxpert-pro MailerPress ability exception: %s in %s:%d; %s',
 					get_class( $e ),
 					$e->getFile(),
 					$e->getLine(),

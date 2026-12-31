@@ -69,7 +69,7 @@ final class Archive_Repository {
 			'retention'          => array(),
 			'remote_storage'     => array(),
 			'storage_path'       => self::directory(),
-			'note'               => __( 'All-in-One records no success or failure for a completed export, so whether the last one finished cleanly cannot be reported — only that an archive of that age exists. Scheduled backups are a paid extension and are not readable here.', 'devxpert-mcp' ),
+			'note'               => __( 'All-in-One records no success or failure for a completed export, so whether the last one finished cleanly cannot be reported: only that an archive of that age exists. Scheduled backups are a paid extension and are not readable here.', 'devxpert-mcp' ),
 		);
 	}
 

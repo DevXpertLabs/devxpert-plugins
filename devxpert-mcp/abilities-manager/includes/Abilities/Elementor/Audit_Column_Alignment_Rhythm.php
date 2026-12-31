@@ -31,7 +31,7 @@ class Audit_Column_Alignment_Rhythm extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Report when rows sharing the same column ratio use different gutter or padding values. Two 50/50 rows set to different gaps do not look intentional — they look like two people built them. Reports the inconsistent values so they can be brought into line.', 'devxpert-mcp' );
+		return __( 'Report when rows sharing the same column ratio use different gutter or padding values. Two 50/50 rows set to different gaps do not look intentional: they look like two people built them. Reports the inconsistent values so they can be brought into line.', 'devxpert-mcp' );
 	}
 
 	/**

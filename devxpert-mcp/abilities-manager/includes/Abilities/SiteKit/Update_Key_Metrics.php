@@ -34,7 +34,7 @@ class Update_Key_Metrics extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Choose which Key Metrics tiles appear at the top of the current user\'s Site Kit dashboard, or hide the row entirely. widget_slugs REPLACES the selection rather than adding to it, so read the current one with site-kit/get-key-metrics and send the full list you want. Site Kit shows at most eight. The selection is per WordPress user, so this changes only what the user running this ability sees — no other user\'s dashboard moves, and nothing about the site, its tracking or its data changes. A slug this plugin does not recognise is still saved, because Site Kit defines its tiles in JavaScript and adds new ones in ordinary releases; it is reported back so a typo is still visible, but a tile that renders nothing is the only cost.', 'devxpert-mcp' );
+		return __( 'Choose which Key Metrics tiles appear at the top of the current user\'s Site Kit dashboard, or hide the row entirely. widget_slugs REPLACES the selection rather than adding to it, so read the current one with site-kit/get-key-metrics and send the full list you want. Site Kit shows at most eight. The selection is per WordPress user, so this changes only what the user running this ability sees: no other user\'s dashboard moves, and nothing about the site, its tracking or its data changes. A slug this plugin does not recognise is still saved, because Site Kit defines its tiles in JavaScript and adds new ones in ordinary releases; it is reported back so a typo is still visible, but a tile that renders nothing is the only cost.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -107,7 +107,7 @@ class Update_Key_Metrics extends Base_Site_Kit_Ability {
 				__( 'This user\'s Site Kit dashboard now shows %d Key Metrics tiles.', 'devxpert-mcp' ),
 				count( $result['widget_slugs'] )
 			)
-			: __( 'Nothing changed — the selection already matched.', 'devxpert-mcp' );
+			: __( 'Nothing changed: the selection already matched.', 'devxpert-mcp' );
 
 		if ( $result['widget_area_hidden'] ) {
 			$parts[] = __( 'The Key Metrics row is hidden, so the tiles are saved but not displayed.', 'devxpert-mcp' );
@@ -116,7 +116,7 @@ class Update_Key_Metrics extends Base_Site_Kit_Ability {
 		if ( array() !== $result['unrecognised_slugs'] ) {
 			$parts[] = sprintf(
 				/* translators: %s: comma-separated list of unrecognised slugs */
-				__( 'Saved but not recognised by this plugin: %s. Either a tile from a newer Site Kit, or a typo — a tile Site Kit does not know renders nothing.', 'devxpert-mcp' ),
+				__( 'Saved but not recognised by this plugin: %s. Either a tile from a newer Site Kit, or a typo: a tile Site Kit does not know renders nothing.', 'devxpert-mcp' ),
 				implode( ', ', $result['unrecognised_slugs'] )
 			);
 		}

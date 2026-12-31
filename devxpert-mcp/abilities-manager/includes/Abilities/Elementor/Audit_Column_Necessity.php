@@ -31,7 +31,7 @@ class Audit_Column_Necessity extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Flag column splits that may not be earning their complexity — a multi-lane row where every lane but one is empty, or a two-lane row holding a single element in total. These read more clearly as one lane, and they cost a breakpoint to maintain.', 'devxpert-mcp' );
+		return __( 'Flag column splits that may not be earning their complexity: a multi-lane row where every lane but one is empty, or a two-lane row holding a single element in total. These read more clearly as one lane, and they cost a breakpoint to maintain.', 'devxpert-mcp' );
 	}
 
 	/**

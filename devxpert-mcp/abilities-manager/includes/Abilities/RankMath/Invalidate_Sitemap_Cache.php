@@ -112,7 +112,7 @@ class Invalidate_Sitemap_Cache extends Base_Rank_Math_Ability {
 				__( 'Invalidated the Rank Math sitemap cache for %s.', 'devxpert-mcp' ),
 				$result['target']
 			)
-			: __( 'Sitemap file caching is disabled, so there was nothing to invalidate — the sitemap is already generated on every request.', 'devxpert-mcp' );
+			: __( 'Sitemap file caching is disabled, so there was nothing to invalidate: the sitemap is already generated on every request.', 'devxpert-mcp' );
 
 		return $result;
 	}

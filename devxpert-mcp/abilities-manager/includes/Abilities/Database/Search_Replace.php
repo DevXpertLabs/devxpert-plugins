@@ -37,7 +37,7 @@ class Search_Replace extends Ability_Definition {
 			'name' => 'database/search-replace',
 			'args' => array(
 				'label'               => __( 'Search Replace', 'devxpert-mcp' ),
-				'description'         => __( 'Replace every occurrence of a source string with a target string across every applicable table in the WordPress database, handling PHP-serialized values safely. Defaults to dry-run mode — pass dry_run=false to execute the actual replacement. Skips wp_posts.guid unless include_guids=true.', 'devxpert-mcp' ),
+				'description'         => __( 'Replace every occurrence of a source string with a target string across every applicable table in the WordPress database, handling PHP-serialized values safely. Defaults to dry-run mode: pass dry_run=false to execute the actual replacement. Skips wp_posts.guid unless include_guids=true.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-database',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -83,7 +83,7 @@ class Search_Replace extends Ability_Definition {
 						'dry_run'       => array(
 							'type'        => 'boolean',
 							'default'     => true,
-							'description' => __( 'When true (default), no rows are mutated — only matches are counted.', 'devxpert-mcp' ),
+							'description' => __( 'When true (default), no rows are mutated: only matches are counted.', 'devxpert-mcp' ),
 						),
 					),
 					'required'             => array( 'old', 'new' ),

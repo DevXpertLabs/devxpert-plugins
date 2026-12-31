@@ -30,7 +30,7 @@ class Update_Messages extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Change specific validation or status messages on a form, leaving the rest as they are. A slug Contact Form 7 does not recognise is rejected rather than silently ignored — get the valid slugs from contact-form-7/get-messages.', 'devxpert-mcp' );
+		return __( 'Change specific validation or status messages on a form, leaving the rest as they are. A slug Contact Form 7 does not recognise is rejected rather than silently ignored: get the valid slugs from contact-form-7/get-messages.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

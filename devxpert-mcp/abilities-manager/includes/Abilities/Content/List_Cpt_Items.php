@@ -117,7 +117,7 @@ class List_Cpt_Items extends Ability_Definition {
 		return array(
 			array(
 				'slug'   => 'content/list-cpt-items',
-				'reason' => __( 'Browsing to find something? Call this with fields: "summary" — it returns titles, dates, slugs and content_bytes instead of every field including the whole post_content.', 'devxpert-mcp' ),
+				'reason' => __( 'Browsing to find something? Call this with fields: "summary"; it returns titles, dates, slugs and content_bytes instead of every field including the whole post_content.', 'devxpert-mcp' ),
 				'saves'  => __( '~39x fewer tokens when browsing (171 KB -> 4 KB measured on 10 posts)', 'devxpert-mcp' ),
 			),
 			array(

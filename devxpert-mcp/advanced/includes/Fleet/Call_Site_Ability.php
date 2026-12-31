@@ -63,7 +63,7 @@ final class Call_Site_Ability {
 			self::SLUG,
 			array(
 				'label'               => __( 'Run a tool on one managed site', 'devxpert-mcp' ),
-				'description'         => __( 'Run one of a managed site\'s own tools on that site, and return what it answered. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools" — read its schema with "fleet/tool-info" first rather than guessing arguments, because this reaches a live site. Anything that changes the site is refused on the first call and answered with what would run — show that to the person, then repeat with confirmed=true. To run the same tool across several sites at once, use "fleet/ask-sites" instead.', 'devxpert-mcp' ),
+				'description'         => __( 'Run one of a managed site\'s own tools on that site, and return what it answered. Takes a site key from "fleet/list-sites" and a tool name from "fleet/site-tools": read its schema with "fleet/tool-info" first rather than guessing arguments, because this reaches a live site. Anything that changes the site is refused on the first call and answered with what would run: show that to the person, then repeat with confirmed=true. To run the same tool across several sites at once, use "fleet/ask-sites" instead.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -83,7 +83,7 @@ final class Call_Site_Ability {
 						'confirmed' => array(
 							'type'        => 'boolean',
 							'default'     => false,
-							'description' => 'Required for anything that changes the site. Call without it first: the reply says what would run and on which site — show that to the person, and repeat with confirmed=true only once they agree. Reads need no confirmation.',
+							'description' => 'Required for anything that changes the site. Call without it first: the reply says what would run and on which site; show that to the person, and repeat with confirmed=true only once they agree. Reads need no confirmation.',
 						),
 					),
 					'required'             => array( 'site', 'tool' ),

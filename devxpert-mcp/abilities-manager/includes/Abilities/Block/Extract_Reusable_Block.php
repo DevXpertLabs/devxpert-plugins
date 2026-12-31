@@ -32,7 +32,7 @@ class Extract_Reusable_Block extends Ability_Definition {
 			'name' => 'blocks/extract-reusable-block',
 			'args' => array(
 				'label'               => __( 'Extract Reusable Block', 'devxpert-mcp' ),
-				'description'         => __( 'Extract a block subtree at the given canonical path from a source post into a new reusable block (wp_block). Replaces the source location with a core/block reference. Atomic — rolls back the source-post rewrite if the wp_block creation fails.', 'devxpert-mcp' ),
+				'description'         => __( 'Extract a block subtree at the given canonical path from a source post into a new reusable block (wp_block). Replaces the source location with a core/block reference. Atomic: rolls back the source-post rewrite if the wp_block creation fails.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

@@ -35,7 +35,7 @@ class Get_Recovery_Exit_Url extends Ability_Definition {
 			'name' => 'recovery/get-recovery-exit-url',
 			'args' => array(
 				'label'               => __( 'Get Recovery Mode Exit URL', 'devxpert-mcp' ),
-				'description'         => __( 'Returns the admin-clickable URL that exits WordPress Recovery Mode when followed inside an active recovery session. WP core does not expose a programmatic exit API (the action is cookie- and nonce-guarded); this ability returns the URL so an admin — or an agent driving a browser — can follow it. Returns null when the site is not in recovery mode.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the admin-clickable URL that exits WordPress Recovery Mode when followed inside an active recovery session. WP core does not expose a programmatic exit API (the action is cookie- and nonce-guarded); this ability returns the URL so an admin (or an agent driving a browser) can follow it. Returns null when the site is not in recovery mode.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-recovery',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

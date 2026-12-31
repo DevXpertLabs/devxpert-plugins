@@ -29,7 +29,7 @@ final class Get_Database_Summary extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'How many rows each cleanup type would affect: post revisions, orphaned post meta, auto-drafts, trashed posts, spam and trashed comments, trackbacks, and transients. Read-only — it reports what a cleanup would remove without removing anything. LiteSpeed\'s own cleanup cannot be run from an ability, but the work is still available through abilities this plugin ships: call litespeed/plan-database-cleanup, which returns the same counts alongside the exact ability to use for each type.',
+			'How many rows each cleanup type would affect: post revisions, orphaned post meta, auto-drafts, trashed posts, spam and trashed comments, trackbacks, and transients. Read-only: it reports what a cleanup would remove without removing anything. LiteSpeed\'s own cleanup cannot be run from an ability, but the work is still available through abilities this plugin ships: call litespeed/plan-database-cleanup, which returns the same counts alongside the exact ability to use for each type.',
 			'devxpert-mcp'
 		);
 	}

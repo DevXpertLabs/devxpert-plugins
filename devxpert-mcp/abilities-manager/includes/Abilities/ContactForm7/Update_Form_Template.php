@@ -29,7 +29,7 @@ class Update_Form_Template extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Replace a form\'s entire template markup. This is the escape hatch for layout changes the field abilities cannot express — for anything field-shaped prefer contact-form-7/add-form-field, update-form-field or remove-form-field, which leave the rest of the markup untouched. Replacing the template drops any field you do not carry over, which silently breaks mail tags that referenced it, so run contact-form-7/validate-mail-tags and validate-form-config afterwards.', 'devxpert-mcp' );
+		return __( 'Replace a form\'s entire template markup. This is the escape hatch for layout changes the field abilities cannot express: for anything field-shaped prefer contact-form-7/add-form-field, update-form-field or remove-form-field, which leave the rest of the markup untouched. Replacing the template drops any field you do not carry over, which silently breaks mail tags that referenced it, so run contact-form-7/validate-mail-tags and validate-form-config afterwards.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

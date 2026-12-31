@@ -35,7 +35,7 @@ class Create_Redirection extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Create a redirection with one or more source rules. Each source needs a pattern and a comparison of exact, contains, start, end or regex. If the source would resolve to the destination, Rank Math saves the rule but forces it inactive to avoid a loop, and the response says so. Calling twice creates two rules — check first with rank-math/find-redirection.', 'devxpert-mcp' );
+		return __( 'Create a redirection with one or more source rules. Each source needs a pattern and a comparison of exact, contains, start, end or regex. If the source would resolve to the destination, Rank Math saves the rule but forces it inactive to avoid a loop, and the response says so. Calling twice creates two rules: check first with rank-math/find-redirection.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

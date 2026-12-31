@@ -30,7 +30,7 @@ final class Update_Event extends Base_Events_Calendar_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change an existing event through the calendar\'s own data layer. Only the fields supplied are touched. Dates are read back after the write and reported as rejected if the calendar discarded them, which it does silently when the end precedes the start. Refuses recurring events — a series cannot be edited safely from here.',
+			'Change an existing event through the calendar\'s own data layer. Only the fields supplied are touched. Dates are read back after the write and reported as rejected if the calendar discarded them, which it does silently when the end precedes the start. Refuses recurring events: a series cannot be edited safely from here.',
 			'devxpert-mcp'
 		);
 	}
@@ -65,7 +65,7 @@ final class Update_Event extends Base_Events_Calendar_Ability {
 			),
 			'end_date' => array(
 				'type'        => 'string',
-				'description' => __( 'Local end. Must not precede the start — the calendar discards the whole date block if it does, and this ability reports that rather than claiming success.', 'devxpert-mcp' ),
+				'description' => __( 'Local end. Must not precede the start: the calendar discards the whole date block if it does, and this ability reports that rather than claiming success.', 'devxpert-mcp' ),
 			),
 			'all_day' => array(
 				'type'        => 'boolean',
@@ -122,7 +122,7 @@ final class Update_Event extends Base_Events_Calendar_Ability {
 		return array(
 			array(
 				'slug'   => 'events/get-event',
-				'reason' => __( 'Read the current values first — this replaces the fields you supply.', 'devxpert-mcp' ),
+				'reason' => __( 'Read the current values first: this replaces the fields you supply.', 'devxpert-mcp' ),
 			),
 		);
 	}

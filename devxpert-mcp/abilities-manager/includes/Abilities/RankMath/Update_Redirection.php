@@ -36,7 +36,7 @@ class Update_Redirection extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Edit an existing redirection in place, preserving its id, hit count and creation date — which delete-and-recreate would lose. Supply only the fields to change. A change that would make the source resolve to the destination is refused and nothing is saved.', 'devxpert-mcp' );
+		return __( 'Edit an existing redirection in place, preserving its id, hit count and creation date: which delete-and-recreate would lose. Supply only the fields to change. A change that would make the source resolve to the destination is refused and nothing is saved.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

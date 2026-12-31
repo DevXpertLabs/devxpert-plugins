@@ -16,7 +16,7 @@ const DESCRIPTIONS = {
 		'devxpert-mcp'
 	),
 	'read-only': __(
-		'Reads allowed, writes refused. Reads also run inside a read-only transaction, so the database server itself rejects a write however the query is written — not just a check we perform.',
+		'Reads allowed, writes refused. Reads also run inside a read-only transaction, so the database server itself rejects a write however the query is written: not just a check we perform.',
 		'devxpert-mcp'
 	),
 	off: __(

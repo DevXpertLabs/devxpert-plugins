@@ -30,7 +30,7 @@ final class Delete_Acf_Field extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Clear one Advanced Custom Fields value on any target. Goes through ACF delete_field(), which also removes the field-key reference row and, for a repeater, every sub-field row underneath — none of which a plain post-meta delete would touch, leaving orphaned rows behind. The field definition itself is untouched; only the stored value is removed.',
+			'Clear one Advanced Custom Fields value on any target. Goes through ACF delete_field(), which also removes the field-key reference row and, for a repeater, every sub-field row underneath: none of which a plain post-meta delete would touch, leaving orphaned rows behind. The field definition itself is untouched; only the stored value is removed.',
 			'devxpert-mcp'
 		);
 	}

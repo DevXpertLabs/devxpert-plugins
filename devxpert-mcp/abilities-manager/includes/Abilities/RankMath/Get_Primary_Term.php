@@ -33,7 +33,7 @@ class Get_Primary_Term extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return the Rank Math primary term for a post and taxonomy, plus every term the post has in that taxonomy with the primary flagged. The primary term drives the %category% permalink and breadcrumb trail, and Rank Math ignores a primary term the post does not actually have — so use the assigned list to pick a valid one.', 'devxpert-mcp' );
+		return __( 'Return the Rank Math primary term for a post and taxonomy, plus every term the post has in that taxonomy with the primary flagged. The primary term drives the %category% permalink and breadcrumb trail, and Rank Math ignores a primary term the post does not actually have: so use the assigned list to pick a valid one.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

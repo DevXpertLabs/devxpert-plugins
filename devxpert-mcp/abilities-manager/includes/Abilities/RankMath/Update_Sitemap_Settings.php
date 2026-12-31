@@ -44,7 +44,7 @@ class Update_Sitemap_Settings extends Base_Settings_Write_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Write Rank Math sitemap settings: items per page, image inclusion, and the post and term exclusion lists (scope=general), or whether a given post type or taxonomy appears in the XML and HTML sitemaps (scope=post-type or taxonomy with an object). This changes configuration only — follow with rank-math/invalidate-sitemap-cache for the change to appear in the served sitemap immediately.', 'devxpert-mcp' );
+		return __( 'Write Rank Math sitemap settings: items per page, image inclusion, and the post and term exclusion lists (scope=general), or whether a given post type or taxonomy appears in the XML and HTML sitemaps (scope=post-type or taxonomy with an object). This changes configuration only: follow with rank-math/invalidate-sitemap-cache for the change to appear in the served sitemap immediately.', 'devxpert-mcp' );
 	}
 
 	/**

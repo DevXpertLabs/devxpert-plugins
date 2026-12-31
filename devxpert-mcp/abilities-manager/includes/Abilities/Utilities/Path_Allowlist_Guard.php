@@ -116,7 +116,7 @@ final class Path_Allowlist_Guard {
 		if ( empty( $allowed ) ) {
 			return new \WP_Error(
 				'path_not_allowed_for_write',
-				__( 'Writes are disabled — the write allowlist is empty. Add at least one folder in Settings → Devxpert → File Manager → Write access.', 'devxpert-mcp' )
+				__( 'Writes are disabled: the write allowlist is empty. Add at least one folder in Settings → Devxpert → File Manager → Write access.', 'devxpert-mcp' )
 			);
 		}
 		if ( self::path_matches_any_root( $absolute_path, $allowed ) ) {

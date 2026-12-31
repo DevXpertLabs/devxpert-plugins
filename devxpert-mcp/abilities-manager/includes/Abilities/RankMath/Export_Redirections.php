@@ -40,7 +40,7 @@ class Export_Redirections extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Export active redirections as JSON, Apache .htaccess rules, or an Nginx server block. Handling redirects in the web server avoids a PHP round-trip each time. Sources with an invalid regular expression are reported in warnings and, matching Rank Math, are commented out in Apache output and omitted from Nginx output. This ability only generates text — it never writes to a server config file.', 'devxpert-mcp' );
+		return __( 'Export active redirections as JSON, Apache .htaccess rules, or an Nginx server block. Handling redirects in the web server avoids a PHP round-trip each time. Sources with an invalid regular expression are reported in warnings and, matching Rank Math, are commented out in Apache output and omitted from Nginx output. This ability only generates text: it never writes to a server config file.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -140,7 +140,7 @@ class Export_Redirections extends Base_Rank_Math_Ability {
 			)
 			: sprintf(
 				/* translators: 1: number of redirections, 2: format name, 3: number of warnings */
-				__( 'Exported %1$d active redirections as %2$s configuration with %3$d warnings — review them before applying.', 'devxpert-mcp' ),
+				__( 'Exported %1$d active redirections as %2$s configuration with %3$d warnings: review them before applying.', 'devxpert-mcp' ),
 				$result['rule_count'],
 				$format,
 				count( $result['warnings'] )

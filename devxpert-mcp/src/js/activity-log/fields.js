@@ -52,7 +52,7 @@ export function getFields( showServer, maxDurationMs = 0 ) {
 				const [ date, clock ] = String( item.created_at_local || '' ).split( ' ' );
 
 				if ( ! clock ) {
-					return date || '—';
+					return date || '-';
 				}
 
 				return (
@@ -83,7 +83,7 @@ export function getFields( showServer, maxDurationMs = 0 ) {
 				// source. Showing "unknown" there would read as a failure to
 				// detect rather than "this question does not apply".
 				if ( item.event_type === 'ability' ) {
-					return item.invoked_via || '—';
+					return item.invoked_via || '-';
 				}
 
 				// A fleet call carries no clientInfo — there is no AI client on
@@ -99,7 +99,7 @@ export function getFields( showServer, maxDurationMs = 0 ) {
 			},
 			render: ( { item } ) => {
 				if ( item.event_type === 'ability' ) {
-					return item.invoked_via || '—';
+					return item.invoked_via || '-';
 				}
 
 				const how = item.connector_label || connectionLabel( item.connection_type );
@@ -130,7 +130,7 @@ export function getFields( showServer, maxDurationMs = 0 ) {
 			label: __( 'Method / name', 'devxpert-mcp' ),
 			enableSorting: false,
 			getValue: ( { item } ) => {
-				const name = item.component_name || '—';
+				const name = item.component_name || '-';
 
 				return item.method ? `${ item.method } · ${ name }` : name;
 			},

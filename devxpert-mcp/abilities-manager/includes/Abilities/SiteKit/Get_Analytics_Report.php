@@ -29,7 +29,7 @@ class Get_Analytics_Report extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Run a Google Analytics 4 report through Site Kit against the property this site is connected to. metrics is required and takes GA4 metric names such as sessions, totalUsers, screenPageViews, engagementRate, averageSessionDuration or conversions. dimensions takes GA4 dimension names such as pagePath, pageTitle, sessionDefaultChannelGroup, country, deviceCategory or date. Pass url to restrict the report to one page. Names must be GA4\'s own — the older Universal Analytics names such as ga:sessions are rejected by Google, not by this ability. This is live Google data read with the current user\'s own connection.', 'devxpert-mcp' );
+		return __( 'Run a Google Analytics 4 report through Site Kit against the property this site is connected to. metrics is required and takes GA4 metric names such as sessions, totalUsers, screenPageViews, engagementRate, averageSessionDuration or conversions. dimensions takes GA4 dimension names such as pagePath, pageTitle, sessionDefaultChannelGroup, country, deviceCategory or date. Pass url to restrict the report to one page. Names must be GA4\'s own: the older Universal Analytics names such as ga:sessions are rejected by Google, not by this ability. This is live Google data read with the current user\'s own connection.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

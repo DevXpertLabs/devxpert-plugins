@@ -55,7 +55,7 @@ final class List_Threads extends Ability_Definition {
 					'properties' => array(
 						'user_id'  => array(
 							'type'        => 'integer',
-							'description' => 'Whose mailbox to read. Required — see list-members.',
+							'description' => 'Whose mailbox to read. Required: see list-members.',
 						),
 						'box'      => array(
 							'type'        => 'string',
@@ -115,7 +115,7 @@ final class List_Threads extends Ability_Definition {
 			$user_id = (int) ( $input['user_id'] ?? 0 );
 			if ( $user_id <= 0 ) {
 				return BuddyBoss_Guard::failure(
-					__( 'user_id is required — it names whose mailbox to open. BuddyBoss has no site-wide message list, and omitting it would return your own inbox rather than the community\'s messages.', 'devxpert-mcp' ),
+					__( 'user_id is required: it names whose mailbox to open. BuddyBoss has no site-wide message list, and omitting it would return your own inbox rather than the community\'s messages.', 'devxpert-mcp' ),
 					'devxpert_missing_user_id'
 				);
 			}

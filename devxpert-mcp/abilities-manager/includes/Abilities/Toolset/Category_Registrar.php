@@ -64,8 +64,8 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			Base_Toolset_Ability::CATEGORY,
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Toolsets', 'devxpert-mcp' ),
-				'description' => __( 'Dispatcher abilities, one per ability group. Each answers three questions about its own group — what is in it, what one ability needs, and run one — so an assistant works through the catalogue a group at a time instead of receiving all of it at once. These are infrastructure rather than abilities in their own right.', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Toolsets', 'devxpert-mcp' ),
+				'description' => __( 'Dispatcher abilities, one per ability group. Each answers three questions about its own group (what is in it, what one ability needs, and run one) so an assistant works through the catalogue a group at a time instead of receiving all of it at once. These are infrastructure rather than abilities in their own right.', 'devxpert-mcp' ),
 			)
 		);
 	}

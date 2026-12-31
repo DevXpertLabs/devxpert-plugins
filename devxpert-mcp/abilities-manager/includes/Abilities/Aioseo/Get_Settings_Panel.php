@@ -58,7 +58,7 @@ class Get_Settings_Panel extends Base_Aioseo_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Read one All in One SEO settings panel: every field with its id, type, default, current value, and whether its text is localized or keeps HTML. Call this before aioseo/update-settings-panel to discover exactly which field ids that panel accepts — a field that does not belong to the panel rejects the whole write. Omit panel to list the panels with their AIOSEO capability and whether you may write each. Distinct from AIOSEO\'s own aioseo-settings/get, which returns the entire option tree as opaque data with no field specification and no writer.', 'devxpert-mcp' );
+		return __( 'Read one All in One SEO settings panel: every field with its id, type, default, current value, and whether its text is localized or keeps HTML. Call this before aioseo/update-settings-panel to discover exactly which field ids that panel accepts: a field that does not belong to the panel rejects the whole write. Omit panel to list the panels with their AIOSEO capability and whether you may write each. Distinct from AIOSEO\'s own aioseo-settings/get, which returns the entire option tree as opaque data with no field specification and no writer.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -182,7 +182,7 @@ class Get_Settings_Panel extends Base_Aioseo_Ability {
 				)
 				: sprintf(
 					/* translators: %s: panel slug */
-					__( 'The "%s" panel is readable but not writable here — AIOSEO\'s own aioseo-robots/rules-add, rules-update and rules-delete manage these rules by id.', 'devxpert-mcp' ),
+					__( 'The "%s" panel is readable but not writable here: AIOSEO\'s own aioseo-robots/rules-add, rules-update and rules-delete manage these rules by id.', 'devxpert-mcp' ),
 					$panel
 				),
 		);

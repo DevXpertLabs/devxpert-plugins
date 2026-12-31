@@ -29,7 +29,7 @@ final class Get_Sitemap_Status extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Whether Yoast is serving XML sitemaps and where the index lives. The first call when a sitemap is missing from Search Console — a disabled sitemap and a broken one look identical from outside.',
+			'Whether Yoast is serving XML sitemaps and where the index lives. The first call when a sitemap is missing from Search Console: a disabled sitemap and a broken one look identical from outside.',
 			'devxpert-mcp'
 		);
 	}

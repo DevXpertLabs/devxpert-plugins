@@ -31,7 +31,7 @@ final class Update_Integration_Settings extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Toggles for the third-party services Yoast can surface in the editor — Semrush keyphrase research and its country code, Wincher rank tracking and whether new keyphrases are tracked automatically, and Algolia search. These switch the integration on and off only; the OAuth connection itself is made from the Yoast admin screens and its tokens are never readable or writable through this suite.',
+			'Toggles for the third-party services Yoast can surface in the editor: Semrush keyphrase research and its country code, Wincher rank tracking and whether new keyphrases are tracked automatically, and Algolia search. These switch the integration on and off only; the OAuth connection itself is made from the Yoast admin screens and its tokens are never readable or writable through this suite.',
 			'devxpert-mcp'
 		);
 	}

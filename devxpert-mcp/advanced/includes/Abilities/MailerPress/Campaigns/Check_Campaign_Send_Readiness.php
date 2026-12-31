@@ -61,7 +61,7 @@ final class Check_Campaign_Send_Readiness extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/check-campaign-send-readiness',
 			'args'           => array(
 				'label'               => __( 'Check MailerPress campaign send readiness', 'devxpert-mcp' ),
-				'description'         => __( 'Reports whether a campaign would actually send, and whether what it would send matches what the editor shows. Checks for the failure modes MailerPress gives no warning about: no compiled HTML at all, a JSON block tree stored where HTML should be, and content authored with nothing compiled. Omit `id` to audit every campaign at once. Note that MailerPress stores no timestamp for the compiled artifact, so true staleness cannot be proven — this reports what is verifiable and says so where it is not.', 'devxpert-mcp' ),
+				'description'         => __( 'Reports whether a campaign would actually send, and whether what it would send matches what the editor shows. Checks for the failure modes MailerPress gives no warning about: no compiled HTML at all, a JSON block tree stored where HTML should be, and content authored with nothing compiled. Omit `id` to audit every campaign at once. Note that MailerPress stores no timestamp for the compiled artifact, so true staleness cannot be proven: this reports what is verifiable and says so where it is not.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -160,7 +160,7 @@ final class Check_Campaign_Send_Readiness extends Ability_Definition {
 					'by_state'   => $counts,
 					'states'     => array(
 						'ready'                   => __( 'Compiled HTML is present and is not a block tree. This is the only sendable state.', 'devxpert-mcp' ),
-						'not_compiled'            => __( 'No compiled HTML. Sending fails — open the campaign in the editor and save it.', 'devxpert-mcp' ),
+						'not_compiled'            => __( 'No compiled HTML. Sending fails: open the campaign in the editor and save it.', 'devxpert-mcp' ),
 						'block_tree_in_html_slot' => __( 'A JSON block tree is stored where HTML belongs. MailerPress discards it at send time.', 'devxpert-mcp' ),
 						'no_content'              => __( 'Neither a block tree nor compiled HTML. The campaign is empty.', 'devxpert-mcp' ),
 					),
@@ -234,7 +234,7 @@ final class Check_Campaign_Send_Readiness extends Ability_Definition {
 		$steps = array(
 			'not_compiled'            => array(
 				__( 'Open the campaign in the MailerPress email editor using the link below.', 'devxpert-mcp' ),
-				__( 'Wait for the content to finish loading — the editor compiles the HTML client-side as it renders.', 'devxpert-mcp' ),
+				__( 'Wait for the content to finish loading: the editor compiles the HTML client-side as it renders.', 'devxpert-mcp' ),
 				__( 'Make any trivial change (for example click into a text block) so the editor registers the document as dirty.', 'devxpert-mcp' ),
 				__( 'Save. This is the step that writes the compiled HTML; nothing else does.', 'devxpert-mcp' ),
 				__( 'Re-run mailerpress/check-campaign-send-readiness for this id and confirm the state is now "ready".', 'devxpert-mcp' ),
@@ -243,10 +243,10 @@ final class Check_Campaign_Send_Readiness extends Ability_Definition {
 				__( 'Open the campaign in the MailerPress email editor using the link below.', 'devxpert-mcp' ),
 				__( 'Save it. A correct save overwrites the block tree currently sitting in the compiled slot with real HTML.', 'devxpert-mcp' ),
 				__( 'Re-run mailerpress/check-campaign-send-readiness and confirm the state is now "ready" rather than "block_tree_in_html_slot".', 'devxpert-mcp' ),
-				__( 'If it does not change, the campaign was most likely written to by a script that stored JSON where HTML belongs — rebuild the campaign content in the editor.', 'devxpert-mcp' ),
+				__( 'If it does not change, the campaign was most likely written to by a script that stored JSON where HTML belongs: rebuild the campaign content in the editor.', 'devxpert-mcp' ),
 			),
 			'no_content'              => array(
-				__( 'This campaign has no content at all — neither a block tree nor compiled HTML. There is nothing to recover.', 'devxpert-mcp' ),
+				__( 'This campaign has no content at all: neither a block tree nor compiled HTML. There is nothing to recover.', 'devxpert-mcp' ),
 				__( 'Open it in the editor using the link below and build (or paste) the email content.', 'devxpert-mcp' ),
 				__( 'Save. That writes both the block tree and the compiled HTML together.', 'devxpert-mcp' ),
 				__( 'If this campaign is obsolete, delete it instead with mailerpress/delete-campaign so it stops showing up in audits.', 'devxpert-mcp' ),
@@ -256,7 +256,7 @@ final class Check_Campaign_Send_Readiness extends Ability_Definition {
 		return array(
 			'why'      => 'no_content' === $state
 				? __( 'The campaign is empty, so there is nothing for the editor to compile.', 'devxpert-mcp' )
-				: __( 'The compiled HTML is produced only by the browser editor. MailerPress has no server-side renderer, so this cannot be fixed programmatically — a human has to open and save the campaign.', 'devxpert-mcp' ),
+				: __( 'The compiled HTML is produced only by the browser editor. MailerPress has no server-side renderer, so this cannot be fixed programmatically: a human has to open and save the campaign.', 'devxpert-mcp' ),
 			'steps'    => $steps[ $state ] ?? array(),
 			'edit_url' => $edit_url,
 		);

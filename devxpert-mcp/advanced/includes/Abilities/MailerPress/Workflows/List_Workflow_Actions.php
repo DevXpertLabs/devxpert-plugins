@@ -32,7 +32,7 @@ final class List_Workflow_Actions extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-workflow-actions',
 			'args'           => array(
 				'label'               => __( 'List MailerPress workflow actions', 'devxpert-mcp' ),
-				'description'         => __( 'Every registered workflow action handler — key(s), label, description, settings_schema. Agents call this before composing workflows to discover available actions and their required inputs. Bare array wrapped as `{actions: [...]}`.', 'devxpert-mcp' ),
+				'description'         => __( 'Every registered workflow action handler: key(s), label, description, settings_schema. Agents call this before composing workflows to discover available actions and their required inputs. Bare array wrapped as `{actions: [...]}`.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

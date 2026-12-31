@@ -77,13 +77,13 @@ final class Manage_Sort_Option extends Ability_Definition {
 						),
 						'htmlvar_name'   => array(
 							'type'        => 'string',
-							'description' => 'The field to sort by — a custom field htmlvar_name from list-listing-fields, or a built-in key such as post_date, post_title, overall_rating, random. Required for action=create.',
+							'description' => 'The field to sort by: a custom field htmlvar_name from list-listing-fields, or a built-in key such as post_date, post_title, overall_rating, random. Required for action=create.',
 						),
 						'sort'           => array(
 							'type'        => 'string',
 							'enum'        => array( 'asc', 'desc' ),
 							'default'     => 'asc',
-							'description' => 'Sort direction. Part of the record\'s identity, not a togglable property — asc and desc are separate options.',
+							'description' => 'Sort direction. Part of the record\'s identity, not a togglable property: asc and desc are separate options.',
 						),
 						'frontend_title' => array(
 							'type'        => 'string',
@@ -292,7 +292,7 @@ final class Manage_Sort_Option extends Ability_Definition {
 				'success'    => false,
 				'message'    => sprintf(
 					/* translators: 1: field key, 2: sort direction */
-					__( 'GeoDirectory skipped this write. A sort option for %1$s (%2$s) most likely already exists — direction is part of a sort option\'s identity, so check for an existing record with that exact pair via geodirectory/list-sort-options and update it instead.', 'devxpert-mcp' ),
+					__( 'GeoDirectory skipped this write. A sort option for %1$s (%2$s) most likely already exists: direction is part of a sort option\'s identity, so check for an existing record with that exact pair via geodirectory/list-sort-options and update it instead.', 'devxpert-mcp' ),
 					$htmlvar_name,
 					$direction
 				),

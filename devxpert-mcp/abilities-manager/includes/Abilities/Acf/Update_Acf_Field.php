@@ -31,7 +31,7 @@ final class Update_Acf_Field extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Write one Advanced Custom Fields value on any target. Goes through ACF update_field(), which is the ONLY correct way to write a complex field: ACF stores a value row plus a field-key reference row, and repeaters store one row per index per sub-field. Writing post meta directly leaves those out of step and ACF can no longer read its own data — a corruption that reports success. Read the current value with custom-fields/get-acf-field first so the write is idempotent.',
+			'Write one Advanced Custom Fields value on any target. Goes through ACF update_field(), which is the ONLY correct way to write a complex field: ACF stores a value row plus a field-key reference row, and repeaters store one row per index per sub-field. Writing post meta directly leaves those out of step and ACF can no longer read its own data: a corruption that reports success. Read the current value with custom-fields/get-acf-field first so the write is idempotent.',
 			'devxpert-mcp'
 		);
 	}

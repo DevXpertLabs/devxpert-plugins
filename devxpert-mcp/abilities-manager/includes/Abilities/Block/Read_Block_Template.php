@@ -37,7 +37,7 @@ class Read_Block_Template extends Ability_Definition {
 			'name' => 'blocks/read-block-template',
 			'args' => array(
 				'label'               => __( 'Read Block Template', 'devxpert-mcp' ),
-				'description'         => __( 'Reads a single block template by slug from the database, theme, or plugin. When the slug exists in multiple locations, returns "multiple_locations" with the candidate list — pick one with source / theme_type / plugin_slug.', 'devxpert-mcp' ),
+				'description'         => __( 'Reads a single block template by slug from the database, theme, or plugin. When the slug exists in multiple locations, returns "multiple_locations" with the candidate list: pick one with source / theme_type / plugin_slug.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -196,7 +196,7 @@ class Read_Block_Template extends Ability_Definition {
 		foreach ( $locations as $loc ) {
 			if ( ( $loc['source'] ?? '' ) === 'plugin' && false === ( $loc['plugin_active'] ?? true ) ) {
 				/* translators: %s: plugin slug */
-				$warnings[] = sprintf( __( 'Plugin "%s" is inactive — its template will not register until the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+				$warnings[] = sprintf( __( 'Plugin "%s" is inactive: its template will not register until the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 			}
 		}
 

@@ -64,7 +64,7 @@ const Step6AdapterInstall = () => {
 					label: isLoading
 						? __('Checking…', 'devxpert-mcp')
 						: __(
-								"I've installed it — check again",
+								"I've installed it, check again",
 								'devxpert-mcp'
 							),
 					onClick: () => refetch(),
@@ -146,7 +146,7 @@ const Step6AdapterInstall = () => {
 					</p>
 					<p className="qs__step-hint">
 						{__(
-							'On that page, scroll to "Assets" and choose mcp-adapter.zip to download it. Do not take the "Source code" archive — it unpacks under a different folder name and will not be recognised.',
+							'On that page, scroll to "Assets" and choose mcp-adapter.zip to download it. Do not take the "Source code" archive: it unpacks under a different folder name and will not be recognised.',
 							'devxpert-mcp'
 						)}
 					</p>
@@ -218,7 +218,7 @@ const Step6AdapterInstall = () => {
 			{!detected && (
 				<Notice status="info">
 					{__(
-						'Come back to this tab afterwards and choose "I\'ve installed it — check again". Continue unlocks once the adapter is detected.',
+						'Come back to this tab afterwards and choose "I\'ve installed it, check again". Continue unlocks once the adapter is detected.',
 						'devxpert-mcp'
 					)}
 				</Notice>

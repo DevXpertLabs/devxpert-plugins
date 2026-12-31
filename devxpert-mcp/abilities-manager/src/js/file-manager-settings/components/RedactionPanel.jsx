@@ -56,7 +56,7 @@ const RedactionPanel = ( { data, onSave } ) => {
 			<h2>{ __( 'Secret redaction', 'devxpert-mcp' ) }</h2>
 			<p className="description">
 				{ __(
-					'Every file the AI reads is scrubbed for the WordPress credentials in wp-config.php by default. If the WordPress AI plugin is installed, its OpenAI, Anthropic, and Google API keys are automatically scrubbed too — no action needed. Add any other secrets you want stripped from read responses as custom literal strings below.',
+					'Every file the AI reads is scrubbed for the WordPress credentials in wp-config.php by default. If the WordPress AI plugin is installed, its OpenAI, Anthropic, and Google API keys are automatically scrubbed too: no action needed. Add any other secrets you want stripped from read responses as custom literal strings below.',
 					'devxpert-mcp'
 				) }
 			</p>
@@ -69,7 +69,7 @@ const RedactionPanel = ( { data, onSave } ) => {
 					) ) }
 				</ul>
 				<p className="description">
-					{ __( 'The wp-config-specific ability (file-manager/read-wp-config) and get-wp-config-constant already redact their output separately — they are not affected by this configuration.', 'devxpert-mcp' ) }
+					{ __( 'The wp-config-specific ability (file-manager/read-wp-config) and get-wp-config-constant already redact their output separately: they are not affected by this configuration.', 'devxpert-mcp' ) }
 				</p>
 			</div>
 
@@ -93,7 +93,7 @@ const RedactionPanel = ( { data, onSave } ) => {
 			<h3>{ __( 'AI connector API keys (auto-scrubbed)', 'devxpert-mcp' ) }</h3>
 			<p className="description">
 				{ __(
-					'When the WordPress AI plugin stores an API key for one of these providers, its value is added to the redactor automatically. No configuration needed here — this section only shows current status.',
+					'When the WordPress AI plugin stores an API key for one of these providers, its value is added to the redactor automatically. No configuration needed here: this section only shows current status.',
 					'devxpert-mcp'
 				) }
 			</p>
@@ -103,7 +103,7 @@ const RedactionPanel = ( { data, onSave } ) => {
 						<strong>{ info.label }</strong>{ ' ' }
 						<span className={ info.present ? 'devxpert-fm-badge is-active' : 'devxpert-fm-badge is-inactive' }>
 							{ info.present
-								? __( 'key detected — will be scrubbed', 'devxpert-mcp' )
+								? __( 'key detected: will be scrubbed', 'devxpert-mcp' )
 								: __( 'no key set', 'devxpert-mcp' ) }
 						</span>{ ' ' }
 						<code>({ info.option })</code>

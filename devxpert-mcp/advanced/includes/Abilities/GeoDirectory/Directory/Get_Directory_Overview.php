@@ -115,7 +115,7 @@ final class Get_Directory_Overview extends Ability_Definition {
 					),
 					'notes'          => array(
 						__( 'Listing routes use rest_base, not the post type: gd_place is served at /geodir/v2/places.', 'devxpert-mcp' ),
-						__( 'Listing fields are dynamic per listing type — call geodirectory/list-listing-fields before writing a listing.', 'devxpert-mcp' ),
+						__( 'Listing fields are dynamic per listing type: call geodirectory/list-listing-fields before writing a listing.', 'devxpert-mcp' ),
 					),
 				),
 			);

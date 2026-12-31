@@ -46,7 +46,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-recovery',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Recovery Mode', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Recovery Mode', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for operating the site around WordPress Recovery Mode: detect if recovery is active, list paused (fatally-erroring) plugins and themes, clear paused entries so WP retries loading them, get the admin-clickable exit URL, and filter recent fatal errors from debug.log.', 'devxpert-mcp' ),
 			)
 		);

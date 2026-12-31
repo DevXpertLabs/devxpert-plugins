@@ -31,7 +31,7 @@ final class Preview_Campaign_For_Contact extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/preview-campaign-for-contact',
 			'args'           => array(
 				'label'               => __( 'Render a MailerPress campaign preview for a specific contact', 'devxpert-mcp' ),
-				'description'         => __( 'Merge-tag preview: give a contact_id + campaign HTML, get back the fully-rendered HTML with contact-specific personalization tokens substituted (name, custom fields, etc.). Useful for QA before send. MailerPress may return a bare `error` string on failure — wrap-detection guards it.', 'devxpert-mcp' ),
+				'description'         => __( 'Merge-tag preview: give a contact_id + campaign HTML, get back the fully-rendered HTML with contact-specific personalization tokens substituted (name, custom fields, etc.). Useful for QA before send. MailerPress may return a bare `error` string on failure: wrap-detection guards it.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

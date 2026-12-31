@@ -51,7 +51,7 @@ class Clear_Core_Pin extends Base_Version_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Remove WP Downgrade core version pin, so WordPress offers the latest release again. Does not change the version currently installed — if core was already moved onto an older version, it stays there and WordPress will now offer an upgrade. Idempotent: clearing when nothing is pinned reports success and changes nothing.', 'devxpert-mcp' );
+		return __( 'Remove WP Downgrade core version pin, so WordPress offers the latest release again. Does not change the version currently installed: if core was already moved onto an older version, it stays there and WordPress will now offer an upgrade. Idempotent: clearing when nothing is pinned reports success and changes nothing.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -119,7 +119,7 @@ class Clear_Core_Pin extends Base_Version_Ability {
 			'confirm' => array(
 				'type'        => 'boolean',
 				'default'     => false,
-				'description' => __( 'Not required — clearing a pin restores WordPress\'s normal update behaviour. Accepted so a caller that passes it by habit is not refused.', 'devxpert-mcp' ),
+				'description' => __( 'Not required: clearing a pin restores WordPress\'s normal update behaviour. Accepted so a caller that passes it by habit is not refused.', 'devxpert-mcp' ),
 			),
 		);
 	}

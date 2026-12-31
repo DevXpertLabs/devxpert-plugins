@@ -36,7 +36,7 @@ class Find_Redirection extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Find which redirections match a given URL or path by evaluating Rank Math\'s own source rules — exact, contains, start, end and regex. Use this to explain why a URL redirects; a text search over the redirection list cannot answer that, because a regex or contains rule need not contain the URL literally.', 'devxpert-mcp' );
+		return __( 'Find which redirections match a given URL or path by evaluating Rank Math\'s own source rules: exact, contains, start, end and regex. Use this to explain why a URL redirects; a text search over the redirection list cannot answer that, because a regex or contains rule need not contain the URL literally.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

@@ -140,10 +140,10 @@ class Update_Site_Icon extends Ability_Definition {
 			$h = (int) $meta['height'];
 			if ( $w < 512 || $h < 512 ) {
 				/* translators: 1: width, 2: height */
-				$warnings[] = sprintf( __( 'Image is %1$d×%2$d — WordPress recommends 512×512 or larger for the site icon.', 'devxpert-mcp' ), $w, $h );
+				$warnings[] = sprintf( __( 'Image is %1$d×%2$d: WordPress recommends 512×512 or larger for the site icon.', 'devxpert-mcp' ), $w, $h );
 			}
 			if ( $w !== $h ) {
-				$warnings[] = __( 'Image is not square — the site icon will appear letter-boxed on some platforms.', 'devxpert-mcp' );
+				$warnings[] = __( 'Image is not square: the site icon will appear letter-boxed on some platforms.', 'devxpert-mcp' );
 			}
 		}
 

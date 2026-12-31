@@ -29,7 +29,7 @@ class Parse_Content extends Ability_Definition {
 			'name' => 'blocks/parse-content',
 			'args' => array(
 				'label'               => __( 'Parse Content', 'devxpert-mcp' ),
-				'description'         => __( 'Parse an arbitrary block-markup string into a normalized block tree. Stateless — no post ID required.', 'devxpert-mcp' ),
+				'description'         => __( 'Parse an arbitrary block-markup string into a normalized block tree. Stateless: no post ID required.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

@@ -30,7 +30,7 @@ class Remove_Form_Field extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Remove a field from a form, along with the label wrapping it when that label held nothing else. Requires confirm: true, because a mail template still referencing the removed field keeps sending with a blank line where the value used to be and nothing reports it. The response lists any mail tags left dangling — fix them with contact-form-7/update-mail.', 'devxpert-mcp' );
+		return __( 'Remove a field from a form, along with the label wrapping it when that label held nothing else. Requires confirm: true, because a mail template still referencing the removed field keeps sending with a blank line where the value used to be and nothing reports it. The response lists any mail tags left dangling: fix them with contact-form-7/update-mail.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -143,7 +143,7 @@ class Remove_Form_Field extends Base_Contact_Form_7_Ability {
 				)
 				: sprintf(
 					/* translators: 1: field name, 2: comma-separated tag names */
-					__( 'Removed field "%1$s". Mail templates still reference: %2$s — those tags now resolve to nothing.', 'devxpert-mcp' ),
+					__( 'Removed field "%1$s". Mail templates still reference: %2$s; those tags now resolve to nothing.', 'devxpert-mcp' ),
 					$name,
 					implode( ', ', $dangling )
 				),

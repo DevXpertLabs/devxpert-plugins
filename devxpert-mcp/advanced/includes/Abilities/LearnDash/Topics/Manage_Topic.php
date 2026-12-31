@@ -37,7 +37,7 @@ final class Manage_Topic extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-topic',
 			'args'           => array(
 				'label'               => __( 'Create or update a LearnDash topic', 'devxpert-mcp' ),
-				'description'         => __( 'Create a new topic or update an existing one. Set action=create with a title, or action=update with a topic_id. A newly created topic is NOT attached to a lesson — call attach-step with the lesson id as parent_id afterwards; a topic cannot hang directly off a course. Common setting keys: topic_assignment_upload, topic_assignment_points_enabled, topic_assignment_points_amount, forced_topic_time, lesson_video_enabled, lesson_video_url.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new topic or update an existing one. Set action=create with a title, or action=update with a topic_id. A newly created topic is NOT attached to a lesson: call attach-step with the lesson id as parent_id afterwards; a topic cannot hang directly off a course. Common setting keys: topic_assignment_upload, topic_assignment_points_enabled, topic_assignment_points_amount, forced_topic_time, lesson_video_enabled, lesson_video_url.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

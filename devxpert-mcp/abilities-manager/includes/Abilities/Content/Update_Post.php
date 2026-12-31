@@ -128,7 +128,7 @@ class Update_Post extends Ability_Definition {
 			),
 			array(
 				'slug'   => 'blocks/outline-post-blocks',
-				'reason' => __( 'For narrow edits, outline first to locate the target block cheaply — the outline is kilobytes even when the post is hundreds.', 'devxpert-mcp' ),
+				'reason' => __( 'For narrow edits, outline first to locate the target block cheaply: the outline is kilobytes even when the post is hundreds.', 'devxpert-mcp' ),
 				'saves'  => __( '~29K tokens vs full post rewrite on a 97 KB body', 'devxpert-mcp' ),
 			),
 			array(

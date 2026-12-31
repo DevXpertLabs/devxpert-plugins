@@ -29,7 +29,7 @@ final class Export_Settings extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every writable Yoast setting as portable rows of area, key and value — for backup before a risky change, or for copying a configuration to another site. Read-only. Feed the result straight back to seo/import-settings.',
+			'Every writable Yoast setting as portable rows of area, key and value: for backup before a risky change, or for copying a configuration to another site. Read-only. Feed the result straight back to seo/import-settings.',
 			'devxpert-mcp'
 		);
 	}

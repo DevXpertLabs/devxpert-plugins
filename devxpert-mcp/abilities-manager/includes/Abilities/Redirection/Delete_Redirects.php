@@ -34,7 +34,7 @@ class Delete_Redirects extends Base_Redirection_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Permanently delete one or more redirects by id. This cannot be undone — Redirection does not trash redirects. Requires confirm: true. To disable a redirect without deleting it, use redirects/update-redirect with enabled: false instead.', 'devxpert-mcp' );
+		return __( 'Permanently delete one or more redirects by id. This cannot be undone: Redirection does not trash redirects. Requires confirm: true. To disable a redirect without deleting it, use redirects/update-redirect with enabled: false instead.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

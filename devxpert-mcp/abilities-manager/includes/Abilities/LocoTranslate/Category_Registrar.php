@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-loco-translate',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Loco Translate', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Loco Translate', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for Loco Translate: discover translation bundles and text domains, read and write translated strings, and recompile the MO, PHP-cache and JSON artefacts WordPress actually loads.', 'devxpert-mcp' ),
 			)
 		);

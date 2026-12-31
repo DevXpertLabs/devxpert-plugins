@@ -41,7 +41,7 @@ final class Delete_Course extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-course',
 			'args'           => array(
 				'label'               => __( 'Delete a LearnDash course (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete or trash a course. DESTRUCTIVE. Requires confirm_title to exactly match the course\'s current title. Deleting a course does NOT delete its lessons, topics or quizzes — they are left orphaned and unreachable — so if the course still has steps you must also pass confirm_orphan_steps=true. Enrolment and progress records are also left behind. Prefer force=false, which moves the course to the trash and is reversible.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete or trash a course. DESTRUCTIVE. Requires confirm_title to exactly match the course\'s current title. Deleting a course does NOT delete its lessons, topics or quizzes (they are left orphaned and unreachable) so if the course still has steps you must also pass confirm_orphan_steps=true. Enrolment and progress records are also left behind. Prefer force=false, which moves the course to the trash and is reversible.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

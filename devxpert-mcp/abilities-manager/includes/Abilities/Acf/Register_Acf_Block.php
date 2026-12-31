@@ -30,7 +30,7 @@ final class Register_Acf_Block extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Create an ACF block type, so a Gutenberg block backed by ACF fields becomes available in the editor. Call blocks/list-acf-blocks first to avoid registering a name that already exists. Registration lasts for the current request only unless the calling code re-registers on every load — ACF blocks are declared in PHP, not stored in the database, so treat this as a way to define and test a block rather than to install one permanently. Requires ACF PRO.',
+			'Create an ACF block type, so a Gutenberg block backed by ACF fields becomes available in the editor. Call blocks/list-acf-blocks first to avoid registering a name that already exists. Registration lasts for the current request only unless the calling code re-registers on every load: ACF blocks are declared in PHP, not stored in the database, so treat this as a way to define and test a block rather than to install one permanently. Requires ACF PRO.',
 			'devxpert-mcp'
 		);
 	}

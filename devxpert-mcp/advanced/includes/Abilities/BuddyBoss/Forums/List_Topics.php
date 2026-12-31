@@ -38,7 +38,7 @@ final class List_Topics extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/list-topics',
 			'args'           => array(
 				'label'               => __( 'List discussion topics', 'devxpert-mcp' ),
-				'description'         => __( 'Returns forum topics with their ids, titles, forum, author, reply count, status and whether they are sticky, closed or spam — the id is what get-topic, manage-topic, act-on-topic and the reply abilities need. Pass forum_id to list one forum\'s topics, or omit it for the whole site. Hidden and private topics are included, as an administrator would expect. Note that spam and trashed topics are NOT returned by default; pass status to include them.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns forum topics with their ids, titles, forum, author, reply count, status and whether they are sticky, closed or spam: the id is what get-topic, manage-topic, act-on-topic and the reply abilities need. Pass forum_id to list one forum\'s topics, or omit it for the whole site. Hidden and private topics are included, as an administrator would expect. Note that spam and trashed topics are NOT returned by default; pass status to include them.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

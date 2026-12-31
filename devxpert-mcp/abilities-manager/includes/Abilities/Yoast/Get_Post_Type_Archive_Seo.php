@@ -29,7 +29,7 @@ final class Get_Post_Type_Archive_Seo extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The SEO Yoast produces for a post type archive. Only post types registered with has_archive have one — none of WordPress\'s built-in types do — so a null result usually means the type has no archive rather than that something is broken.',
+			'The SEO Yoast produces for a post type archive. Only post types registered with has_archive have one (none of WordPress\'s built-in types do) so a null result usually means the type has no archive rather than that something is broken.',
 			'devxpert-mcp'
 		);
 	}

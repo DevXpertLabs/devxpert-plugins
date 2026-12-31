@@ -35,7 +35,7 @@ class Update_Upload_Mime_Types extends Ability_Definition {
 			'name' => 'media/update-upload-mime-types',
 			'args' => array(
 				'label'               => __( 'Add or Remove Allowed Upload MIME Types', 'devxpert-mcp' ),
-				'description'         => __( 'Manage the "extra allowed MIME types" the upload-media ability will accept. Pass "add" ({ext: mime} map) to add or overwrite entries. Pass "remove" (array of extensions) to drop entries this plugin previously added. Both are optional but at least one must be supplied. This ability cannot remove WordPress core defaults or entries added by other plugins/filters — only entries this plugin manages. The extras only apply during upload-media calls; regular Media Library uploads via wp-admin are unaffected.', 'devxpert-mcp' ),
+				'description'         => __( 'Manage the "extra allowed MIME types" the upload-media ability will accept. Pass "add" ({ext: mime} map) to add or overwrite entries. Pass "remove" (array of extensions) to drop entries this plugin previously added. Both are optional but at least one must be supplied. This ability cannot remove WordPress core defaults or entries added by other plugins/filters: only entries this plugin manages. The extras only apply during upload-media calls; regular Media Library uploads via wp-admin are unaffected.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-media',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -57,7 +57,7 @@ class Update_Upload_Mime_Types extends Ability_Definition {
 						'remove' => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => 'string' ),
-							'description' => __( 'Array of extensions to drop from the extras store (e.g. ["svg", "webp"]). Only removes entries this plugin manages — core defaults and other plugins\' filters are untouched.', 'devxpert-mcp' ),
+							'description' => __( 'Array of extensions to drop from the extras store (e.g. ["svg", "webp"]). Only removes entries this plugin manages: core defaults and other plugins\' filters are untouched.', 'devxpert-mcp' ),
 						),
 					),
 					'anyOf'                => array(

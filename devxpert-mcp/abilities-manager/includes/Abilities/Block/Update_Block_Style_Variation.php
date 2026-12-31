@@ -341,7 +341,7 @@ class Update_Block_Style_Variation extends Ability_Definition {
 		$warnings = array();
 		if ( 'plugin' === ( $loc['source'] ?? '' ) && false === ( $loc['plugin_active'] ?? true ) ) {
 			/* translators: %s: plugin slug */
-			$warnings[] = sprintf( __( 'Plugin "%s" is inactive — your edit will only take effect once the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+			$warnings[] = sprintf( __( 'Plugin "%s" is inactive: your edit will only take effect once the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 		}
 
 		return array(
@@ -427,7 +427,7 @@ class Update_Block_Style_Variation extends Ability_Definition {
 					$warnings[] = $del->get_error_message();
 				}
 			} elseif ( $delete_source ) {
-				$warnings[] = __( 'Skipped deleting source — parent-theme and plugin files are preserved.', 'devxpert-mcp' );
+				$warnings[] = __( 'Skipped deleting source: parent-theme and plugin files are preserved.', 'devxpert-mcp' );
 			}
 
 			$new_post      = get_post( (int) $id );
@@ -469,12 +469,12 @@ class Update_Block_Style_Variation extends Ability_Definition {
 			$post = get_post( (int) ( $loc['post_id'] ?? 0 ) );
 			if ( $post ) {
 				Variation_Db::delete( $post );
-				$warnings[] = __( 'DB record deleted — child-theme file is now the only copy.', 'devxpert-mcp' );
+				$warnings[] = __( 'DB record deleted: child-theme file is now the only copy.', 'devxpert-mcp' );
 			}
 		} elseif ( $delete_source && 'theme' === $src && 'parent' === ( $loc['theme_type'] ?? '' ) ) {
-			$warnings[] = __( 'Skipped deleting parent-theme source — parent files are preserved.', 'devxpert-mcp' );
+			$warnings[] = __( 'Skipped deleting parent-theme source: parent files are preserved.', 'devxpert-mcp' );
 		} elseif ( $delete_source && 'plugin' === $src ) {
-			$warnings[] = __( 'Skipped deleting plugin source — plugin files are preserved.', 'devxpert-mcp' );
+			$warnings[] = __( 'Skipped deleting plugin source: plugin files are preserved.', 'devxpert-mcp' );
 		}
 
 		return array(

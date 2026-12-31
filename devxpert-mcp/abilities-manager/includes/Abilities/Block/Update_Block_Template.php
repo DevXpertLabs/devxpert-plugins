@@ -44,7 +44,7 @@ class Update_Block_Template extends Ability_Definition {
 			'name' => 'blocks/update-block-template',
 			'args' => array(
 				'label'               => __( 'Update Block Template', 'devxpert-mcp' ),
-				'description'         => __( 'Updates an existing block template. Detects the location automatically; pass source / theme_type / plugin_slug to disambiguate. Supports rename via new_slug and cross-source migration via migrate_to. Refuses parent-theme writes — copy to child or DB first.', 'devxpert-mcp' ),
+				'description'         => __( 'Updates an existing block template. Detects the location automatically; pass source / theme_type / plugin_slug to disambiguate. Supports rename via new_slug and cross-source migration via migrate_to. Refuses parent-theme writes: copy to child or DB first.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -285,7 +285,7 @@ class Update_Block_Template extends Ability_Definition {
 		$warnings = array();
 		if ( 'plugin' === ( $loc['source'] ?? '' ) && false === ( $loc['plugin_active'] ?? true ) ) {
 			/* translators: %s: plugin slug */
-			$warnings[] = sprintf( __( 'Plugin "%s" is inactive — your edit will only take effect once the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+			$warnings[] = sprintf( __( 'Plugin "%s" is inactive: your edit will only take effect once the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 		}
 
 		$content = array_key_exists( 'content', $input ) ? (string) $input['content'] : null;
@@ -447,7 +447,7 @@ class Update_Block_Template extends Ability_Definition {
 					$warnings[] = $del->get_error_message();
 				}
 			} elseif ( $delete_source ) {
-				$warnings[] = __( 'Skipped deleting source — parent-theme and plugin files are preserved.', 'devxpert-mcp' );
+				$warnings[] = __( 'Skipped deleting source: parent-theme and plugin files are preserved.', 'devxpert-mcp' );
 			}
 
 			$content_bytes  = $new_post ? strlen( (string) $new_post->post_content ) : 0;
@@ -503,11 +503,11 @@ class Update_Block_Template extends Ability_Definition {
 
 		if ( $delete_source && 'db' === $src && null !== $source_post ) {
 			Template_Db::delete( $source_post );
-			$warnings[] = __( 'DB record deleted — child-theme file is now the only copy.', 'devxpert-mcp' );
+			$warnings[] = __( 'DB record deleted: child-theme file is now the only copy.', 'devxpert-mcp' );
 		} elseif ( $delete_source && 'theme' === $src && 'parent' === ( $loc['theme_type'] ?? '' ) ) {
-			$warnings[] = __( 'Skipped deleting parent-theme source — parent files are preserved.', 'devxpert-mcp' );
+			$warnings[] = __( 'Skipped deleting parent-theme source: parent files are preserved.', 'devxpert-mcp' );
 		} elseif ( $delete_source && 'plugin' === $src ) {
-			$warnings[] = __( 'Skipped deleting plugin source — plugin files are preserved.', 'devxpert-mcp' );
+			$warnings[] = __( 'Skipped deleting plugin source: plugin files are preserved.', 'devxpert-mcp' );
 		} else {
 			$warnings[] = __( 'Child-theme copy will now override the original. Delete the source with delete_source=true if you want a single copy.', 'devxpert-mcp' );
 		}

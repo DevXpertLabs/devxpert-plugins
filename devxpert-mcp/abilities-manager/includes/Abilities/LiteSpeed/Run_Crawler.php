@@ -29,7 +29,7 @@ final class Run_Crawler extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Start a crawl immediately rather than waiting for the schedule. The crawl runs asynchronously and can take a long time on a large site, so this reports that the run was dispatched, never that it finished — poll litespeed/get-crawler-status for progress. A crawl warms the cache by visiting pages, which costs real server load while it runs.',
+			'Start a crawl immediately rather than waiting for the schedule. The crawl runs asynchronously and can take a long time on a large site, so this reports that the run was dispatched, never that it finished: poll litespeed/get-crawler-status for progress. A crawl warms the cache by visiting pages, which costs real server load while it runs.',
 			'devxpert-mcp'
 		);
 	}

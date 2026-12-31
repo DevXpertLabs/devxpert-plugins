@@ -169,7 +169,7 @@ final class Registrar {
 		$metadata[] = array(
 			'name'        => Guide::SLUG,
 			'label'       => __( 'Toolset Guide', 'devxpert-mcp' ),
-			'description' => __( 'Read this first. Explains how every other tool on this server is called — the three actions, which parameters belong to which, and their real limits — then lists what this site holds, with an ability count per toolset.', 'devxpert-mcp' ),
+			'description' => __( 'Read this first. Explains how every other tool on this server is called (the three actions, which parameters belong to which, and their real limits) then lists what this site holds, with an ability count per toolset.', 'devxpert-mcp' ),
 		);
 
 		// The add-on's catch-all. No class of ours registers it, so its copy

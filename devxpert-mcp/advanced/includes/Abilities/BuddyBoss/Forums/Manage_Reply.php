@@ -60,7 +60,7 @@ final class Manage_Reply extends Ability_Definition {
 						),
 						'topic_id' => array(
 							'type'        => 'integer',
-							'description' => 'Required for create — the topic being replied to.',
+							'description' => 'Required for create: the topic being replied to.',
 						),
 						'content'  => array(
 							'type'        => 'string',
@@ -183,7 +183,7 @@ final class Manage_Reply extends Ability_Definition {
 
 		if ( '' === $content ) {
 			return BuddyBoss_Guard::failure(
-				__( 'update needs content — there is nothing else on a reply to change.', 'devxpert-mcp' ),
+				__( 'update needs content: there is nothing else on a reply to change.', 'devxpert-mcp' ),
 				'devxpert_nothing_to_update'
 			);
 		}

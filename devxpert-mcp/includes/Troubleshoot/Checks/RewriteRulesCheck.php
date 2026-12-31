@@ -73,7 +73,7 @@ final class RewriteRulesCheck implements Check {
 				$this->id(),
 				$this->label(),
 				__(
-					'This site uses plain permalinks, so WordPress keeps no rewrite table. The OAuth routes this plugin needs — /.well-known/oauth-authorization-server, /.well-known/oauth-protected-resource, /authorize and /token — cannot resolve at all, and no amount of flushing will create them.',
+					'This site uses plain permalinks, so WordPress keeps no rewrite table. The OAuth routes this plugin needs (/.well-known/oauth-authorization-server, /.well-known/oauth-protected-resource, /authorize and /token) cannot resolve at all, and no amount of flushing will create them.',
 					'devxpert-mcp'
 				),
 				sprintf(

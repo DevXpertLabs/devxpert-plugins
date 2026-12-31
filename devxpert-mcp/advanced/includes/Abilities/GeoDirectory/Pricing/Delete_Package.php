@@ -43,7 +43,7 @@ final class Delete_Package extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-package',
 			'args'           => array(
 				'label'               => __( 'Delete a GeoDirectory pricing package (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete a pricing package and its settings. Requires the Pricing Manager add-on and confirm_name matching the package name. Listings on the package are NOT deleted but are left pointing at a package that no longer exists, so that case requires confirm_orphan_listings. The default package cannot be deleted — set another as default first.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a pricing package and its settings. Requires the Pricing Manager add-on and confirm_name matching the package name. Listings on the package are NOT deleted but are left pointing at a package that no longer exists, so that case requires confirm_orphan_listings. The default package cannot be deleted: set another as default first.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -121,7 +121,7 @@ final class Delete_Package extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: package id */
-						__( 'Guardrail lookup failed — no pricing package with id %d exists. Delete aborted.', 'devxpert-mcp' ),
+						__( 'Guardrail lookup failed: no pricing package with id %d exists. Delete aborted.', 'devxpert-mcp' ),
 						$package_id
 					),
 					'error_code' => 'geodirectory_delete_guardrail_lookup_failed',

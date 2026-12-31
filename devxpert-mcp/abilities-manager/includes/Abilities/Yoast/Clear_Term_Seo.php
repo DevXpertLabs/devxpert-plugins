@@ -29,7 +29,7 @@ final class Clear_Term_Seo extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Remove every Yoast SEO field from one term, returning it to the site-wide defaults. The term itself is untouched — only its SEO overrides are cleared.',
+			'Remove every Yoast SEO field from one term, returning it to the site-wide defaults. The term itself is untouched: only its SEO overrides are cleared.',
 			'devxpert-mcp'
 		);
 	}

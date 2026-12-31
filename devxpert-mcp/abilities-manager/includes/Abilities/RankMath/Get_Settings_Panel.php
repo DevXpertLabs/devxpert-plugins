@@ -67,7 +67,7 @@ class Get_Settings_Panel extends Base_Rank_Math_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Read one Rank Math settings panel: every field with its id, type, allowed values, bounds, whether it is read-only, and its current value. Call this before any of the update-*-settings abilities to discover exactly which field ids that panel accepts — submitting a field that does not belong to the panel rejects the whole write. For a whole-site settings snapshot with no field specification, use Rank Math\'s own rank-math/get-settings instead.', 'devxpert-mcp' );
+		return __( 'Read one Rank Math settings panel: every field with its id, type, allowed values, bounds, whether it is read-only, and its current value. Call this before any of the update-*-settings abilities to discover exactly which field ids that panel accepts: submitting a field that does not belong to the panel rejects the whole write. For a whole-site settings snapshot with no field specification, use Rank Math\'s own rank-math/get-settings instead.', 'devxpert-mcp' );
 	}
 
 	/**

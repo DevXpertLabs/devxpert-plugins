@@ -33,7 +33,7 @@ class Slash_Input {
 			'apply_wp_slash' => array(
 				'type'        => 'boolean',
 				'default'     => true,
-				'description' => __( 'Apply wp_slash() to caller-supplied strings before writing. Default true; keeps literal backslashes intact (e.g. PHP namespaces \\Foo\\Bar, regex \\d+, Windows paths C:\\Users). Set false only when the caller has already slashed the payload — otherwise WordPress core will silently strip backslashes.', 'devxpert-mcp' ),
+				'description' => __( 'Apply wp_slash() to caller-supplied strings before writing. Default true; keeps literal backslashes intact (e.g. PHP namespaces \\Foo\\Bar, regex \\d+, Windows paths C:\\Users). Set false only when the caller has already slashed the payload: otherwise WordPress core will silently strip backslashes.', 'devxpert-mcp' ),
 			),
 		);
 	}

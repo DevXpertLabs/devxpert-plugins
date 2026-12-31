@@ -70,7 +70,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-contact-form-7',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Contact Form 7', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Contact Form 7', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for managing Contact Form 7: listing and editing forms, adding and changing fields in a form template, editing both mail templates and their tags, validation messages, per-form behaviour settings, and running Contact Form 7\'s own configuration validator.', 'devxpert-mcp' ),
 			)
 		);

@@ -133,7 +133,7 @@ final class Update_Media_Exclusions extends Base_LiteSpeed_Ability {
 			'values'  => $merged,
 			'changed' => array() !== $updated,
 			'message' => array() === $updated
-				? __( 'No change — that list already had those values.', 'devxpert-mcp' )
+				? __( 'No change: that list already had those values.', 'devxpert-mcp' )
 				: sprintf(
 					/* translators: 1: exclusion type, 2: number of entries */
 					__( 'Updated the "%1$s" list; it now has %2$d entr(y/ies).', 'devxpert-mcp' ),

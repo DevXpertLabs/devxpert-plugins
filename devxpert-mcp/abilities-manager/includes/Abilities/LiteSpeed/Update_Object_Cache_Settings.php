@@ -27,7 +27,7 @@ final class Update_Object_Cache_Settings extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change the object cache configuration: backend, host, port, credentials, database, lifetime and the global and non-persistent group lists. Call litespeed/test-object-cache-connection afterwards — a wrong host silently falls back to the database and the site just gets slower.',
+			'Change the object cache configuration: backend, host, port, credentials, database, lifetime and the global and non-persistent group lists. Call litespeed/test-object-cache-connection afterwards: a wrong host silently falls back to the database and the site just gets slower.',
 			'devxpert-mcp'
 		);
 	}

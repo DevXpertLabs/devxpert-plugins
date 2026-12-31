@@ -27,7 +27,7 @@ export function AbilityCell({ item, showLabel = true }) {
 	return (
 		<div className="ability-cell">
 			{showLabel && (
-				<span className="ability-cell__name">{item.label || '—'}</span>
+				<span className="ability-cell__name">{item.label || '-'}</span>
 			)}
 			<SlugCell item={item} />
 			{showLabel && item.provider && (
@@ -54,7 +54,7 @@ export function SlugCell({ item }) {
 
 export function CategoryCell({ item }) {
 	if (!item.category) {
-		return <span>—</span>;
+		return <span>-</span>;
 	}
 	return <code className="cell-code">{item.category}</code>;
 }
@@ -104,7 +104,7 @@ const TYPE_MAP = {
 export function TypeCell({ item }) {
 	const type = item.callback_type || item._registry?.callback_type;
 	if (!type) {
-		return <span>—</span>;
+		return <span>-</span>;
 	}
 	const { label } = TYPE_MAP[type] || TYPE_MAP.noop;
 	return <code className="cell-code">{label}</code>;
@@ -114,7 +114,7 @@ export function ToolsetCell({ item }) {
 	const group = item.tab_group || '';
 
 	if (!group) {
-		return <span>—</span>;
+		return <span>-</span>;
 	}
 
 	return <code className="cell-code">toolset/{group}</code>;
@@ -135,7 +135,7 @@ export function McpCell({ item }) {
 export function DescriptionCell({ item }) {
 	const desc = item.description || item._registry?.description || '';
 	if (!desc) {
-		return <span>—</span>;
+		return <span>-</span>;
 	}
 	// Two lines at most, clipped by CSS (`.ability-desc`); the full text stays in the tooltip.
 	return (

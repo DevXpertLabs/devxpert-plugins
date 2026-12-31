@@ -180,7 +180,7 @@ final class FleetPage {
 			'connected'     => array( 'success', __( 'Site connected. It can now be managed from here.', 'devxpert-mcp' ) ),
 			'removed'       => array( 'success', __( 'Site removed from this fleet. Its owner can also remove this hub on their own Fleet screen.', 'devxpert-mcp' ) ),
 			'error'         => array( 'error', __( 'Could not connect that site.', 'devxpert-mcp' ) ),
-			'job_cancelled' => array( 'success', __( 'Request cancelled. Nothing further will be sent — sites it had already finished keep the change.', 'devxpert-mcp' ) ),
+			'job_cancelled' => array( 'success', __( 'Request cancelled. Nothing further will be sent: sites it had already finished keep the change.', 'devxpert-mcp' ) ),
 		);
 
 		if ( ! isset( $map[ $notice ] ) ) {
@@ -461,7 +461,7 @@ final class FleetPage {
 	private function status_pill( string $status ): string {
 		$map = array(
 			'ok'          => array( '#00a32a', __( 'OK', 'devxpert-mcp' ) ),
-			'auth_failed' => array( '#d63638', __( 'Not paired — ask for a new security ID', 'devxpert-mcp' ) ),
+			'auth_failed' => array( '#d63638', __( 'Not paired: ask for a new security ID', 'devxpert-mcp' ) ),
 			'unreachable' => array( '#d63638', __( 'Unreachable', 'devxpert-mcp' ) ),
 			'error'       => array( '#d63638', __( 'Error', 'devxpert-mcp' ) ),
 		);

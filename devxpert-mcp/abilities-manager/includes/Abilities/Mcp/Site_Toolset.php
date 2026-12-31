@@ -120,7 +120,7 @@ final class Site_Toolset extends Base_Toolset_Ability {
 	 * @return string
 	 */
 	protected function toolset_description(): string {
-		return __( 'Everything this WordPress site can do, beyond whatever this server\'s own tools cover: posts and pages, media, blocks and templates, themes and appearance, settings, users, the database, files, cron, caching, updates and diagnostics — plus the capability of every other plugin installed here, from page builders and SEO to forms, ecommerce and email. Hundreds of abilities, so this does not list them: call action=discover with no arguments and it returns a short menu of areas with a count for each. Then call discover again with area=<area> for one area\'s abilities, or search to match by name across all of them. action=info returns one ability\'s parameters; action=execute runs it. Reach for this whenever the job is not covered by the other tools you were given.', 'devxpert-mcp' );
+		return __( 'Everything this WordPress site can do, beyond whatever this server\'s own tools cover: posts and pages, media, blocks and templates, themes and appearance, settings, users, the database, files, cron, caching, updates and diagnostics; plus the capability of every other plugin installed here, from page builders and SEO to forms, ecommerce and email. Hundreds of abilities, so this does not list them: call action=discover with no arguments and it returns a short menu of areas with a count for each. Then call discover again with area=<area> for one area\'s abilities, or search to match by name across all of them. action=info returns one ability\'s parameters; action=execute runs it. Reach for this whenever the job is not covered by the other tools you were given.', 'devxpert-mcp' );
 	}
 
 	/**

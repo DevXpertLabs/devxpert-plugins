@@ -40,7 +40,7 @@ final class Reorder_Steps extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/reorder-steps',
 			'args'           => array(
 				'label'               => __( 'Reorder steps under a LearnDash parent', 'devxpert-mcp' ),
-				'description'         => __( 'Set the order of the steps directly under one parent — the lessons in a course, the topics in a lesson, or the quizzes under a course, lesson or topic. Pass step_ids as the complete list of that level\'s children in the order you want them. The list must contain exactly the ids already at that level: a partial list is rejected rather than guessing where the omitted steps should go. Use get-course-structure to read the current order first.', 'devxpert-mcp' ),
+				'description'         => __( 'Set the order of the steps directly under one parent: the lessons in a course, the topics in a lesson, or the quizzes under a course, lesson or topic. Pass step_ids as the complete list of that level\'s children in the order you want them. The list must contain exactly the ids already at that level: a partial list is rejected rather than guessing where the omitted steps should go. Use get-course-structure to read the current order first.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -58,7 +58,7 @@ final class Reorder_Steps extends Ability_Definition {
 						'parent_id' => array(
 							'type'        => 'integer',
 							'minimum'     => 1,
-							'description' => 'The parent whose children are being reordered — a lesson or topic id. Omit to reorder the course\'s top-level steps.',
+							'description' => 'The parent whose children are being reordered: a lesson or topic id. Omit to reorder the course\'s top-level steps.',
 						),
 						'step_type' => array(
 							'type'        => 'string',

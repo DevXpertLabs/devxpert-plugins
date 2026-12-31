@@ -107,7 +107,7 @@ final class Pairing {
 		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_bad_url',
-				__( 'Enter the full address of the site, starting with https:// — for example https://example.com', 'devxpert-mcp' )
+				__( 'Enter the full address of the site, starting with https://: for example https://example.com', 'devxpert-mcp' )
 			);
 		}
 
@@ -189,7 +189,7 @@ final class Pairing {
 		if ( false === $resource ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_keygen_failed',
-				__( 'This site could not generate a key. OpenSSL may be misconfigured — check that it can find its openssl.cnf.', 'devxpert-mcp' )
+				__( 'This site could not generate a key. OpenSSL may be misconfigured: check that it can find its openssl.cnf.', 'devxpert-mcp' )
 			);
 		}
 

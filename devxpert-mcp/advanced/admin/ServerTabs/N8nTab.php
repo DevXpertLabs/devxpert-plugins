@@ -190,22 +190,22 @@ final class N8nTab extends AbstractServerTab {
 		// Amber callout — "Why not n8n's built-in OAuth?"
 		echo '<div class="devxpert-mcp-n8n__callout devxpert-mcp-n8n__callout--warn" role="note">';
 		echo '<strong>' . esc_html__( 'Why not n8n\'s built-in OAuth?', 'devxpert-mcp' ) . '</strong>';
-		echo '<p>' . esc_html__( 'n8n\'s MCP OAuth2 credential violates OAuth 2.1 today — it omits code_challenge in Dynamic Client Registration and mismatches the DCR-registered redirect_uri at authorize time. devxpert-pro enforces both requirements. This page will grow an OAuth panel once the upstream fix ships.', 'devxpert-mcp' ) . '</p>';
+		echo '<p>' . esc_html__( 'n8n\'s MCP OAuth2 credential violates OAuth 2.1 today: it omits code_challenge in Dynamic Client Registration and mismatches the DCR-registered redirect_uri at authorize time. devxpert-pro enforces both requirements. This page will grow an OAuth panel once the upstream fix ships.', 'devxpert-mcp' ) . '</p>';
 		echo '<ul>';
 		printf(
 			'<li><a href="%1$s" target="_blank" rel="noopener">%2$s</a></li>',
 			esc_url( 'https://github.com/n8n-io/n8n/issues/22103' ),
-			esc_html__( 'n8n#22103 — missing code_challenge at DCR', 'devxpert-mcp' )
+			esc_html__( 'n8n#22103: missing code_challenge at DCR', 'devxpert-mcp' )
 		);
 		printf(
 			'<li><a href="%1$s" target="_blank" rel="noopener">%2$s</a></li>',
 			esc_url( 'https://github.com/n8n-io/n8n/issues/23712' ),
-			esc_html__( 'n8n#23712 — redirect_uri mismatch at authorize', 'devxpert-mcp' )
+			esc_html__( 'n8n#23712: redirect_uri mismatch at authorize', 'devxpert-mcp' )
 		);
 		printf(
 			'<li><a href="%1$s" target="_blank" rel="noopener">%2$s</a></li>',
 			esc_url( 'https://github.com/n8n-io/n8n/pull/22405' ),
-			esc_html__( 'n8n#22405 — upstream fix (not yet released)', 'devxpert-mcp' )
+			esc_html__( 'n8n#22405: upstream fix (not yet released)', 'devxpert-mcp' )
 		);
 		echo '</ul>';
 		echo '</div>';
@@ -288,7 +288,7 @@ final class N8nTab extends AbstractServerTab {
 		echo '<p class="devxpert-mcp-connector-panel__setup-lead">' . esc_html__( 'Configure the MCP Client Tool node in n8n with the credentials generated above.', 'devxpert-mcp' ) . '</p>';
 
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'MCP CLIENT TOOL NODE — BEARER AUTH', 'devxpert-mcp' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'MCP CLIENT TOOL NODE: BEARER AUTH', 'devxpert-mcp' ) . '</h5>';
 		echo '<ol class="devxpert-mcp-connector-panel__setup-steps">';
 		printf(
 			'<li>%s</li>',
@@ -316,7 +316,7 @@ final class N8nTab extends AbstractServerTab {
 				'<code>Bearer &lt;paste-the-token-here&gt;</code>'
 			)
 		);
-		echo '<li>' . esc_html__( 'Save the workflow and run it — the node lists your MCP server\'s tools.', 'devxpert-mcp' ) . '</li>';
+		echo '<li>' . esc_html__( 'Save the workflow and run it: the node lists your MCP server\'s tools.', 'devxpert-mcp' ) . '</li>';
 		echo '</ol>';
 		echo '</div>';
 
@@ -378,7 +378,7 @@ final class N8nTab extends AbstractServerTab {
 		// "How to connect n8n via Header Auth" — nested setup card.
 		echo '<div class="devxpert-mcp-connector-panel__setup">';
 		echo '<h4 class="devxpert-mcp-connector-panel__setup-title">' . esc_html__( 'How to connect n8n via Header Auth', 'devxpert-mcp' ) . '</h4>';
-		echo '<p class="devxpert-mcp-connector-panel__setup-lead">' . esc_html__( 'Use a WordPress Application Password so you can revoke n8n\'s access without touching any other login. Every signed-in WordPress user can create their own — no admin capability required.', 'devxpert-mcp' ) . '</p>';
+		echo '<p class="devxpert-mcp-connector-panel__setup-lead">' . esc_html__( 'Use a WordPress Application Password so you can revoke n8n\'s access without touching any other login. Every signed-in WordPress user can create their own: no admin capability required.', 'devxpert-mcp' ) . '</p>';
 
 		// Step 1 — Application Password.
 		//
@@ -393,7 +393,7 @@ final class N8nTab extends AbstractServerTab {
 		$server_id_int = (int) ( $server['id'] ?? 0 );
 
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'STEP 1 — CREATE AN APPLICATION PASSWORD', 'devxpert-mcp' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'STEP 1: CREATE AN APPLICATION PASSWORD', 'devxpert-mcp' ) . '</h5>';
 		echo '<div class="devxpert-mcp-n8n__generate-app-password-row">';
 		printf(
 			'<button type="button" class="button button-primary devxpert-mcp-n8n__generate-app-password-btn" data-server-id="%1$s" data-name="%2$s" data-endpoint="%3$s" data-nonce="%4$s">%5$s</button>'
@@ -407,7 +407,7 @@ final class N8nTab extends AbstractServerTab {
 		echo '</div>';
 		printf(
 			'<p class="description devxpert-mcp-n8n__generate-app-password-hint">%s</p>',
-			esc_html__( 'Creates a one-time password via WordPress Application Passwords labelled "n8n". Shown only once — store it safely.', 'devxpert-mcp' )
+			esc_html__( 'Creates a one-time password via WordPress Application Passwords labelled "n8n". Shown only once: store it safely.', 'devxpert-mcp' )
 		);
 		// Rendered by JS after success — masked input + Reveal + Copy widget.
 		echo '<div class="devxpert-mcp-n8n__app-password-result" data-devxpert-n8n-app-password-result aria-live="polite"></div>';
@@ -418,7 +418,7 @@ final class N8nTab extends AbstractServerTab {
 
 		// Step 2 — n8n node config.
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'STEP 2 — CONFIGURE THE n8n MCP CLIENT TOOL NODE', 'devxpert-mcp' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'STEP 2: CONFIGURE THE n8n MCP CLIENT TOOL NODE', 'devxpert-mcp' ) . '</h5>';
 		echo '<ol class="devxpert-mcp-connector-panel__setup-steps">';
 		printf(
 			'<li>%s</li>',
@@ -449,7 +449,7 @@ final class N8nTab extends AbstractServerTab {
 
 		// Step 3 — Base64 encoding.
 		echo '<div class="devxpert-mcp-connector-panel__setup-section">';
-		echo '<h5>' . esc_html__( 'STEP 3 — ENCODE USERNAME + APPLICATION PASSWORD', 'devxpert-mcp' ) . '</h5>';
+		echo '<h5>' . esc_html__( 'STEP 3: ENCODE USERNAME + APPLICATION PASSWORD', 'devxpert-mcp' ) . '</h5>';
 		printf(
 			'<p>%s</p>',
 			sprintf(
@@ -459,7 +459,7 @@ final class N8nTab extends AbstractServerTab {
 				'<code>Basic &lt;base64-encoded credential&gt;</code>'
 			)
 		);
-		echo '<p>' . esc_html__( 'Example — keeps the password out of your shell history:', 'devxpert-mcp' ) . '</p>';
+		echo '<p>' . esc_html__( 'Example: keeps the password out of your shell history:', 'devxpert-mcp' ) . '</p>';
 		echo '<pre class="devxpert-mcp-connector-panel__setup-cmd"><code>IFS= read -rs -p "Paste Application Password: " APP_PW &amp;&amp; \\' . "\n";
 		echo '  printf \'%s:%s\' "$USER" "$APP_PW" | base64 &amp;&amp; \\' . "\n";
 		echo '  unset APP_PW</code></pre>';
@@ -525,12 +525,12 @@ final class N8nTab extends AbstractServerTab {
 
 		echo '<div class="devxpert-mcp-connector-panel__actions-legend notice notice-info inline"><p><strong>' . esc_html__( 'What each action button does', 'devxpert-mcp' ) . ':</strong></p><ul style="margin-left:1.5em;list-style:disc;">';
 		printf(
-			'<li><strong>%s</strong> — %s</li>',
+			'<li><strong>%s</strong> %s</li>',
 			esc_html__( 'Revoke', 'devxpert-mcp' ),
 			esc_html__( 'Marks every non-revoked n8n token issued to this admin on THIS server as revoked. Other admins are unaffected. The shared n8n OAuth client row stays intact; the admin can regenerate a fresh token from the Bearer Auth tab.', 'devxpert-mcp' )
 		);
 		printf(
-			'<li><strong>%s</strong> — %s</li>',
+			'<li><strong>%s</strong> %s</li>',
 			esc_html__( 'Delete client', 'devxpert-mcp' ),
 			esc_html__( 'Revokes this admin\'s tokens AND deletes the underlying n8n OAuth client row(s) if no other admin still has active tokens on them. If the client is shared with other admins, only this admin\'s tokens are revoked and the client survives.', 'devxpert-mcp' )
 		);
@@ -567,7 +567,7 @@ final class N8nTab extends AbstractServerTab {
 					human_time_diff( $latest_ts, $now )
 				);
 			} else {
-				$time_ago = '—';
+				$time_ago = '-';
 			}
 
 			echo '<tr>';
@@ -848,7 +848,7 @@ final class N8nTab extends AbstractServerTab {
 		$printed = true;
 		?>
 		<style id="devxpert-mcp-n8n-callout-styles">
-			/* Widen the n8n panel — the mcp-manager tab wrapper caps content
+			/* Widen the n8n panel: the mcp-manager tab wrapper caps content
 			   at 720px for non-connections panels; we want the full width to
 			   match the Claude/ChatGPT/… panels' setup-card presentation. */
 			.devxpert-mcp-ai-connectors__panel--n8n,
@@ -860,7 +860,7 @@ final class N8nTab extends AbstractServerTab {
 				max-width: none;
 			}
 
-			/* Sub-tab strip (Bearer Auth | Header Auth) — mirror of
+			/* Sub-tab strip (Bearer Auth | Header Auth); mirror of
 			   .devxpert-mcp-ai-connectors__tabs at src/scss/ai-connectors.scss:275
 			   so the n8n sub-tabs get the same 8px breathing room ABOVE (separating
 			   them from the primary tabs) and 16px BELOW (separating them from
@@ -875,16 +875,16 @@ final class N8nTab extends AbstractServerTab {
 				gap: 0;
 			}
 
-			/* Panel container — top margin so the connector card doesn't butt
+			/* Panel container, top margin so the connector card doesn't butt
 			   directly against the sub-tab strip's bottom margin (the two
-			   margins collapse otherwise, giving 16px total — this pushes
+			   margins collapse otherwise, giving 16px total, this pushes
 			   the card down a hair further to match the AI Connectors panel
 			   feel from image #12). */
 			.devxpert-mcp-n8n__panel {
 				padding-top: 4px;
 			}
 
-			/* Connector-card shell — mirror of ai-connectors.scss
+			/* Connector-card shell; mirror of ai-connectors.scss
 			   .devxpert-mcp-connector so the n8n Bearer Auth panel gets the
 			   same white card + icon-header + body layout as Claude / ChatGPT
 			   / … without depending on the AI Connectors bundle being
@@ -978,13 +978,13 @@ final class N8nTab extends AbstractServerTab {
 				margin: 0;
 			}
 			/* The nested "How to connect" setup card sits at the bottom of
-			   the connector body — no top margin so the flex-column gap owns
+			   the connector body; no top margin so the flex-column gap owns
 			   the spacing. */
 			.devxpert-mcp-connector.devxpert-mcp-connector--n8n .devxpert-mcp-connector-panel__setup {
 				margin: 0;
 			}
 
-			/* Amber callout — "Why not n8n's built-in OAuth?" */
+			/* Amber callout"Why not n8n's built-in OAuth?" */
 			.devxpert-mcp-n8n__callout--warn {
 				background: #fff8e1;
 				border-left: 4px solid #f0b429;
@@ -1019,7 +1019,7 @@ final class N8nTab extends AbstractServerTab {
 				color: #1d2327;
 			}
 
-			/* MCP URL copy row — mirror of .devxpert-mcp-connector__copy-row
+			/* MCP URL copy row; mirror of .devxpert-mcp-connector__copy-row
 			   (defined in ai-connectors.scss) so the n8n panel gets the same
 			   full-width input + button pairing without needing the AI
 			   Connectors bundle enqueued. */
@@ -1045,7 +1045,7 @@ final class N8nTab extends AbstractServerTab {
 				min-width: 80px;
 			}
 
-			/* Generate row — TTL select + Generate Token button. */
+			/* Generate row; TTL select + Generate Token button. */
 			.devxpert-mcp-n8n__generate-row {
 				display: flex;
 				gap: 12px;
@@ -1062,7 +1062,7 @@ final class N8nTab extends AbstractServerTab {
 				min-height: 32px;
 			}
 
-			/* Result target — populated by n8n-admin.js on Generate Token. */
+			/* Result target; populated by n8n-admin.js on Generate Token. */
 			.devxpert-mcp-n8n__result {
 				margin: 0 0 8px;
 			}
@@ -1096,7 +1096,7 @@ final class N8nTab extends AbstractServerTab {
 			}
 
 			/* Generate Application Password button row inside STEP 1 of the
-			   Header Auth sub-panel — matches mcp-manager's MCPClientsBlock
+			   Header Auth sub-panel; matches mcp-manager's MCPClientsBlock
 			   Step 1 layout (button + inline status span). */
 			.devxpert-mcp-n8n__generate-app-password-row {
 				display: flex;
@@ -1157,21 +1157,21 @@ final class N8nTab extends AbstractServerTab {
 				color: #50575e;
 			}
 
-			/* Header Auth STEP 1 — space out the trailing "Passwords generated
+			/* Header Auth STEP 1; space out the trailing "Passwords generated
 			   … profile page" notice from the app-password block above so
 			   they don't merge visually. AbstractServerTab::passwords_notice()
-			   emits <p class="description">…</p> — target that as an adjacent
+			   emits <p class="description">…</p> target that as an adjacent
 			   sibling of the app-password block. */
 			.devxpert-mcp-n8n__app-password-block + .description {
 				margin-top: 14px;
 			}
-			/* Same treatment when there's no app-password block yet — space
+			/* Same treatment when there's no app-password block yet; space
 			   from the description hint above. */
 			.devxpert-mcp-n8n__generate-app-password-hint + .description {
 				margin-top: 12px;
 			}
 
-			/* Top-of-panel MCP endpoint URL row — bump the label, tighten
+			/* Top-of-panel MCP endpoint URL row; bump the label, tighten
 			   the input group, add breathing room below so the Header/Bearer
 			   sub-panels' setup card doesn't feel crammed against it. */
 			.devxpert-mcp-n8n > .devxpert-mcp-n8n__field-label,

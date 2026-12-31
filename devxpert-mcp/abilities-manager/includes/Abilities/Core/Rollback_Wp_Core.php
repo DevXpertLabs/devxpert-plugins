@@ -63,7 +63,7 @@ class Rollback_Wp_Core extends Ability_Definition {
 			'name' => 'core/rollback-wp-core',
 			'args' => array(
 				'label'               => __( 'Rollback WordPress Core', 'devxpert-mcp' ),
-				'description'         => __( 'Roll back WordPress core to an earlier version offered by the WP.org Core API, by handing that offer to Core_Upgrader::upgrade() — the same class the dashboard uses. Only the latest patch of each release series is reachable, because that is all api.wordpress.org still offers: 7.0.8 and 6.8.12 yes, 6.8.1 no. Call core/check-wp-core-update for the running version, and note that this does not pin anything — WordPress will offer the newer version again at the next update check. Requires confirm: true, and refuses a target that predates support for the PHP this site runs, which would fatal on every request including wp-admin. Honours DISALLOW_FILE_MODS.', 'devxpert-mcp' ),
+				'description'         => __( 'Roll back WordPress core to an earlier version offered by the WP.org Core API, by handing that offer to Core_Upgrader::upgrade(): the same class the dashboard uses. Only the latest patch of each release series is reachable, because that is all api.wordpress.org still offers: 7.0.8 and 6.8.12 yes, 6.8.1 no. Call core/check-wp-core-update for the running version, and note that this does not pin anything: WordPress will offer the newer version again at the next update check. Requires confirm: true, and refuses a target that predates support for the PHP this site runs, which would fatal on every request including wp-admin. Honours DISALLOW_FILE_MODS.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-core',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -74,7 +74,7 @@ class Rollback_Wp_Core extends Ability_Definition {
 					'properties'           => array(
 						'version' => array(
 							'type'        => 'string',
-							'description' => __( 'Target WordPress version, strictly older than the installed one — use core/update-wp-core to move forward. Must be a version api.wordpress.org still offers, which is the latest patch of each series: "6.8.12", not "6.8.1". core/check-wp-core-update reports what is current.', 'devxpert-mcp' ),
+							'description' => __( 'Target WordPress version, strictly older than the installed one: use core/update-wp-core to move forward. Must be a version api.wordpress.org still offers, which is the latest patch of each series: "6.8.12", not "6.8.1". core/check-wp-core-update reports what is current.', 'devxpert-mcp' ),
 						),
 						'locale'  => array(
 							'type'        => 'string',
@@ -313,7 +313,7 @@ class Rollback_Wp_Core extends Ability_Definition {
 		}
 
 		$warnings[] = __( 'Core was downgraded but the database was not. WordPress does not reverse schema changes, so the stored db_version stays ahead of the installed release.', 'devxpert-mcp' );
-		$warnings[] = __( 'This does not pin anything. The next update check will offer the newer version again, and an automatic update can undo this — versions/set-core-pin with WP Downgrade is what makes it hold.', 'devxpert-mcp' );
+		$warnings[] = __( 'This does not pin anything. The next update check will offer the newer version again, and an automatic update can undo this: versions/set-core-pin with WP Downgrade is what makes it hold.', 'devxpert-mcp' );
 
 		if ( ! function_exists( 'get_core_updates' ) ) {
 			require_once ABSPATH . 'wp-admin/includes/update.php';
@@ -432,7 +432,7 @@ class Rollback_Wp_Core extends Ability_Definition {
 				'' !== $nearest
 					? sprintf(
 						/* translators: 1: requested version, 2: the offered version in the same series */
-						__( 'WordPress %1$s is not offered by api.wordpress.org. Only the latest patch of each release series is still offered, which for that series is %2$s — use that instead.', 'devxpert-mcp' ),
+						__( 'WordPress %1$s is not offered by api.wordpress.org. Only the latest patch of each release series is still offered, which for that series is %2$s: use that instead.', 'devxpert-mcp' ),
 						$version,
 						$nearest
 					)

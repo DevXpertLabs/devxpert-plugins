@@ -52,7 +52,7 @@ class Update_Object_Settings extends Base_Aioseo_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Write the global All in One SEO search-appearance settings for one post type, taxonomy or archive: the title and meta description templates, default schema and article type, and robots directives. This is the TEMPLATE layer and it applies to every object of that kind whose own fields are empty — to change one post use AIOSEO\'s own aioseo-posts/seo-data-update instead. Read the object with aioseo/get-object-settings first to discover its field ids; a field that does not belong to it rejects the whole write. Templates accept AIOSEO\'s smart tags, such as #post_title and #separator_sa.', 'devxpert-mcp' );
+		return __( 'Write the global All in One SEO search-appearance settings for one post type, taxonomy or archive: the title and meta description templates, default schema and article type, and robots directives. This is the TEMPLATE layer and it applies to every object of that kind whose own fields are empty: to change one post use AIOSEO\'s own aioseo-posts/seo-data-update instead. Read the object with aioseo/get-object-settings first to discover its field ids; a field that does not belong to it rejects the whole write. Templates accept AIOSEO\'s smart tags, such as #post_title and #separator_sa.', 'devxpert-mcp' );
 	}
 
 	/**

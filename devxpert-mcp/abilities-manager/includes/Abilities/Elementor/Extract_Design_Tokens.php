@@ -32,7 +32,7 @@ class Extract_Design_Tokens extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Extract the recurring values a page actually uses — colours, font sizes, and spacing — with a count for each, so you can see how many distinct values are in play and which are one-offs. A page using eleven greys usually means eleven decisions nobody made on purpose. Reads values set on elements; it does not read the site kit defaults they inherit from.', 'devxpert-mcp' );
+		return __( 'Extract the recurring values a page actually uses (colours, font sizes, and spacing) with a count for each, so you can see how many distinct values are in play and which are one-offs. A page using eleven greys usually means eleven decisions nobody made on purpose. Reads values set on elements; it does not read the site kit defaults they inherit from.', 'devxpert-mcp' );
 	}
 
 	/**

@@ -29,7 +29,7 @@ final class List_Orphaned_Content extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Published posts with no internal links pointing at them. Orphans are reachable only through archives and sitemaps, so search engines discount them and readers rarely find them — usually the highest-value SEO fix on an established site. Requires Yoast\'s link index; if it is empty this reports that rather than claiming everything is orphaned.',
+			'Published posts with no internal links pointing at them. Orphans are reachable only through archives and sitemaps, so search engines discount them and readers rarely find them: usually the highest-value SEO fix on an established site. Requires Yoast\'s link index; if it is empty this reports that rather than claiming everything is orphaned.',
 			'devxpert-mcp'
 		);
 	}

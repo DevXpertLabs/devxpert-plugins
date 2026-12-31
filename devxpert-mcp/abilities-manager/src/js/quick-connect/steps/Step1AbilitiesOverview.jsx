@@ -61,7 +61,7 @@ const Step1AbilitiesOverview = () => {
 						? sprintf(
 								/* translators: %d: number of abilities. */
 								__(
-									'%d actions an AI assistant can perform on this site — reading content, managing plugins, checking site health, and more.',
+									'%d actions an AI assistant can perform on this site: reading content, managing plugins, checking site health, and more.',
 									'devxpert-mcp'
 								),
 								total

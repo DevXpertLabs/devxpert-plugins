@@ -38,7 +38,7 @@ class Create_Font_Face extends Ability_Definition {
 			'name' => 'fonts/create-font-face',
 			'args' => array(
 				'label'               => __( 'Create Font Face', 'devxpert-mcp' ),
-				'description'         => __( 'Create a Font Library font face (wp_font_face CPT) under an existing font family. fontFamily and src are required. src must be one or more absolute URLs — uploaded font files are not supported through this ability.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a Font Library font face (wp_font_face CPT) under an existing font family. fontFamily and src are required. src must be one or more absolute URLs: uploaded font files are not supported through this ability.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-fonts',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

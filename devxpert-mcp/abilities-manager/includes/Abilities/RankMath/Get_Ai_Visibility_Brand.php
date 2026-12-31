@@ -36,7 +36,7 @@ class Get_Ai_Visibility_Brand extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return one AI Visibility brand\'s own record — its name, URL, competitors and monitoring configuration. Rank Math\'s own abilities cover the brand list and the analysis results; this is the single-brand configuration read, which is what you need before changing it with rank-math/update-ai-visibility-object.', 'devxpert-mcp' );
+		return __( 'Return one AI Visibility brand\'s own record: its name, URL, competitors and monitoring configuration. Rank Math\'s own abilities cover the brand list and the analysis results; this is the single-brand configuration read, which is what you need before changing it with rank-math/update-ai-visibility-object.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

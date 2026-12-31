@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-consent',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Cookie Consent', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Cookie Consent', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for the cookie consent banner: the declared cookie list, the consent categories, the banner itself and its settings.', 'devxpert-mcp' ),
 			)
 		);

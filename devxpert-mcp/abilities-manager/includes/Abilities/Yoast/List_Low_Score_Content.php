@@ -29,7 +29,7 @@ final class List_Low_Score_Content extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Published posts whose Yoast SEO score falls below a threshold, worst first — the work queue for improving a site. Posts that have never been analysed score zero and appear here, which is usually correct: unanalysed content is not passing.',
+			'Published posts whose Yoast SEO score falls below a threshold, worst first: the work queue for improving a site. Posts that have never been analysed score zero and appear here, which is usually correct: unanalysed content is not passing.',
 			'devxpert-mcp'
 		);
 	}

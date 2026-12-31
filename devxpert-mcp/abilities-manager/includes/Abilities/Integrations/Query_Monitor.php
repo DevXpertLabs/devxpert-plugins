@@ -65,7 +65,7 @@ final class Query_Monitor implements Devxpert_Toolset_Integration {
 	 */
 	public function toolset_description(): string {
 		return __(
-			'Query Monitor: profile one URL on this site and read what it actually did — its database queries with the slowest and duplicated ones, outbound HTTP calls, PHP errors, the template that rendered it, time and memory — plus the PHP/MySQL/WordPress environment, the object-cache backend and hit ratio, and turning Query Monitor\'s own output on or off. Profiling requires administrator rights and runs a single same-host loopback request. action=discover lists this group; action=info returns schemas; action=execute runs one ability.',
+			'Query Monitor: profile one URL on this site and read what it actually did (its database queries with the slowest and duplicated ones, outbound HTTP calls, PHP errors, the template that rendered it, time and memory) plus the PHP/MySQL/WordPress environment, the object-cache backend and hit ratio, and turning Query Monitor\'s own output on or off. Profiling requires administrator rights and runs a single same-host loopback request. action=discover lists this group; action=info returns schemas; action=execute runs one ability.',
 			'devxpert-mcp'
 		);
 	}

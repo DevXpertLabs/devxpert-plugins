@@ -28,7 +28,7 @@ class Get_Theme_Context extends Ability_Definition {
 			'name' => 'elementor/get-theme-context',
 			'args' => array(
 				'label'               => __( 'Get Elementor Theme Context', 'devxpert-mcp' ),
-				'description'         => __( 'Return the active theme, Elementor version, active kit, and viewport settings — foundation snapshot used by other design abilities.', 'devxpert-mcp' ),
+				'description'         => __( 'Return the active theme, Elementor version, active kit, and viewport settings: foundation snapshot used by other design abilities.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

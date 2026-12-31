@@ -32,7 +32,7 @@ final class List_Workflow_Triggers extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-workflow-triggers',
 			'args'           => array(
 				'label'               => __( 'List MailerPress workflow triggers', 'devxpert-mcp' ),
-				'description'         => __( 'Every registered workflow trigger — key, label, description, icon, category, hook. Agents call this before composing workflows to discover which triggers are available. Bare array wrapped as `{triggers: [...]}`.', 'devxpert-mcp' ),
+				'description'         => __( 'Every registered workflow trigger: key, label, description, icon, category, hook. Agents call this before composing workflows to discover which triggers are available. Bare array wrapped as `{triggers: [...]}`.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

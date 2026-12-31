@@ -27,7 +27,7 @@ final class Update_Css_Settings extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change CSS handling: minify, combine, inline, async loading and the unique-CSS toggles. Combining CSS is the single most common cause of a broken layout after enabling optimisation — purge and check the front end afterwards.',
+			'Change CSS handling: minify, combine, inline, async loading and the unique-CSS toggles. Combining CSS is the single most common cause of a broken layout after enabling optimisation: purge and check the front end afterwards.',
 			'devxpert-mcp'
 		);
 	}

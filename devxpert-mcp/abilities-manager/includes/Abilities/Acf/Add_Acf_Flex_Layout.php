@@ -31,7 +31,7 @@ final class Add_Acf_Flex_Layout extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Append one layout to a flexible-content field, or insert it at a 1-based position. The layout name must be one the field defines — call custom-fields/get-acf-field or blocks/get-acf-block-fields to see which. Rejected with a typed error on a plain repeater, which has no layouts. Requires ACF PRO.',
+			'Append one layout to a flexible-content field, or insert it at a 1-based position. The layout name must be one the field defines: call custom-fields/get-acf-field or blocks/get-acf-block-fields to see which. Rejected with a typed error on a plain repeater, which has no layouts. Requires ACF PRO.',
 			'devxpert-mcp'
 		);
 	}

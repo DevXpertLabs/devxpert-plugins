@@ -33,7 +33,7 @@ class List_Hit_Log extends Base_Redirection_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return the redirect hit log — requests that matched a redirect and were sent on. Each row has the source URL, the target it was sent to, the time, and the user agent. Use it to confirm a redirect is firing. Read-only. Logging must be enabled in Redirection\'s settings for rows to appear.', 'devxpert-mcp' );
+		return __( 'Return the redirect hit log: requests that matched a redirect and were sent on. Each row has the source URL, the target it was sent to, the time, and the user agent. Use it to confirm a redirect is firing. Read-only. Logging must be enabled in Redirection\'s settings for rows to appear.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

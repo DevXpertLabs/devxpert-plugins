@@ -192,7 +192,7 @@ final class Site_Kit_Guard {
 					'site_kit_module_not_connected',
 					sprintf(
 						/* translators: %s: Site Kit module slug */
-						__( 'The Site Kit "%s" module is active but not connected — it is missing the account or property settings its API calls need. Finish connecting it at Site Kit → Settings.', 'devxpert-mcp' ),
+						__( 'The Site Kit "%s" module is active but not connected: it is missing the account or property settings its API calls need. Finish connecting it at Site Kit → Settings.', 'devxpert-mcp' ),
 						$slug
 					)
 				);

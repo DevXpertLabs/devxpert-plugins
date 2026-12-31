@@ -59,7 +59,7 @@ class List_Unclassified_Abilities extends Ability_Definition {
 			'args' => array(
 				'label'               => __( 'List Unclassified Abilities', 'devxpert-mcp' ),
 				'description'         => __(
-					'Report abilities that no Toolset claims, and abilities an integration placed by its fallback rather than by a rule. An ability with no toolset is unreachable through every Toolset dispatcher, and that is how an integrated plugin\'s own abilities go missing: it ships Abilities API support, nothing claims its name prefix, and all of them land in Other with no runtime signal. Some rows are expected — a plugin with no Toolset of its own is deliberately left in Other — so read the "claimed_by_an_integration" flag, which marks a namespace an integration already owns and is therefore a fault rather than a default. The fallback list should be empty: a name in it is an ability a host plugin has shipped that no rule recognises. Also reports how many abilities are being shadowed by a name clash, which claiming a prefix cannot fix.',
+					'Report abilities that no Toolset claims, and abilities an integration placed by its fallback rather than by a rule. An ability with no toolset is unreachable through every Toolset dispatcher, and that is how an integrated plugin\'s own abilities go missing: it ships Abilities API support, nothing claims its name prefix, and all of them land in Other with no runtime signal. Some rows are expected (a plugin with no Toolset of its own is deliberately left in Other) so read the "claimed_by_an_integration" flag, which marks a namespace an integration already owns and is therefore a fault rather than a default. The fallback list should be empty: a name in it is an ability a host plugin has shipped that no rule recognises. Also reports how many abilities are being shadowed by a name clash, which claiming a prefix cannot fix.',
 					'devxpert-mcp'
 				),
 				'category'            => 'devxpert-recovery',
@@ -252,8 +252,8 @@ class List_Unclassified_Abilities extends Ability_Definition {
 			$parts[] = sprintf(
 				/* translators: %d: number of abilities. */
 				_n(
-					'%d ability was placed by an integration fallback, so no rule recognises it — likely a host plugin release nobody has classified.',
-					'%d abilities were placed by an integration fallback, so no rule recognises them — likely a host plugin release nobody has classified.',
+					'%d ability was placed by an integration fallback, so no rule recognises it: likely a host plugin release nobody has classified.',
+					'%d abilities were placed by an integration fallback, so no rule recognises them: likely a host plugin release nobody has classified.',
 					count( $fallback ),
 					'devxpert-mcp'
 				),

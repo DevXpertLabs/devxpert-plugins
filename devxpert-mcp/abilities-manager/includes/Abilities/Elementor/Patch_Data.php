@@ -103,7 +103,7 @@ class Patch_Data extends Ability_Definition {
 				'success'      => true,
 				'post_id'      => $post_id,
 				'replacements' => 0,
-				'message'      => __( 'No matches found — nothing changed.', 'devxpert-mcp' ),
+				'message'      => __( 'No matches found: nothing changed.', 'devxpert-mcp' ),
 			);
 		}
 

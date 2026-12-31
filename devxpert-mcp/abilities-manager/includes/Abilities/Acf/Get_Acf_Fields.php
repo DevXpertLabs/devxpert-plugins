@@ -30,7 +30,7 @@ final class Get_Acf_Fields extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Read every Advanced Custom Fields value attached to a target in one call — a post, user, term, comment or the options store. Returns a list of rows, each with the field name, key, type, label and hydrated value, so a caller can discover what fields exist before deciding what to change. Prefer this over guessing field names.',
+			'Read every Advanced Custom Fields value attached to a target in one call: a post, user, term, comment or the options store. Returns a list of rows, each with the field name, key, type, label and hydrated value, so a caller can discover what fields exist before deciding what to change. Prefer this over guessing field names.',
 			'devxpert-mcp'
 		);
 	}

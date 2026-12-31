@@ -39,7 +39,7 @@ final class Manage_Group_Membership extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-group-membership',
 			'args'           => array(
 				'label'               => __( 'Add or remove LearnDash group members', 'devxpert-mcp' ),
-				'description'         => __( 'Add learners to a group or remove them from it. Pass add and/or remove as arrays of user ids, logins or email addresses — this is incremental, so members you do not mention are left alone. Adding someone grants every course the group carries; removing them revokes that access unless they also hold the course directly. Progress is never deleted. The response reports the resulting member count and names anything that could not be resolved to a user.', 'devxpert-mcp' ),
+				'description'         => __( 'Add learners to a group or remove them from it. Pass add and/or remove as arrays of user ids, logins or email addresses: this is incremental, so members you do not mention are left alone. Adding someone grants every course the group carries; removing them revokes that access unless they also hold the course directly. Progress is never deleted. The response reports the resulting member count and names anything that could not be resolved to a user.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -57,12 +57,12 @@ final class Manage_Group_Membership extends Ability_Definition {
 						'add'      => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => array( 'string', 'integer' ) ),
-							'description' => 'Learners to add — user ids, logins or email addresses.',
+							'description' => 'Learners to add: user ids, logins or email addresses.',
 						),
 						'remove'   => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => array( 'string', 'integer' ) ),
-							'description' => 'Learners to remove — user ids, logins or email addresses.',
+							'description' => 'Learners to remove: user ids, logins or email addresses.',
 						),
 					),
 				),

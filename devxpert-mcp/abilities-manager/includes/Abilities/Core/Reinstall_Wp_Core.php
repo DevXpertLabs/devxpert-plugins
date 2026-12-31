@@ -37,7 +37,7 @@ class Reinstall_Wp_Core extends Ability_Definition {
 			'name' => 'core/reinstall-wp-core',
 			'args' => array(
 				'label'               => __( 'Reinstall WordPress Core', 'devxpert-mcp' ),
-				'description'         => __( 'Reinstall the currently installed WordPress version by re-downloading and re-applying the same release via WP core\'s Core_Upgrader with response="reinstall". Equivalent to the wp-admin "Re-install version X" action at /wp-admin/update-core.php?action=do-core-reinstall. Honours DISALLOW_FILE_MODS. Idempotent — safe to re-run.', 'devxpert-mcp' ),
+				'description'         => __( 'Reinstall the currently installed WordPress version by re-downloading and re-applying the same release via WP core\'s Core_Upgrader with response="reinstall". Equivalent to the wp-admin "Re-install version X" action at /wp-admin/update-core.php?action=do-core-reinstall. Honours DISALLOW_FILE_MODS. Idempotent: safe to re-run.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-core',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

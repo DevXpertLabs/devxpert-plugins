@@ -37,7 +37,7 @@ final class Manage_Notification extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-notification',
 			'args'           => array(
 				'label'               => __( 'Create or update a LearnDash notification email', 'devxpert-mcp' ),
-				'description'         => __( 'Create a notification email or update an existing one. Set action=create with a title, trigger and body, or action=update with a notification_id. The title is the email subject and the body is its content — LearnDash merge shortcodes such as [user_login], [course_title] and [quiz_title] work there and are stored raw. Scope it to a specific course, lesson, topic, quiz or group, or leave the scope empty to fire for all of them. delay plus delay_unit send it later rather than immediately. Status defaults to publish, because a draft notification never sends.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a notification email or update an existing one. Set action=create with a title, trigger and body, or action=update with a notification_id. The title is the email subject and the body is its content: LearnDash merge shortcodes such as [user_login], [course_title] and [quiz_title] work there and are stored raw. Scope it to a specific course, lesson, topic, quiz or group, or leave the scope empty to fire for all of them. delay plus delay_unit send it later rather than immediately. Status defaults to publish, because a draft notification never sends.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -78,7 +78,7 @@ final class Manage_Notification extends Ability_Definition {
 						'status'          => array(
 							'type'        => 'string',
 							'enum'        => array( 'publish', 'draft', 'pending', 'private' ),
-							'description' => 'Post status. Defaults to publish — a draft notification never sends.',
+							'description' => 'Post status. Defaults to publish: a draft notification never sends.',
 						),
 						'delay'           => array(
 							'type'        => 'integer',
@@ -176,14 +176,14 @@ final class Manage_Notification extends Ability_Definition {
 			if ( 'create' === $action ) {
 				if ( '' === trim( (string) ( $input['title'] ?? '' ) ) ) {
 					return LearnDash_Guard::failure(
-						__( 'A non-empty title is required — it is the email subject.', 'devxpert-mcp' ),
+						__( 'A non-empty title is required: it is the email subject.', 'devxpert-mcp' ),
 						'learndash_missing_title'
 					);
 				}
 
 				if ( '' === $trigger ) {
 					return LearnDash_Guard::failure(
-						__( 'A trigger is required to create a notification — without one it can never send. See list-notification-triggers.', 'devxpert-mcp' ),
+						__( 'A trigger is required to create a notification: without one it can never send. See list-notification-triggers.', 'devxpert-mcp' ),
 						'learndash_missing_trigger'
 					);
 				}

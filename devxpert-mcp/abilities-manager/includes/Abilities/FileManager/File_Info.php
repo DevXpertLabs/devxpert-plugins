@@ -41,7 +41,7 @@ class File_Info extends Ability_Definition {
 			'name' => 'file-manager/file-info',
 			'args' => array(
 				'label'               => __( 'Get File Info', 'devxpert-mcp' ),
-				'description'         => __( 'Return stat metadata (type, size, modification time, mode/permissions, ownership, readability, writability, symlink flag) for any path inside the WordPress installation. Path is relative to the WordPress directories: a leading wp-content/ resolves against WP_CONTENT_DIR, so it reaches the live content directory even on hosts that place it outside ABSPATH. Read-only — does not open the file. Owner/group name fields are omitted when the PHP POSIX extension is absent.', 'devxpert-mcp' ),
+				'description'         => __( 'Return stat metadata (type, size, modification time, mode/permissions, ownership, readability, writability, symlink flag) for any path inside the WordPress installation. Path is relative to the WordPress directories: a leading wp-content/ resolves against WP_CONTENT_DIR, so it reaches the live content directory even on hosts that place it outside ABSPATH. Read-only: does not open the file. Owner/group name fields are omitted when the PHP POSIX extension is absent.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-file-manager',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

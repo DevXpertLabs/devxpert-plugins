@@ -267,12 +267,12 @@ class ClientsListTable extends \WP_List_Table {
 	 */
 	public function column_user( $item ) {
 		if ( $item->user_id <= 0 ) {
-			return '&mdash;';
+			return '-';
 		}
 
 		$user = get_user_by( 'id', $item->user_id );
 
-		return $user instanceof \WP_User ? esc_html( $user->user_login ) : '&mdash;';
+		return $user instanceof \WP_User ? esc_html( $user->user_login ) : '-';
 	}
 
 	/**
@@ -509,7 +509,7 @@ class ClientsListTable extends \WP_List_Table {
 	 */
 	private static function format_datetime( string $value ): string {
 		if ( '' === $value ) {
-			return '&mdash;';
+			return '-';
 		}
 
 		$timestamp = mysql2date( 'U', $value, false );

@@ -30,7 +30,7 @@ final class Get_Sales_Summary extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'What has sold for a post: totals per ticket and an estimated revenue figure from price multiplied by quantity sold. Aggregate only — no purchaser data. The revenue figure is an estimate from current ticket prices, so it will not match the ledger if prices changed after sales were made.',
+			'What has sold for a post: totals per ticket and an estimated revenue figure from price multiplied by quantity sold. Aggregate only: no purchaser data. The revenue figure is an estimate from current ticket prices, so it will not match the ledger if prices changed after sales were made.',
 			'devxpert-mcp'
 		);
 	}

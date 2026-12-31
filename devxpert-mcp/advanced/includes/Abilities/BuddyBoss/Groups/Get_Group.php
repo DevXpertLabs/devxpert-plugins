@@ -253,7 +253,7 @@ final class Get_Group extends Ability_Definition {
 			'count'     => count( $rows ),
 			'note'      => empty( $rows )
 				? null
-				: __( 'Deleting this group will ORPHAN these child groups. BuddyBoss neither deletes them with the parent nor re-parents them — they are left with a parent_id pointing at a group that no longer exists. Move or delete them first.', 'devxpert-mcp' ),
+				: __( 'Deleting this group will ORPHAN these child groups. BuddyBoss neither deletes them with the parent nor re-parents them: they are left with a parent_id pointing at a group that no longer exists. Move or delete them first.', 'devxpert-mcp' ),
 		);
 	}
 }

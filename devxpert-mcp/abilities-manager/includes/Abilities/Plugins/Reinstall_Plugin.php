@@ -54,7 +54,7 @@ class Reinstall_Plugin extends Ability_Definition {
 					'properties'           => array(
 						'plugin' => array(
 							'type'        => 'string',
-							'description' => __( 'The plugin to reinstall — folder name, plugin file, or display name.', 'devxpert-mcp' ),
+							'description' => __( 'The plugin to reinstall: folder name, plugin file, or display name.', 'devxpert-mcp' ),
 						),
 					),
 					'required'             => array( 'plugin' ),
@@ -224,7 +224,7 @@ class Reinstall_Plugin extends Ability_Definition {
 		);
 
 		if ( ! $reactivated ) {
-			$message .= ' ' . __( 'It was active before the reinstall but could not be reactivated — activate it manually.', 'devxpert-mcp' );
+			$message .= ' ' . __( 'It was active before the reinstall but could not be reactivated: activate it manually.', 'devxpert-mcp' );
 		}
 
 		return array(

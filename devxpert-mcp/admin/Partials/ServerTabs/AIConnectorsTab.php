@@ -424,7 +424,7 @@ final class AIConnectorsTab extends AbstractServerTab {
 			$latest_iso = (string) $group['latest_created_at'];
 			$connected  = '' !== $first_iso
 				? get_date_from_gmt( $first_iso, get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) )
-				: '—';
+				: '-';
 			$latest_ts  = '' !== $latest_iso ? (int) strtotime( $latest_iso . ' UTC' ) : 0;
 			if ( $latest_ts > 0 ) {
 				$last_activity = sprintf(
@@ -652,7 +652,7 @@ final class AIConnectorsTab extends AbstractServerTab {
 						(int) $row->approved_by
 					);
 				} else {
-					printf( '<td>%s</td>', esc_html__( '—', 'devxpert-mcp' ) );
+					printf( '<td>%s</td>', esc_html__( '-', 'devxpert-mcp' ) );
 				}
 				printf( '<td>%s</td>', esc_html( (string) $row->approved_at ) );
 				printf(

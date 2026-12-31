@@ -171,7 +171,7 @@ final class Extract_Strings extends Base_Loco_Ability {
 			'message'       => $extracted['skipped_files'] > 0
 				? sprintf(
 					/* translators: 1: string count, 2: skipped file count. */
-					__( 'Template rebuilt with %1$d strings, but %2$d source file(s) were skipped for exceeding Loco\'s size limit — any string in them is missing. Raise that limit in Loco\'s settings and run this again if the count looks low.', 'devxpert-mcp' ),
+					__( 'Template rebuilt with %1$d strings, but %2$d source file(s) were skipped for exceeding Loco\'s size limit: any string in them is missing. Raise that limit in Loco\'s settings and run this again if the count looks low.', 'devxpert-mcp' ),
 					(int) $extracted['string_count'],
 					(int) $extracted['skipped_files']
 				)

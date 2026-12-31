@@ -120,7 +120,7 @@ class Update_Cpt_Item extends Ability_Definition {
 			),
 			array(
 				'slug'   => 'blocks/outline-post-blocks',
-				'reason' => __( 'For narrow edits, outline first to locate the target block cheaply — the outline is kilobytes even when the item body is hundreds.', 'devxpert-mcp' ),
+				'reason' => __( 'For narrow edits, outline first to locate the target block cheaply: the outline is kilobytes even when the item body is hundreds.', 'devxpert-mcp' ),
 				'saves'  => __( '~29K tokens vs full item rewrite on a 97 KB body', 'devxpert-mcp' ),
 			),
 			array(

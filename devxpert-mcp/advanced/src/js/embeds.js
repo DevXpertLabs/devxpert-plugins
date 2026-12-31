@@ -43,7 +43,7 @@ const el = createElement;
 	if ( ! bootstrap.serverId ) {
 		mount.innerHTML =
 			'<p><em>' +
-			__( 'Missing server context — cannot mount Embeds tab.', 'devxpert-mcp' ) +
+			__( 'Missing server context: cannot mount Embeds tab.', 'devxpert-mcp' ) +
 			'</em></p>';
 		return;
 	}
@@ -144,7 +144,7 @@ const el = createElement;
 						const message =
 							err && err.message
 								? err.message
-								: __( 'Save failed — see browser console.', 'devxpert-mcp' );
+								: __( 'Save failed: see browser console.', 'devxpert-mcp' );
 						setNotice( {
 							status: 'error',
 							message,

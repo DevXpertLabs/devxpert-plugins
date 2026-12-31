@@ -32,7 +32,7 @@ final class List_Failed_Workflow_Jobs extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/list-failed-workflow-jobs',
 			'args'           => array(
 				'label'               => __( 'List failed MailerPress workflow jobs', 'devxpert-mcp' ),
-				'description'         => __( 'Global list of failed workflow jobs across every workflow, capped at 500 rows by MailerPress (no pagination). Use `interval` (days) to narrow the window. The endpoint does not accept a per-workflow filter — callers that need one must post-filter the `failed_jobs[]` array on `automation_id` client-side.', 'devxpert-mcp' ),
+				'description'         => __( 'Global list of failed workflow jobs across every workflow, capped at 500 rows by MailerPress (no pagination). Use `interval` (days) to narrow the window. The endpoint does not accept a per-workflow filter: callers that need one must post-filter the `failed_jobs[]` array on `automation_id` client-side.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

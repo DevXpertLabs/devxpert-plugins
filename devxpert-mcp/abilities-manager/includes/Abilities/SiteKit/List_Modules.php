@@ -29,7 +29,7 @@ class List_Modules extends Base_Site_Kit_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'List every module Site Kit knows about — Search Console, Analytics 4, PageSpeed Insights, AdSense, Tag Manager, Ads, Sign in with Google, Reader Revenue Manager — with whether each is active, connected, shareable, force-active and which WordPress user owns it. Active means switched on; connected means it also has the account and property settings its API calls need, which is the distinction that explains why a module can be on and still return nothing. Use this to find the right module slug before calling site-kit/get-module-settings, site-kit/set-module-state or site-kit/get-module-data.', 'devxpert-mcp' );
+		return __( 'List every module Site Kit knows about (Search Console, Analytics 4, PageSpeed Insights, AdSense, Tag Manager, Ads, Sign in with Google, Reader Revenue Manager) with whether each is active, connected, shareable, force-active and which WordPress user owns it. Active means switched on; connected means it also has the account and property settings its API calls need, which is the distinction that explains why a module can be on and still return nothing. Use this to find the right module slug before calling site-kit/get-module-settings, site-kit/set-module-state or site-kit/get-module-data.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

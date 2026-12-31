@@ -57,7 +57,7 @@ function jsonParseOrNull(str) {
 
 function formatDate(iso) {
 	if (!iso) {
-		return '—';
+		return '-';
 	}
 	try {
 		return new Date(iso).toLocaleString();
@@ -742,7 +742,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 								'devxpert-mcp'
 							)}
 					</strong>
-					{' — '}
+					{' - '}
 					{__(
 						'read-only. You can override site permission, MCP exposure, annotations, and access control.',
 						'devxpert-mcp'
@@ -1076,7 +1076,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 																	'devxpert-mcp'
 																)}
 															</strong>
-															{' — '}
+															{' - '}
 															{__(
 																'registered on every page load',
 																'devxpert-mcp'
@@ -1090,7 +1090,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 																	'devxpert-mcp'
 																)}
 															</strong>
-															{' — '}
+															{' - '}
 															{__(
 																'saved but not registered',
 																'devxpert-mcp'
@@ -1552,13 +1552,13 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 										? sprintf(
 												/* translators: %s is a WordPress capability such as manage_options. */
 												__(
-													'With no rule set, this ability requires the %s capability — it is not unrestricted. A rule below replaces that requirement rather than adding to it.',
+													'With no rule set, this ability requires the %s capability: it is not unrestricted. A rule below replaces that requirement rather than adding to it.',
 													'devxpert-mcp'
 												),
 												abilitiesConfig.default_ability_capability
 										  )
 										: __(
-												'With no rule set, this ability requires the site default capability — it is not unrestricted.',
+												'With no rule set, this ability requires the site default capability: it is not unrestricted.',
 												'devxpert-mcp'
 										  )}
 								</p>
@@ -1568,7 +1568,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 								!abilitiesConfig.access_control_available && (
 									<p className="notice notice-warning inline-notice">
 										{__(
-											'User Access is inactive — the wpb-access-control library is not loaded.',
+											'User Access is inactive: the wpb-access-control library is not loaded.',
 											'devxpert-mcp'
 										)}
 									</p>
@@ -2234,7 +2234,7 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 												}}
 											>
 												{__(
-													'No overrides set — all values inherited from plugin.',
+													'No overrides set: all values inherited from plugin.',
 													'devxpert-mcp'
 												)}
 											</p>
@@ -2353,11 +2353,11 @@ export default function AbilityForm({ mode, slug, initialAbility }) {
 							<span className="udot" />
 							{isNonDb
 								? __(
-										'Changes affect this site only — the plugin definition is not modified.',
+										'Changes affect this site only: the plugin definition is not modified.',
 										'devxpert-mcp'
 									)
 								: __(
-										'Unsaved changes — leaving this page will discard them.',
+										'Unsaved changes: leaving this page will discard them.',
 										'devxpert-mcp'
 									)}
 						</>

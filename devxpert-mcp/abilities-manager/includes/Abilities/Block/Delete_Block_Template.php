@@ -154,7 +154,7 @@ class Delete_Block_Template extends Ability_Definition {
 		if ( 'theme' === ( $selected['source'] ?? '' ) && 'parent' === ( $selected['theme_type'] ?? '' ) ) {
 			return array(
 				'success'   => false,
-				'message'   => __( 'Refusing to delete a parent-theme file. Parent files are the upstream fallback — delete the child-theme override or DB record instead.', 'devxpert-mcp' ),
+				'message'   => __( 'Refusing to delete a parent-theme file. Parent files are the upstream fallback: delete the child-theme override or DB record instead.', 'devxpert-mcp' ),
 				'locations' => $locations,
 			);
 		}
@@ -177,7 +177,7 @@ class Delete_Block_Template extends Ability_Definition {
 				$path = (string) ( $selected['path'] ?? '' );
 				if ( 'plugin' === ( $selected['source'] ?? '' ) && false === ( $selected['plugin_active'] ?? true ) ) {
 					/* translators: %s: plugin slug */
-					$warnings[] = sprintf( __( 'Plugin "%s" is inactive — deleted the file directly anyway.', 'devxpert-mcp' ), $selected['plugin'] ?? '' );
+					$warnings[] = sprintf( __( 'Plugin "%s" is inactive: deleted the file directly anyway.', 'devxpert-mcp' ), $selected['plugin'] ?? '' );
 				}
 				$result = Template_File::delete_file( $path );
 				if ( is_wp_error( $result ) ) {

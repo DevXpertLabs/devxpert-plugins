@@ -253,7 +253,7 @@ abstract class Base_Asset_Rollback extends Base_Version_Ability {
 				'changed'          => false,
 				'message'          => sprintf(
 					/* translators: 1: asset name, 2: version, 3: ability name */
-					__( '"%1$s" is already on version %2$s — nothing was changed. To re-apply that version\'s files and repair modified ones, use %3$s.', 'devxpert-mcp' ),
+					__( '"%1$s" is already on version %2$s: nothing was changed. To re-apply that version\'s files and repair modified ones, use %3$s.', 'devxpert-mcp' ),
 					(string) $asset['name'],
 					$installed,
 					'theme' === $type ? 'themes/reinstall-theme' : 'plugins/reinstall-plugin'
@@ -366,7 +366,7 @@ abstract class Base_Asset_Rollback extends Base_Version_Ability {
 		$warnings = array();
 
 		if ( 'older' === $relation ) {
-			$warnings[] = __( 'This is a downgrade. WordPress will offer the newer version again on the next update check, and any automatic updates setting will take it back — pin it or disable updates for this asset if the older version must stick.', 'devxpert-mcp' );
+			$warnings[] = __( 'This is a downgrade. WordPress will offer the newer version again on the next update check, and any automatic updates setting will take it back: pin it or disable updates for this asset if the older version must stick.', 'devxpert-mcp' );
 		}
 
 		if ( 'unknown' === $relation ) {

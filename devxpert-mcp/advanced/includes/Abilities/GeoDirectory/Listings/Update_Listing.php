@@ -56,7 +56,7 @@ final class Update_Listing extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/update-listing',
 			'args'           => array(
 				'label'               => __( 'Update a GeoDirectory listing', 'devxpert-mcp' ),
-				'description'         => __( 'Update an existing listing. Only the keys you supply are changed; omitted fields are left as-is. Pass site-defined custom fields in the `fields` object keyed by each field\'s `name` (htmlvar_name) — call geodirectory/list-listing-fields to see them. Note that images are write-as-string, read-as-object, so you cannot feed a get-listing response straight back in.', 'devxpert-mcp' ),
+				'description'         => __( 'Update an existing listing. Only the keys you supply are changed; omitted fields are left as-is. Pass site-defined custom fields in the `fields` object keyed by each field\'s `name` (htmlvar_name): call geodirectory/list-listing-fields to see them. Note that images are write-as-string, read-as-object, so you cannot feed a get-listing response straight back in.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -103,7 +103,7 @@ final class Update_Listing extends Ability_Definition {
 						),
 						'street'        => array(
 							'type'        => 'string',
-							'description' => 'Street address. There is no `address` parameter — the address field is exploded into parts.',
+							'description' => 'Street address. There is no `address` parameter: the address field is exploded into parts.',
 						),
 						'city'          => array(
 							'type'        => 'string',
@@ -251,7 +251,7 @@ final class Update_Listing extends Ability_Definition {
 			if ( empty( $params ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Nothing to update — supply at least one field to change.', 'devxpert-mcp' ),
+					'message'    => __( 'Nothing to update: supply at least one field to change.', 'devxpert-mcp' ),
 					'error_code' => 'geodirectory_empty_payload',
 				);
 			}

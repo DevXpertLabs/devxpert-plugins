@@ -34,7 +34,7 @@ final class List_Notification_Triggers extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/list-notification-triggers',
 			'args'           => array(
 				'label'               => __( 'List the LearnDash notification triggers', 'devxpert-mcp' ),
-				'description'         => __( 'List the events a notification email can be sent on — course enrolment and completion, lesson and topic completion, quiz pass or fail, group enrolment, assignment upload and approval, essay grading, course expiry, and learner inactivity. Use one of these keys as the trigger when creating a notification with manage-notification.', 'devxpert-mcp' ),
+				'description'         => __( 'List the events a notification email can be sent on: course enrolment and completion, lesson and topic completion, quiz pass or fail, group enrolment, assignment upload and approval, essay grading, course expiry, and learner inactivity. Use one of these keys as the trigger when creating a notification with manage-notification.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

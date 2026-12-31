@@ -57,7 +57,7 @@ const Step2EditAbility = () => {
 
 			<p className="qs__step-subtitle">
 				{__(
-					'Rename an ability, rewrite its description, or restrict who can run it — without touching code.',
+					'Rename an ability, rewrite its description, or restrict who can run it: without touching code.',
 					'devxpert-mcp'
 				)}
 			</p>

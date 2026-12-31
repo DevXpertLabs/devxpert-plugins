@@ -41,7 +41,7 @@ class Deactivate_Widget extends Ability_Definition {
 					'properties'           => array(
 						'widget_id' => array(
 							'type'        => 'string',
-							'description' => __( 'The widget instance id, e.g. "text-3" — a type followed by its instance number.', 'devxpert-mcp' ),
+							'description' => __( 'The widget instance id, e.g. "text-3": a type followed by its instance number.', 'devxpert-mcp' ),
 						),
 					),
 					'required'             => array( 'widget_id' ),

@@ -29,7 +29,7 @@ final class Get_Optimization_Status extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'What the optimisation pipeline has actually produced, as opposed to what is configured: whether minify, combine and defer are on for CSS and JS, and whether generated assets exist on disk. Use this to tell configured from working — settings can be on while nothing has been generated yet.',
+			'What the optimisation pipeline has actually produced, as opposed to what is configured: whether minify, combine and defer are on for CSS and JS, and whether generated assets exist on disk. Use this to tell configured from working: settings can be on while nothing has been generated yet.',
 			'devxpert-mcp'
 		);
 	}
@@ -79,7 +79,7 @@ final class Get_Optimization_Status extends Base_LiteSpeed_Ability {
 			'generated' => $generated,
 			'message'   => $generated
 				? __( 'Optimisation is configured and generated assets exist.', 'devxpert-mcp' )
-				: __( 'No generated assets on disk yet — they are built on the first visit to each page.', 'devxpert-mcp' ),
+				: __( 'No generated assets on disk yet: they are built on the first visit to each page.', 'devxpert-mcp' ),
 		);
 	}
 }

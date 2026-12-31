@@ -118,7 +118,7 @@ class Delete_Zip_Backup extends Ability_Definition {
 				'success'      => true,
 				'deleted_path' => $rel,
 				'existed'      => false,
-				'message'      => __( 'File was already absent — nothing to delete.', 'devxpert-mcp' ),
+				'message'      => __( 'File was already absent: nothing to delete.', 'devxpert-mcp' ),
 			);
 		}
 

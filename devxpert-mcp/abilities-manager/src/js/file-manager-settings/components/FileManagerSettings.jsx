@@ -117,7 +117,7 @@ const FileManagerSettings = ( { restNamespace, restBase } ) => {
 		<div className="devxpert-file-manager-settings">
 			<div className="devxpert-fm-intro">
 				<p>{ __(
-					'Control which folders the AI can write to, which folders it can read, which secrets get scrubbed from every read response, and — coming soon — extra content filters and a pre-write backup + audit log.',
+					'Control which folders the AI can write to, which folders it can read, which secrets get scrubbed from every read response, and (coming soon) extra content filters and a pre-write backup + audit log.',
 					'devxpert-mcp'
 				) }</p>
 			</div>

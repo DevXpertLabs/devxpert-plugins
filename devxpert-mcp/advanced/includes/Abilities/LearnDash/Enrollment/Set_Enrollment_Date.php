@@ -39,7 +39,7 @@ final class Set_Enrollment_Date extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/set-enrollment-date',
 			'args'           => array(
 				'label'               => __( 'Change when a learner\'s LearnDash enrolment started', 'devxpert-mcp' ),
-				'description'         => __( 'Set the date a learner\'s access to a course began. Accepts either a Unix timestamp or a UTC date string like 2026-01-31 or 2026-01-31 09:00:00. This is not cosmetic: LearnDash computes drip-feed lesson release and access expiry from this date, so backdating can release lessons early and can expire access immediately. The response reports the recomputed expiry and whether access is now expired. The learner must already be enrolled — use enroll-user first.', 'devxpert-mcp' ),
+				'description'         => __( 'Set the date a learner\'s access to a course began. Accepts either a Unix timestamp or a UTC date string like 2026-01-31 or 2026-01-31 09:00:00. This is not cosmetic: LearnDash computes drip-feed lesson release and access expiry from this date, so backdating can release lessons early and can expire access immediately. The response reports the recomputed expiry and whether access is now expired. The learner must already be enrolled: use enroll-user first.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -51,7 +51,7 @@ final class Set_Enrollment_Date extends Ability_Definition {
 					'properties' => array(
 						'user'        => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'product_id'  => array(
 							'type'        => 'integer',

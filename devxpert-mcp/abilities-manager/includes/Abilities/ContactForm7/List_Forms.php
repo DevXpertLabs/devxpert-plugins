@@ -28,7 +28,7 @@ class List_Forms extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'List every Contact Form 7 form with its id, title, shortcode, field count and number of configuration errors. Start here: the shortcode is what embeds a form on a page, and a non-zero error count means Contact Form 7 itself considers the form misconfigured — run contact-form-7/validate-form-config on it for the detail.', 'devxpert-mcp' );
+		return __( 'List every Contact Form 7 form with its id, title, shortcode, field count and number of configuration errors. Start here: the shortcode is what embeds a form on a page, and a non-zero error count means Contact Form 7 itself considers the form misconfigured; run contact-form-7/validate-form-config on it for the detail.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

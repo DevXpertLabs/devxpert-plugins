@@ -52,7 +52,7 @@ class List_Asset_Versions extends Base_Version_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'List every version WordPress.org published for an installed plugin or theme, newest first, with the installed version marked and each entry labelled older, same or newer than it. Paginated — akismet alone publishes 94 releases. The "trunk" entry WordPress.org includes is excluded because it is not a release. An asset the directory does not publish returns not_on_wordpress_org, and any version this site holds a local archive of is listed separately. Works whether or not WP Rollback is installed; read-only.', 'devxpert-mcp' );
+		return __( 'List every version WordPress.org published for an installed plugin or theme, newest first, with the installed version marked and each entry labelled older, same or newer than it. Paginated: akismet alone publishes 94 releases. The "trunk" entry WordPress.org includes is excluded because it is not a release. An asset the directory does not publish returns not_on_wordpress_org, and any version this site holds a local archive of is listed separately. Works whether or not WP Rollback is installed; read-only.', 'devxpert-mcp' );
 	}
 
 	/**

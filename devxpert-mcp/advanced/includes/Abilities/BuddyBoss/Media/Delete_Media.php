@@ -41,7 +41,7 @@ final class Delete_Media extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-media',
 			'args'           => array(
 				'label'               => __( 'Permanently delete photos, documents or videos', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes media items and their underlying files — there is no trash. confirm_count must exactly equal the number of ids you pass, which is how a mistyped or over-broad list gets caught before it runs. Deleting media that appeared in an activity post also removes it from that post, leaving a gap where the image was. To hide media instead, use manage-media to set privacy to onlyme.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE AND PERMANENT. Deletes media items and their underlying files: there is no trash. confirm_count must exactly equal the number of ids you pass, which is how a mistyped or over-broad list gets caught before it runs. Deleting media that appeared in an activity post also removes it from that post, leaving a gap where the image was. To hide media instead, use manage-media to set privacy to onlyme.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -132,7 +132,7 @@ final class Delete_Media extends Ability_Definition {
 				return BuddyBoss_Guard::failure(
 					sprintf(
 						/* translators: 1: what was submitted, 2: number of distinct ids */
-						__( 'confirm_count was %1$s but %2$d distinct media id(s) were supplied. Nothing was deleted. If you passed the same id more than once, the duplicates were collapsed — %2$d is the number of items that would actually be destroyed.', 'devxpert-mcp' ),
+						__( 'confirm_count was %1$s but %2$d distinct media id(s) were supplied. Nothing was deleted. If you passed the same id more than once, the duplicates were collapsed: %2$d is the number of items that would actually be destroyed.', 'devxpert-mcp' ),
 						$submitted_text,
 						count( $ids )
 					),
@@ -170,7 +170,7 @@ final class Delete_Media extends Ability_Definition {
 					// failure, because a retry would then delete twice as much.
 					'note'          => empty( $failed )
 						? __( 'All items were deleted, along with their files. This cannot be undone.', 'devxpert-mcp' )
-						: __( 'Some items were deleted and some were not. Only the ids under `failed` still exist — do not re-run with the original list.', 'devxpert-mcp' ),
+						: __( 'Some items were deleted and some were not. Only the ids under `failed` still exist: do not re-run with the original list.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

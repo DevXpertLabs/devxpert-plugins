@@ -44,7 +44,7 @@ final class Delete_Question extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-question',
 			'args'           => array(
 				'label'               => __( 'Delete a LearnDash quiz question (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete a question and its linked ProQuiz record. DESTRUCTIVE and irreversible — there is no trash step, because a trashed question stays in the quiz\'s question map and leaves the quiz pointing at something that is no longer there. Requires confirm_title to exactly match the question\'s current title. Recorded learner attempts that referenced this question are not removed. Goes through LearnDash\'s REST controller so both halves of the record are cleaned up, and therefore requires the LearnDash REST API to be enabled.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a question and its linked ProQuiz record. DESTRUCTIVE and irreversible: there is no trash step, because a trashed question stays in the quiz\'s question map and leaves the quiz pointing at something that is no longer there. Requires confirm_title to exactly match the question\'s current title. Recorded learner attempts that referenced this question are not removed. Goes through LearnDash\'s REST controller so both halves of the record are cleaned up, and therefore requires the LearnDash REST API to be enabled.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

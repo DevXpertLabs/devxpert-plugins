@@ -31,7 +31,7 @@ final class Update_Archive_Seo extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'The special archives that belong to no single content type: the author archive, the date archive and the site-wide search and 404 pages. Each can be given a title and description template, disabled outright, or left reachable but noindexed — and disabling is not the same as noindexing, since a disabled archive redirects away entirely.',
+			'The special archives that belong to no single content type: the author archive, the date archive and the site-wide search and 404 pages. Each can be given a title and description template, disabled outright, or left reachable but noindexed: and disabling is not the same as noindexing, since a disabled archive redirects away entirely.',
 			'devxpert-mcp'
 		);
 	}

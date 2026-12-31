@@ -32,7 +32,7 @@ final class Get_Workflow_Ab_Test_Results extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-workflow-ab-test-results',
 			'args'           => array(
 				'label'               => __( 'Get MailerPress workflow A/B test results', 'devxpert-mcp' ),
-				'description'         => __( 'A/B test results for one workflow — metrics (open_rate, click_rate, conversion_rate) per version, winner declared, winning_criteria. `automationId` is the workflow\'s automation_id (not the workflow row id). MailerPress returns a bare array; ability wraps as `{ab_tests: [...]}`.', 'devxpert-mcp' ),
+				'description'         => __( 'A/B test results for one workflow: metrics (open_rate, click_rate, conversion_rate) per version, winner declared, winning_criteria. `automationId` is the workflow\'s automation_id (not the workflow row id). MailerPress returns a bare array; ability wraps as `{ab_tests: [...]}`.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

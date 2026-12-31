@@ -48,7 +48,7 @@ final class Delete_Location extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/delete-location',
 			'args'           => array(
 				'label'               => __( 'Delete a GeoDirectory location (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete a location (city) row, its SEO settings, and its neighbourhoods. Requires the Location Manager add-on and confirm_name matching the location\'s city name. Listings in that location are NOT deleted, but they are orphaned — they keep their city text while the location archive disappears, so they stop showing in location-filtered searches. Deleting the default location additionally requires confirm_default_removal.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a location (city) row, its SEO settings, and its neighbourhoods. Requires the Location Manager add-on and confirm_name matching the location\'s city name. Listings in that location are NOT deleted, but they are orphaned: they keep their city text while the location archive disappears, so they stop showing in location-filtered searches. Deleting the default location additionally requires confirm_default_removal.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -128,7 +128,7 @@ final class Delete_Location extends Ability_Definition {
 					'success'    => false,
 					'message'    => sprintf(
 						/* translators: %d: location id */
-						__( 'Guardrail lookup failed — no location with id %d exists. Delete aborted.', 'devxpert-mcp' ),
+						__( 'Guardrail lookup failed: no location with id %d exists. Delete aborted.', 'devxpert-mcp' ),
 						$location_id
 					),
 					'error_code' => 'geodirectory_delete_guardrail_lookup_failed',
@@ -188,7 +188,7 @@ final class Delete_Location extends Ability_Definition {
 				if ( $orphaned > 0 ) {
 					$data['warning'] = sprintf(
 						/* translators: 1: number of listings, 2: city name */
-						__( '%1$d listing(s) still record %2$s as their city. They were not deleted, but their location archive no longer exists — reassign them with geodirectory/update-listing.', 'devxpert-mcp' ),
+						__( '%1$d listing(s) still record %2$s as their city. They were not deleted, but their location archive no longer exists: reassign them with geodirectory/update-listing.', 'devxpert-mcp' ),
 						$orphaned,
 						$actual_city
 					);

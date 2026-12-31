@@ -55,7 +55,7 @@ class Update_Settings_Panel extends Base_Aioseo_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Write fields in one All in One SEO settings panel — breadcrumbs, webmaster verification codes, RSS content, search appearance, sitemaps, social profiles and cards, SEO alerts and the advanced toggles. AIOSEO offers no settings writer of its own, so this is the only way to change them without the admin screens. Read the panel with aioseo/get-settings-panel first to discover its field ids: a field that does not belong to the panel rejects the whole write rather than applying part of it. Values go through AIOSEO\'s own sanitizer, which also regenerates the sitemap and flushes rewrite rules when the settings you changed require it, and the response reports each field read back after the save — so a value AIOSEO reduced or rejected is visible rather than assumed.', 'devxpert-mcp' );
+		return __( 'Write fields in one All in One SEO settings panel: breadcrumbs, webmaster verification codes, RSS content, search appearance, sitemaps, social profiles and cards, SEO alerts and the advanced toggles. AIOSEO offers no settings writer of its own, so this is the only way to change them without the admin screens. Read the panel with aioseo/get-settings-panel first to discover its field ids: a field that does not belong to the panel rejects the whole write rather than applying part of it. Values go through AIOSEO\'s own sanitizer, which also regenerates the sitemap and flushes rewrite rules when the settings you changed require it, and the response reports each field read back after the save: so a value AIOSEO reduced or rejected is visible rather than assumed.', 'devxpert-mcp' );
 	}
 
 	/**

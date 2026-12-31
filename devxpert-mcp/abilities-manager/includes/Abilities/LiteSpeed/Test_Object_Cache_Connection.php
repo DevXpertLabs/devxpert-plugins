@@ -29,7 +29,7 @@ final class Test_Object_Cache_Connection extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Open a connection to the configured object-cache backend and report whether it succeeded. Read-only, and the call to make immediately after changing the backend settings — LiteSpeed does not warn when it cannot connect, it just stops using the cache.',
+			'Open a connection to the configured object-cache backend and report whether it succeeded. Read-only, and the call to make immediately after changing the backend settings: LiteSpeed does not warn when it cannot connect, it just stops using the cache.',
 			'devxpert-mcp'
 		);
 	}
@@ -71,7 +71,7 @@ final class Test_Object_Cache_Connection extends Base_LiteSpeed_Ability {
 			'connected' => $connected,
 			'message'   => $connected
 				? __( 'Connected to the object cache backend.', 'devxpert-mcp' )
-				: __( 'Could not connect. Check the host, port and credentials — the site is running without an object cache.', 'devxpert-mcp' ),
+				: __( 'Could not connect. Check the host, port and credentials: the site is running without an object cache.', 'devxpert-mcp' ),
 		);
 	}
 }

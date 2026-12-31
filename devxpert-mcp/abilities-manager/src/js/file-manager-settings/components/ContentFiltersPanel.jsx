@@ -57,7 +57,7 @@ const ContentFiltersPanel = ( { data, onSave } ) => {
 			case 'invalid_format':
 				return __( 'must be lowercase a–z 0–9, up to 16 chars, no dots or spaces', 'devxpert-mcp' );
 			case 'path_segment_not_allowed':
-				return __( 'basenames only — no `/` or `\\` allowed', 'devxpert-mcp' );
+				return __( 'basenames only: no `/` or `\\` allowed', 'devxpert-mcp' );
 			case 'control_char':
 				return __( 'contains a NUL or control character', 'devxpert-mcp' );
 			case 'duplicate':
@@ -180,21 +180,21 @@ const ContentFiltersPanel = ( { data, onSave } ) => {
 						<input type="checkbox" checked={ sanitizeName } onChange={ ( ev ) => setSanitizeName( ev.target.checked ) } />{ ' ' }
 						<strong>{ __( 'Sanitize filename check', 'devxpert-mcp' ) }</strong>
 					</label>
-					<p className="description">{ __( 'Refuse writes when WordPress\'s sanitize_file_name() would rename the target — a proxy for suspicious characters.', 'devxpert-mcp' ) }</p>
+					<p className="description">{ __( 'Refuse writes when WordPress\'s sanitize_file_name() would rename the target: a proxy for suspicious characters.', 'devxpert-mcp' ) }</p>
 				</li>
 				<li>
 					<label>
 						<input type="checkbox" checked={ strictName } onChange={ ( ev ) => setStrictName( ev.target.checked ) } />{ ' ' }
 						<strong>{ __( 'Strict filename filter (webshell markers)', 'devxpert-mcp' ) }</strong>
 					</label>
-					<p className="description">{ __( 'Refuse writes whose basename contains any of c99, r57, wso, b374k, weevely, shell, alfa, bypass, backdoor. May produce false positives — off by default.', 'devxpert-mcp' ) }</p>
+					<p className="description">{ __( 'Refuse writes whose basename contains any of c99, r57, wso, b374k, weevely, shell, alfa, bypass, backdoor. May produce false positives: off by default.', 'devxpert-mcp' ) }</p>
 				</li>
 				<li>
 					<label>
 						<input type="checkbox" checked={ mimeCheck } onChange={ ( ev ) => setMimeCheck( ev.target.checked ) } />{ ' ' }
 						<strong>{ __( 'MIME type check', 'devxpert-mcp' ) }</strong>
 					</label>
-					<p className="description">{ __( 'Validate write extensions against wp_check_filetype() / get_allowed_mime_types(). Blocks unusual formats — off by default.', 'devxpert-mcp' ) }</p>
+					<p className="description">{ __( 'Validate write extensions against wp_check_filetype() / get_allowed_mime_types(). Blocks unusual formats: off by default.', 'devxpert-mcp' ) }</p>
 				</li>
 			</ul>
 
@@ -250,7 +250,7 @@ const ContentFiltersPanel = ( { data, onSave } ) => {
 						{ skipped.map( ( s, i ) => (
 							<li key={ i }>
 								<code>{ s.value }</code>
-								{ ' — ' }
+								{ ' - ' }
 								<em>{ fieldLabel( s.field ) }</em>
 								{ ': ' }
 								{ reasonLabel( s.reason ) }

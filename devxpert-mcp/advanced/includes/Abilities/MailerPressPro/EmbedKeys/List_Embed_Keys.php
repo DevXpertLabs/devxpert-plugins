@@ -31,7 +31,7 @@ final class List_Embed_Keys extends Ability_Definition {
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-embed-keys',
 			'args'           => array(
 				'label'               => __( 'List MailerPress Pro embed API keys', 'devxpert-mcp' ),
-				'description'         => __( 'Return every embed-form API key with metadata (name, allowed_domain, status, rate limits). The raw key value is only returned at creation time — never here.', 'devxpert-mcp' ),
+				'description'         => __( 'Return every embed-form API key with metadata (name, allowed_domain, status, rate limits). The raw key value is only returned at creation time: never here.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

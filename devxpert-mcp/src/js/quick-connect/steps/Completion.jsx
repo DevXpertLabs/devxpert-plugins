@@ -42,7 +42,7 @@ const Completion = () => {
 	const summaryRows = [
 		{
 			label: __( 'Server', 'devxpert-mcp' ),
-			value: server ? server.name : '—',
+			value: server ? server.name : '-',
 		},
 		{
 			label: __( 'Access', 'devxpert-mcp' ),
@@ -67,7 +67,7 @@ const Completion = () => {
 		},
 		{
 			label: __( 'Connected via', 'devxpert-mcp' ),
-			value: METHOD_LABELS[ state.wizardState.method ] || '—',
+			value: METHOD_LABELS[ state.wizardState.method ] || '-',
 		},
 	];
 

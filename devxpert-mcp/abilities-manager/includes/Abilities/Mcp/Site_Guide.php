@@ -84,7 +84,7 @@ final class Site_Guide extends Guide {
 
 		$route = sprintf(
 			/* translators: 1: the site toolset's ability name, 2: the area slug. */
-			__( 'Call %1$s with action=discover and area=%2$s. It is not in your tool list as a tool of its own — on this server everything travels through %1$s.', 'devxpert-mcp' ),
+			__( 'Call %1$s with action=discover and area=%2$s. It is not in your tool list as a tool of its own: on this server everything travels through %1$s.', 'devxpert-mcp' ),
 			Site_Toolset::SLUG,
 			$group
 		);
@@ -129,6 +129,6 @@ final class Site_Guide extends Guide {
 	 * @return string
 	 */
 	protected function description(): string {
-		return __( 'Read this first if you need anything the other tools on this server do not cover. This site also exposes the rest of WordPress through one tool — posts and media, themes, settings, users, the database, files, cron, updates, and every other plugin installed here. This guide lists what is available with a count per area, explains the three actions that reach it, gives the real limits, and names the error codes worth recognising. Takes no input and changes nothing.', 'devxpert-mcp' );
+		return __( 'Read this first if you need anything the other tools on this server do not cover. This site also exposes the rest of WordPress through one tool: posts and media, themes, settings, users, the database, files, cron, updates, and every other plugin installed here. This guide lists what is available with a count per area, explains the three actions that reach it, gives the real limits, and names the error codes worth recognising. Takes no input and changes nothing.', 'devxpert-mcp' );
 	}
 }

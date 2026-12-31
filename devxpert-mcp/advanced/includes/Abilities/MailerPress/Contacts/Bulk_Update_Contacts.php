@@ -47,7 +47,7 @@ final class Bulk_Update_Contacts extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/bulk-update-contacts',
 			'args'           => array(
 				'label'               => __( 'Bulk update MailerPress contacts (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Apply the same status / tag / list mutation to multiple MailerPress contacts in one call. DESTRUCTIVE — always requires an explicit confirm_count matching the ids array length. Capped at 500 contacts per invocation; paginate larger operations from the caller side.', 'devxpert-mcp' ),
+				'description'         => __( 'Apply the same status / tag / list mutation to multiple MailerPress contacts in one call. DESTRUCTIVE: always requires an explicit confirm_count matching the ids array length. Capped at 500 contacts per invocation; paginate larger operations from the caller side.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -69,7 +69,7 @@ final class Bulk_Update_Contacts extends Ability_Definition {
 						'confirm_count' => array(
 							'type'        => 'integer',
 							'minimum'     => 1,
-							'description' => 'MUST equal count(ids). Guardrail against accidental mass mutation — the caller acknowledges the exact recipient count. If it does not match, the ability aborts.',
+							'description' => 'MUST equal count(ids). Guardrail against accidental mass mutation: the caller acknowledges the exact recipient count. If it does not match, the ability aborts.',
 						),
 						'status'        => array(
 							'type' => 'string',
@@ -144,7 +144,7 @@ final class Bulk_Update_Contacts extends Ability_Definition {
 			if ( count( $ids ) > self::MAX_IDS ) {
 				return array(
 					'success'    => false,
-					'message'    => sprintf( /* translators: %d: max ids per invocation */ __( 'Too many ids in one call. Cap is %d — paginate.', 'devxpert-mcp' ), self::MAX_IDS ),
+					'message'    => sprintf( /* translators: %d: max ids per invocation */ __( 'Too many ids in one call. Cap is %d: paginate.', 'devxpert-mcp' ), self::MAX_IDS ),
 					'error_code' => 'too_many_ids',
 				);
 			}

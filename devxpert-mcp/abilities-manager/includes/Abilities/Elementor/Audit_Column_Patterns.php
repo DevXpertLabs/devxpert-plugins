@@ -32,7 +32,7 @@ class Audit_Column_Patterns extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Report how often the page reuses the same column ratio — four 50/50 rows in a row, or a page built entirely from equal thirds. Repetition is reported as a proportion, not condemned: a consistent grid is a legitimate choice and this does not assume asymmetry is better. The score falls only as one ratio comes to dominate the whole page.', 'devxpert-mcp' );
+		return __( 'Report how often the page reuses the same column ratio: four 50/50 rows in a row, or a page built entirely from equal thirds. Repetition is reported as a proportion, not condemned: a consistent grid is a legitimate choice and this does not assume asymmetry is better. The score falls only as one ratio comes to dominate the whole page.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -79,7 +79,7 @@ class Audit_Column_Patterns extends Base_Audit_Ability {
 		return array(
 			'findings'        => $findings,
 			'recommendations' => array() === $findings ? array() : array(
-				array( 'suggestion' => __( 'Vary the split on at least one row if the content justifies it — a different ratio is how a reader tells one section from the next. Keep it if the rows are genuinely peers.', 'devxpert-mcp' ) ),
+				array( 'suggestion' => __( 'Vary the split on at least one row if the content justifies it: a different ratio is how a reader tells one section from the next. Keep it if the rows are genuinely peers.', 'devxpert-mcp' ) ),
 			),
 			'score'           => (int) round( 100 - max( 0, $share - 0.5 ) * 120 ),
 			'extras'          => array( 'ratio_counts' => $counts ),

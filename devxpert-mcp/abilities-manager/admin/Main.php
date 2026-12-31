@@ -116,7 +116,7 @@ class Main {
 		} elseif ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
 			// Log a notice when the build artifact is absent so developers can diagnose missing builds.
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( 'devxpert-abilities-manager: build/js/abilities.asset.php not found — run npm run build.' );
+			error_log( 'devxpert-abilities-manager: build/js/abilities.asset.php not found; run npm run build.' );
 		}
 
 		// Feature 044: MCP Manager Abilities-tab extension asset manifest.
@@ -125,7 +125,7 @@ class Main {
 			$this->mcp_extension_asset_file = include $mcp_extension_asset_path;
 		} elseif ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
-			error_log( 'devxpert-abilities-manager: build/js/mcp-abilities-extension.asset.php not found — run npm run build.' );
+			error_log( 'devxpert-abilities-manager: build/js/mcp-abilities-extension.asset.php not found; run npm run build.' );
 		}
 	}
 

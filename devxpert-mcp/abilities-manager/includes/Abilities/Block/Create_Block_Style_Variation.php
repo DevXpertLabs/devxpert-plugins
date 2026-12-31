@@ -275,7 +275,7 @@ class Create_Block_Style_Variation extends Ability_Definition {
 			$warnings[] = __( 'On multisite, this DB variation is scoped to the current site only.', 'devxpert-mcp' );
 		}
 		if ( $theme !== (string) get_stylesheet() ) {
-			$warnings[] = __( 'You are creating a variation for a non-active theme — it will only appear after that theme is activated.', 'devxpert-mcp' );
+			$warnings[] = __( 'You are creating a variation for a non-active theme: it will only appear after that theme is activated.', 'devxpert-mcp' );
 		}
 
 		$content_bytes = $post ? strlen( (string) $post->post_content ) : 0;
@@ -317,7 +317,7 @@ class Create_Block_Style_Variation extends Ability_Definition {
 			}
 			$child = Variation_File::get_child_theme_dir();
 			if ( null !== $child && $child !== $dir ) {
-				$warnings[] = __( 'Writing to the parent theme — changes will be lost when the theme updates. Prefer source=child_theme.', 'devxpert-mcp' );
+				$warnings[] = __( 'Writing to the parent theme: changes will be lost when the theme updates. Prefer source=child_theme.', 'devxpert-mcp' );
 			}
 		}
 
@@ -399,7 +399,7 @@ class Create_Block_Style_Variation extends Ability_Definition {
 		$warnings = array();
 		if ( ! $plugin['active'] ) {
 			/* translators: %s: plugin slug */
-			$warnings[] = sprintf( __( 'Plugin "%s" is inactive — the variation will not register until the plugin is activated.', 'devxpert-mcp' ), $plugin_slug );
+			$warnings[] = sprintf( __( 'Plugin "%s" is inactive: the variation will not register until the plugin is activated.', 'devxpert-mcp' ), $plugin_slug );
 		}
 
 		$styles_dir = Variation_File::ensure_styles_dir( $plugin['path'] );

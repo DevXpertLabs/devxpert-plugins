@@ -14,7 +14,7 @@ import { __, sprintf } from '@wordpress/i18n';
  */
 export function formatBytes( bytes ) {
 	if ( bytes === null || bytes === undefined ) {
-		return '—';
+		return '-';
 	}
 
 	if ( bytes < 1024 ) {
@@ -48,7 +48,7 @@ export function formatBytes( bytes ) {
  */
 export function formatContextCost( bytes, tokens ) {
 	if ( bytes === null || bytes === undefined ) {
-		return '—';
+		return '-';
 	}
 
 	const size = formatBytes( bytes );
@@ -78,7 +78,7 @@ export function formatContextCost( bytes, tokens ) {
  */
 export function formatDuration( ms ) {
 	if ( ms === null || ms === undefined ) {
-		return '—';
+		return '-';
 	}
 
 	if ( ms < 1000 ) {
@@ -123,7 +123,7 @@ export function connectionLabel( type ) {
  */
 export function formatApproxTokens( tokens ) {
 	if ( tokens === null || tokens === undefined ) {
-		return '—';
+		return '-';
 	}
 
 	const rounded =

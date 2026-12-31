@@ -32,7 +32,7 @@ class Get_Cron_Job extends Ability_Definition {
 			'name' => 'cron/get-cron-job',
 			'args' => array(
 				'label'               => __( 'Get Cron Job Details', 'devxpert-mcp' ),
-				'description'         => __( 'Return all scheduled WP-Cron events for a given hook name (multiple instances possible — different args, recurring + one-off, etc.).', 'devxpert-mcp' ),
+				'description'         => __( 'Return all scheduled WP-Cron events for a given hook name (multiple instances possible: different args, recurring + one-off, etc.).', 'devxpert-mcp' ),
 				'category'            => 'devxpert-cron',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

@@ -37,7 +37,7 @@ final class Delete_Topic extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/delete-topic',
 			'args'           => array(
 				'label'               => __( 'Delete a LearnDash topic (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete or trash a topic. DESTRUCTIVE. Requires confirm_title to exactly match the topic\'s current title. Quizzes nested under it are NOT deleted — they survive as orphans — and the topic is removed from every course outline that contained it; the response lists the affected course ids. Prefer force=false, which trashes the topic and is reversible. To remove a topic from one course without deleting it, use detach-step instead.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete or trash a topic. DESTRUCTIVE. Requires confirm_title to exactly match the topic\'s current title. Quizzes nested under it are NOT deleted (they survive as orphans) and the topic is removed from every course outline that contained it; the response lists the affected course ids. Prefer force=false, which trashes the topic and is reversible. To remove a topic from one course without deleting it, use detach-step instead.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

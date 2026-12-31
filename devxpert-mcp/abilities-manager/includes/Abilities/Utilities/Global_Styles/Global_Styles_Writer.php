@@ -384,7 +384,7 @@ final class Global_Styles_Writer {
 
 		return new \WP_Error(
 			$failure->get_error_code(),
-			$failure->get_error_message() . ' ' . __( 'The previous record could NOT be restored — something on this site is altering post content as it is saved. The record should be treated as unusable until that is resolved.', 'devxpert-mcp' ),
+			$failure->get_error_message() . ' ' . __( 'The previous record could NOT be restored: something on this site is altering post content as it is saved. The record should be treated as unusable until that is resolved.', 'devxpert-mcp' ),
 			array(
 				'restored'         => false,
 				'previous_content' => $previous,

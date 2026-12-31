@@ -29,7 +29,7 @@ class Audit_Column_Dominance extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Flag equal column splits that may be hiding a dominant side — a 50/50 row where one lane carries three times the content of the other. Equal widths suit peer content; when one side clearly leads, an equal split makes the reader work out the hierarchy for themselves.', 'devxpert-mcp' );
+		return __( 'Flag equal column splits that may be hiding a dominant side: a 50/50 row where one lane carries three times the content of the other. Equal widths suit peer content; when one side clearly leads, an equal split makes the reader work out the hierarchy for themselves.', 'devxpert-mcp' );
 	}
 
 	/**

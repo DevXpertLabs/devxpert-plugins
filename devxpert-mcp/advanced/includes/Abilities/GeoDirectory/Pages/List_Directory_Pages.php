@@ -49,7 +49,7 @@ final class List_Directory_Pages extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-directory-pages',
 			'args'           => array(
 				'label'               => __( 'List GeoDirectory directory pages', 'devxpert-mcp' ),
-				'description'         => __( 'Start here before editing any directory page. Returns the WordPress page backing each GeoDirectory role — Add Listing, Search, Location, CPT Archive, Archive Item, and single-listing Details — with its id, title, edit link, and whether it still contains GeoDirectory blocks. Also reports per-listing-type page overrides, which is what a multi-directory site actually uses.', 'devxpert-mcp' ),
+				'description'         => __( 'Start here before editing any directory page. Returns the WordPress page backing each GeoDirectory role (Add Listing, Search, Location, CPT Archive, Archive Item, and single-listing Details) with its id, title, edit link, and whether it still contains GeoDirectory blocks. Also reports per-listing-type page overrides, which is what a multi-directory site actually uses.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -128,7 +128,7 @@ final class List_Directory_Pages extends Ability_Definition {
 					'pages'     => $pages,
 					'notes'     => array(
 						__( 'These page ids are not REST-exposed; use geodirectory/assign-directory-page to re-point one.', 'devxpert-mcp' ),
-						__( 'Page content is built from geodirectory/geodir-widget-* blocks — call geodirectory/list-display-blocks to see them.', 'devxpert-mcp' ),
+						__( 'Page content is built from geodirectory/geodir-widget-* blocks: call geodirectory/list-display-blocks to see them.', 'devxpert-mcp' ),
 					),
 				),
 			);

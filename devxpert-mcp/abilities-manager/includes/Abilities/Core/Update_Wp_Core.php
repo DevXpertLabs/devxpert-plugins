@@ -38,7 +38,7 @@ class Update_Wp_Core extends Ability_Definition {
 			'name' => 'core/update-wp-core',
 			'args' => array(
 				'label'               => __( 'Update WordPress Core', 'devxpert-mcp' ),
-				'description'         => __( 'Apply a WordPress core update via WP core\'s Core_Upgrader. With no arguments, installs the offer WordPress is advertising. Pass "version" (+ optional "locale") to install a specific offered release, and this is also the ability that applies a WP Downgrade pin set by versions/set-core-pin. If the resolved target is older than what is running — which a pin or an explicit version can make it — the move is treated as a downgrade: it requires confirm: true and refuses a release that predates support for the PHP this site runs. Re-running with nothing on offer is a clean no-op. Honours DISALLOW_FILE_MODS.', 'devxpert-mcp' ),
+				'description'         => __( 'Apply a WordPress core update via WP core\'s Core_Upgrader. With no arguments, installs the offer WordPress is advertising. Pass "version" (+ optional "locale") to install a specific offered release, and this is also the ability that applies a WP Downgrade pin set by versions/set-core-pin. If the resolved target is older than what is running (which a pin or an explicit version can make it) the move is treated as a downgrade: it requires confirm: true and refuses a release that predates support for the PHP this site runs. Re-running with nothing on offer is a clean no-op. Honours DISALLOW_FILE_MODS.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-core',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -262,7 +262,7 @@ class Update_Wp_Core extends Ability_Definition {
 				'target_version' => $target,
 				'message'        => sprintf(
 					/* translators: %s: running WordPress version */
-					__( 'WordPress is already on %s — nothing was changed. To re-apply that release\'s files, use core/reinstall-wp-core.', 'devxpert-mcp' ),
+					__( 'WordPress is already on %s: nothing was changed. To re-apply that release\'s files, use core/reinstall-wp-core.', 'devxpert-mcp' ),
 					$from_version
 				),
 			);

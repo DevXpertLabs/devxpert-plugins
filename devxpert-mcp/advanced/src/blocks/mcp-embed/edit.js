@@ -64,7 +64,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ ! server ? (
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
-							'Set a server slug in the block settings — nothing renders until then.',
+							'Set a server slug in the block settings: nothing renders until then.',
 							'devxpert-mcp',
 						) }
 					</Notice>
@@ -73,7 +73,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						{ __( 'MCP Connection Guide', 'devxpert-mcp' ) }
 						{ ': ' }
 						<strong>{ server }</strong>
-						{ ' — ' }
+						{ ' - ' }
 						{ categoryLabel }
 						{ slug ? ` (${ slug })` : '' }
 						<br />

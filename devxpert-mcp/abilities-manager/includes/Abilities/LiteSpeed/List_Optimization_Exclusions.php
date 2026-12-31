@@ -27,7 +27,7 @@ final class List_Optimization_Exclusions extends Base_Settings_Read_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Read the tuning exclusion lists — which files, URIs and roles are held back from CSS/JS optimisation. The first place to look when a script breaks after enabling combine or defer.',
+			'Read the tuning exclusion lists: which files, URIs and roles are held back from CSS/JS optimisation. The first place to look when a script breaks after enabling combine or defer.',
 			'devxpert-mcp'
 		);
 	}

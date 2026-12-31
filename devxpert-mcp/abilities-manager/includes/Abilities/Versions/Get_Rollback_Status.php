@@ -47,7 +47,7 @@ class Get_Rollback_Status extends Base_Version_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Report whether this site can move a plugin or theme onto a chosen version: whether WP Rollback is installed and loaded, which asset types it supports, and the two limits worth knowing before trying — it covers plugins and themes but never WordPress core, and its release history comes from WordPress.org, so premium and privately-hosted assets have none unless this site holds a local archive of an earlier version. Read-only.', 'devxpert-mcp' );
+		return __( 'Report whether this site can move a plugin or theme onto a chosen version: whether WP Rollback is installed and loaded, which asset types it supports, and the two limits worth knowing before trying; it covers plugins and themes but never WordPress core, and its release history comes from WordPress.org, so premium and privately-hosted assets have none unless this site holds a local archive of an earlier version. Read-only.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -131,12 +131,12 @@ class Get_Rollback_Status extends Base_Version_Ability {
 			'covers_core'     => false,
 			'version_source'  => 'wordpress.org',
 			'limits'          => array(
-				__( 'Plugins and themes only. WordPress core is not supported by WP Rollback — use the core pinning abilities or core/rollback-wp-core.', 'devxpert-mcp' ),
-				__( 'Release history comes from WordPress.org. A premium or privately-hosted asset has none there, and can only be rolled back to a version this site already holds a local archive of — which requires WP Rollback, the only thing here that does.', 'devxpert-mcp' ),
+				__( 'Plugins and themes only. WordPress core is not supported by WP Rollback: use the core pinning abilities or core/rollback-wp-core.', 'devxpert-mcp' ),
+				__( 'Release history comes from WordPress.org. A premium or privately-hosted asset has none there, and can only be rolled back to a version this site already holds a local archive of: which requires WP Rollback, the only thing here that does.', 'devxpert-mcp' ),
 				__( 'Only assets already installed can be re-versioned; this does not install something new.', 'devxpert-mcp' ),
 			),
 			'message'         => $active
-				? __( 'Plugins and themes can be moved onto any version WordPress.org publishes, via versions/rollback-plugin and versions/rollback-theme. WP Rollback is also active, so versions it has archived locally can be restored too — including for assets the directory does not host.', 'devxpert-mcp' )
+				? __( 'Plugins and themes can be moved onto any version WordPress.org publishes, via versions/rollback-plugin and versions/rollback-theme. WP Rollback is also active, so versions it has archived locally can be restored too: including for assets the directory does not host.', 'devxpert-mcp' )
 				: __( 'Plugins and themes can be moved onto any version WordPress.org publishes, via versions/rollback-plugin and versions/rollback-theme. These drive WordPress core\'s own upgrader and need no host plugin. WP Rollback is not active; installing wordpress.org/plugins/wp-rollback/ adds local archives of previously installed versions, which are the only source for an asset the directory does not host.', 'devxpert-mcp' ),
 		);
 	}

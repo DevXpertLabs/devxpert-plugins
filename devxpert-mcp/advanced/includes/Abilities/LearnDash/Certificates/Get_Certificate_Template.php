@@ -34,7 +34,7 @@ final class Get_Certificate_Template extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-certificate-template',
 			'args'           => array(
 				'label'               => __( 'Get one LearnDash certificate template', 'devxpert-mcp' ),
-				'description'         => __( 'Fetch a certificate template: its post fields, whether it is a Certificate Builder or legacy template, its builder settings (page size, orientation, font, container width) and which courses, quizzes or groups use it. Flags when the template has no background image — Certificate Builder hard-fails at render time without one, so such a template is broken rather than merely plain.', 'devxpert-mcp' ),
+				'description'         => __( 'Fetch a certificate template: its post fields, whether it is a Certificate Builder or legacy template, its builder settings (page size, orientation, font, container width) and which courses, quizzes or groups use it. Flags when the template has no background image: Certificate Builder hard-fails at render time without one, so such a template is broken rather than merely plain.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

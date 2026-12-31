@@ -51,7 +51,7 @@ class Check_Asset_Rollback extends Base_Version_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Pre-flight a version move for an installed plugin or theme without touching anything: whether WP Rollback is loaded, whether WordPress.org publishes the asset and that exact version, whether this site holds a local archive of it, whether the target is older or newer than what is installed, and the two consequences worth knowing first — on multisite, whether other sites use it, and for a theme, whether it is the active one. Read-only.', 'devxpert-mcp' );
+		return __( 'Pre-flight a version move for an installed plugin or theme without touching anything: whether WP Rollback is loaded, whether WordPress.org publishes the asset and that exact version, whether this site holds a local archive of it, whether the target is older or newer than what is installed, and the two consequences worth knowing first; on multisite, whether other sites use it, and for a theme, whether it is the active one. Read-only.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -235,10 +235,10 @@ class Check_Asset_Rollback extends Base_Version_Ability {
 			// Stated because it would otherwise be assumed. In the free WP Rollback the
 			// validate-package step is UpsellValidatePackage, which returns a marketing message
 			// instead of validating; real package integrity scanning is a Pro feature.
-			'validation_note'     => __( 'WP Rollback free does not verify package integrity — its validate step returns an upgrade prompt rather than a check. Treat a successful rollback as "files replaced", not "files verified"; plugins/verify-plugin-checksums can verify afterwards for a WordPress.org plugin.', 'devxpert-mcp' ),
+			'validation_note'     => __( 'WP Rollback free does not verify package integrity: its validate step returns an upgrade prompt rather than a check. Treat a successful rollback as "files replaced", not "files verified"; plugins/verify-plugin-checksums can verify afterwards for a WordPress.org plugin.', 'devxpert-mcp' ),
 			'message'             => array() === $reasons
 				? __( 'Eligible. Read reasons and warnings before proceeding.', 'devxpert-mcp' )
-				: __( 'Not eligible yet — see reasons.', 'devxpert-mcp' ),
+				: __( 'Not eligible yet: see reasons.', 'devxpert-mcp' ),
 		);
 	}
 }

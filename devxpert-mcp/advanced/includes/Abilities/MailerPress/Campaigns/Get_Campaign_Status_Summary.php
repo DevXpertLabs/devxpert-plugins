@@ -31,7 +31,7 @@ final class Get_Campaign_Status_Summary extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-campaign-status-summary',
 			'args'           => array(
 				'label'               => __( 'Get MailerPress multi-campaign status snapshot', 'devxpert-mcp' ),
-				'description'         => __( 'Bulk read: for a comma-separated list of campaign ids, return the current status + batch state + statistics (opens, clicks, unsubscribes, revenue) for each. One round-trip replaces N `get-campaign-stats` calls. MailerPress returns a bare array — this ability wraps into `{campaigns: [...]}` (B15 pattern).', 'devxpert-mcp' ),
+				'description'         => __( 'Bulk read: for a comma-separated list of campaign ids, return the current status + batch state + statistics (opens, clicks, unsubscribes, revenue) for each. One round-trip replaces N `get-campaign-stats` calls. MailerPress returns a bare array: this ability wraps into `{campaigns: [...]}` (B15 pattern).', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

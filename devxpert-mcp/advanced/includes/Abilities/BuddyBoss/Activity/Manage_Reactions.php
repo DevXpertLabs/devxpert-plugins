@@ -43,7 +43,7 @@ final class Manage_Reactions extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-reactions',
 			'args'           => array(
 				'label'               => __( 'List reaction types, or react to content', 'devxpert-mcp' ),
-				'description'         => __( 'Handles likes and emoji reactions. Call action=list first: a site runs reactions in either likes mode (a single Like) or emotions mode (a configurable set), and the available ids differ per site, so there is nothing portable to assume. action=add reacts to an item; action=remove takes back a reaction. Note that remove needs the USER-REACTION id returned when the reaction was added or by action=list-user-reactions — not the reaction TYPE id, which merely names which reaction it is.', 'devxpert-mcp' ),
+				'description'         => __( 'Handles likes and emoji reactions. Call action=list first: a site runs reactions in either likes mode (a single Like) or emotions mode (a configurable set), and the available ids differ per site, so there is nothing portable to assume. action=add reacts to an item; action=remove takes back a reaction. Note that remove needs the USER-REACTION id returned when the reaction was added or by action=list-user-reactions: not the reaction TYPE id, which merely names which reaction it is.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -60,7 +60,7 @@ final class Manage_Reactions extends Ability_Definition {
 						),
 						'item_id'          => array(
 							'type'        => 'integer',
-							'description' => 'The content being reacted to — an activity id, or a comment id. Required for add.',
+							'description' => 'The content being reacted to: an activity id, or a comment id. Required for add.',
 						),
 						'item_type'        => array(
 							'type'        => 'string',
@@ -175,7 +175,7 @@ final class Manage_Reactions extends Ability_Definition {
 				'count'     => count( $rows ),
 				'note'      => 'likes' === $mode
 					? __( 'This site runs reactions in likes mode: there is one reaction and it is the Like button. Emoji reactions are not available unless the mode is changed in BuddyBoss settings.', 'devxpert-mcp' )
-					: __( 'This site runs reactions in emotions mode. The ids above are site-specific — do not reuse them on another installation.', 'devxpert-mcp' ),
+					: __( 'This site runs reactions in emotions mode. The ids above are site-specific: do not reuse them on another installation.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -272,7 +272,7 @@ final class Manage_Reactions extends Ability_Definition {
 				'user_reaction_id' => isset( $raw['id'] ) ? (int) $raw['id'] : null,
 				'item_id'          => $item_id,
 				'reaction_id'      => $reaction_id,
-				'note'             => __( 'Keep user_reaction_id — it is what action=remove needs.', 'devxpert-mcp' ),
+				'note'             => __( 'Keep user_reaction_id: it is what action=remove needs.', 'devxpert-mcp' ),
 			)
 		);
 	}
@@ -288,7 +288,7 @@ final class Manage_Reactions extends Ability_Definition {
 
 		if ( $user_reaction_id <= 0 ) {
 			return BuddyBoss_Guard::failure(
-				__( 'remove needs user_reaction_id — the id of one person\'s reaction, which action=add returns and action=list-user-reactions lists. The reaction TYPE id will not work here.', 'devxpert-mcp' ),
+				__( 'remove needs user_reaction_id: the id of one person\'s reaction, which action=add returns and action=list-user-reactions lists. The reaction TYPE id will not work here.', 'devxpert-mcp' ),
 				'devxpert_missing_user_reaction_id'
 			);
 		}

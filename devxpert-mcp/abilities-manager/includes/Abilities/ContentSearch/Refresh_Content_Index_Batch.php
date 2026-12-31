@@ -33,7 +33,7 @@ class Refresh_Content_Index_Batch extends Ability_Definition {
 			'name' => 'content-search/refresh-content-index-batch',
 			'args' => array(
 				'label'               => __( 'Refresh Content Index Batch', 'devxpert-mcp' ),
-				'description'         => __( 'Refresh WP core search-state for a batch of posts by calling clean_post_cache() on each. No new index table — this ability relies on WP\'s built-in `s=` search handler as the fallback index. Cap: 100 post_ids per call.', 'devxpert-mcp' ),
+				'description'         => __( 'Refresh WP core search-state for a batch of posts by calling clean_post_cache() on each. No new index table: this ability relies on WP\'s built-in `s=` search handler as the fallback index. Cap: 100 post_ids per call.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content-search',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -95,7 +95,7 @@ class Refresh_Content_Index_Batch extends Ability_Definition {
 				'success' => true,
 				'indexed' => 0,
 				'skipped' => 0,
-				'message' => __( 'No post_ids supplied — nothing to do.', 'devxpert-mcp' ),
+				'message' => __( 'No post_ids supplied: nothing to do.', 'devxpert-mcp' ),
 			);
 		}
 		if ( count( $post_ids ) > 100 ) {

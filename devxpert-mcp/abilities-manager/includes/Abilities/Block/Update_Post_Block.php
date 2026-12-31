@@ -36,7 +36,7 @@ class Update_Post_Block extends Ability_Definition {
 			'name' => 'blocks/update-post-block',
 			'args' => array(
 				'label'               => __( 'Update Block', 'devxpert-mcp' ),
-				'description'         => __( 'Parse a post\'s block tree, find one block, merge the supplied attributes, replace innerHTML, and save the post. Targeting priority: (1) path — a canonical integer-array path targeting a block at any nesting depth; (2) block_index — 0-based top-level index; (3) block_name (+ optional occurrence).', 'devxpert-mcp' ),
+				'description'         => __( 'Parse a post\'s block tree, find one block, merge the supplied attributes, replace innerHTML, and save the post. Targeting priority: (1) path, a canonical integer-array path targeting a block at any nesting depth; (2) block_index, 0-based top-level index; (3) block_name (+ optional occurrence).', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

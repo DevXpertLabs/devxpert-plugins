@@ -42,7 +42,7 @@ final class Delete_Profile_Field extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/delete-profile-field',
 			'args'           => array(
 				'label'               => __( 'Delete a profile field, optionally with every member\'s answer', 'devxpert-mcp' ),
-				'description'         => __( 'DESTRUCTIVE. Removes a profile field from the community. confirm_name must match the field name exactly. By default the stored answers are LEFT in the database — the field disappears but its values survive and return if the field is recreated. Passing confirm_data_loss with the number of members who have answered additionally destroys every one of those answers, permanently. Get that number wrong and the refusal tells you the real one, which is the point: a field that sounds disposable often is not. To delete a whole field group use delete-profile-field-group, which is a larger operation again.', 'devxpert-mcp' ),
+				'description'         => __( 'DESTRUCTIVE. Removes a profile field from the community. confirm_name must match the field name exactly. By default the stored answers are LEFT in the database: the field disappears but its values survive and return if the field is recreated. Passing confirm_data_loss with the number of members who have answered additionally destroys every one of those answers, permanently. Get that number wrong and the refusal tells you the real one, which is the point: a field that sounds disposable often is not. To delete a whole field group use delete-profile-field-group, which is a larger operation again.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

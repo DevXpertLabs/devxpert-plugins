@@ -61,7 +61,7 @@ const QueryLimitsPanel = ( { data, onSave } ) => {
 							/>
 							<p className="description">
 								{ __(
-									'A ceiling, not a default. An ability asking for fewer rows gets fewer; one asking for more gets this. Enforced by reading at most this many rows, rather than by appending LIMIT to the query — which can silently miss.',
+									'A ceiling, not a default. An ability asking for fewer rows gets fewer; one asking for more gets this. Enforced by reading at most this many rows, rather than by appending LIMIT to the query: which can silently miss.',
 									'devxpert-mcp'
 								) }
 							</p>
@@ -103,7 +103,7 @@ const QueryLimitsPanel = ( { data, onSave } ) => {
 								{ __( 'Redact secrets in query results', 'devxpert-mcp' ) }
 							</label>
 							<p className="description">
-								{ __( 'Applies the custom literals and AI connector keys from the File Manager tab to values returned by queries. Its built-in WordPress-credentials pattern matches the wp-config.php shape and so does not apply to table values — add anything you want masked in table output to the custom literals list.', 'devxpert-mcp' ) }
+								{ __( 'Applies the custom literals and AI connector keys from the File Manager tab to values returned by queries. Its built-in WordPress-credentials pattern matches the wp-config.php shape and so does not apply to table values: add anything you want masked in table output to the custom literals list.', 'devxpert-mcp' ) }
 							</p>
 						</td>
 					</tr>

@@ -46,7 +46,7 @@ final class Add_Contact_Note extends Ability_Definition {
 							'type'        => 'string',
 							'minLength'   => 1,
 							'maxLength'   => 5000,
-							'description' => 'Note body. Plain text — will be sanitized via WordPress `sanitize_textarea_field` on the MailerPress side.',
+							'description' => 'Note body. Plain text: will be sanitized via WordPress `sanitize_textarea_field` on the MailerPress side.',
 						),
 					),
 				),

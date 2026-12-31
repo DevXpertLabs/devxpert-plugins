@@ -313,7 +313,7 @@ class Read_Block_Style_Variation extends Ability_Definition {
 		foreach ( $locations as $loc ) {
 			if ( ( $loc['source'] ?? '' ) === 'plugin' && false === ( $loc['plugin_active'] ?? true ) ) {
 				/* translators: %s: plugin slug */
-				$warnings[] = sprintf( __( 'Plugin "%s" is inactive — its variation will not register until the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+				$warnings[] = sprintf( __( 'Plugin "%s" is inactive: its variation will not register until the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 			}
 		}
 		return $warnings;

@@ -43,7 +43,7 @@ final class Manage_Api_Keys extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/manage-api-keys',
 			'args'           => array(
 				'label'               => __( 'Manage MailerPress API keys (omnibus)', 'devxpert-mcp' ),
-				'description'         => __( 'MailerPress API-key lifecycle via a single omnibus surface. `action` picks the operation: `list`, `create` (metadata only — the raw key is returned once), `update` (metadata), `revoke` (soft: marks inactive), `reactivate`, `delete` (hard: requires `confirm_id` guardrail matching `id`). Distinct from Pro embed-keys — these are integration API keys for MailerPress\'s own admin API.', 'devxpert-mcp' ),
+				'description'         => __( 'MailerPress API-key lifecycle via a single omnibus surface. `action` picks the operation: `list`, `create` (metadata only; the raw key is returned once), `update` (metadata), `revoke` (soft: marks inactive), `reactivate`, `delete` (hard: requires `confirm_id` guardrail matching `id`). Distinct from Pro embed-keys: these are integration API keys for MailerPress\'s own admin API.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

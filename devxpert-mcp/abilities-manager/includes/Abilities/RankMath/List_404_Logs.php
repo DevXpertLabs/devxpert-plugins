@@ -34,7 +34,7 @@ class List_404_Logs extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return logged 404 requests with the URI, hit count, timestamp and — in advanced monitor mode — referer, user agent and IP. Sort by times_accessed to surface the URLs worth redirecting, then create rules with rank-math/create-redirection.', 'devxpert-mcp' );
+		return __( 'Return logged 404 requests with the URI, hit count, timestamp and (in advanced monitor mode) referer, user agent and IP. Sort by times_accessed to surface the URLs worth redirecting, then create rules with rank-math/create-redirection.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

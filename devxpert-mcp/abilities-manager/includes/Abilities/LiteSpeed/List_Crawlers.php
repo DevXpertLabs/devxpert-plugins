@@ -29,7 +29,7 @@ final class List_Crawlers extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every crawler variant the configuration generates — one per combination of role, cookie and mobile state — each with its index, label and whether it is enabled. The index is what litespeed/set-crawler-state takes.',
+			'Every crawler variant the configuration generates (one per combination of role, cookie and mobile state) each with its index, label and whether it is enabled. The index is what litespeed/set-crawler-state takes.',
 			'devxpert-mcp'
 		);
 	}

@@ -22,7 +22,7 @@ class Get_Kit_Settings extends Ability_Definition {
 			'name' => 'elementor/get-kit-settings',
 			'args' => array(
 				'label'               => __( 'Get Elementor Kit Settings', 'devxpert-mcp' ),
-				'description'         => __( 'Return the settings for an Elementor kit (defaults to active kit) — colors, typography, buttons, forms, layout, custom CSS.', 'devxpert-mcp' ),
+				'description'         => __( 'Return the settings for an Elementor kit (defaults to active kit): colors, typography, buttons, forms, layout, custom CSS.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool { return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' ); },

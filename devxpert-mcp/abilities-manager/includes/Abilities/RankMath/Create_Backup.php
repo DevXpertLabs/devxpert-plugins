@@ -34,7 +34,7 @@ class Create_Backup extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Snapshot the current Rank Math settings so they can be restored later. Cheap and safe — take one before any bulk settings change. Each call creates an additional backup.', 'devxpert-mcp' );
+		return __( 'Snapshot the current Rank Math settings so they can be restored later. Cheap and safe: take one before any bulk settings change. Each call creates an additional backup.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

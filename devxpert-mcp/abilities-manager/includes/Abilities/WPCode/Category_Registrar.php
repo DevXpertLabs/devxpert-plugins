@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-wpcode',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — WPCode', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: WPCode', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for the WPCode plugin: create, edit, place and activate code snippets of every type, manage the global header, body and footer scripts, inspect snippet errors and safe mode, and install snippets from the WPCode library.', 'devxpert-mcp' ),
 			)
 		);

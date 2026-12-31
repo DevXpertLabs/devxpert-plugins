@@ -27,7 +27,7 @@ final class Update_Cache_Vary extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Change the cookies and groups that make LiteSpeed keep a separate cached copy. A wrong value here can serve one visitor\'s page to another — read litespeed/get-cache-vary first and change one thing at a time.',
+			'Change the cookies and groups that make LiteSpeed keep a separate cached copy. A wrong value here can serve one visitor\'s page to another: read litespeed/get-cache-vary first and change one thing at a time.',
 			'devxpert-mcp'
 		);
 	}

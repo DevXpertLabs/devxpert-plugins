@@ -27,7 +27,7 @@ class List_Global_Widgets extends Ability_Definition {
 			'name' => 'elementor/list-global-widgets',
 			'args' => array(
 				'label'               => __( 'List Elementor Global Widgets', 'devxpert-mcp' ),
-				'description'         => __( 'List all Elementor global (reusable) widgets — elementor_library posts with template_type=widget.', 'devxpert-mcp' ),
+				'description'         => __( 'List all Elementor global (reusable) widgets: elementor_library posts with template_type=widget.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-elementor',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool { return current_user_can( 'manage_options' ) && current_user_can( 'edit_posts' ); },

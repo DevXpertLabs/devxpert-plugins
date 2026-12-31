@@ -172,7 +172,7 @@ function IntegrationCard({ row, onToggle, onCategory, abilitiesUrl, busy }) {
 								? sprintf(
 										/* translators: 1: ability count, 2: plugin name. */
 										__(
-											'Turned off \u2014 %1$d still provided by %2$s',
+											'Turned off: %1$d still provided by %2$s',
 											'devxpert-mcp'
 										),
 										row.host_n,
@@ -459,7 +459,7 @@ export default function IntegrationsDirectory({
 			{stale && (
 				<p className="wpc-stale">
 					{__(
-						'Showing the integration list bundled with the plugin — devxpert.com could not be reached, so this may be out of date.',
+						'Showing the integration list bundled with the plugin: devxpert.com could not be reached, so this may be out of date.',
 						'devxpert-mcp'
 					)}
 				</p>

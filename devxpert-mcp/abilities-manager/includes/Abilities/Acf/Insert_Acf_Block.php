@@ -30,7 +30,7 @@ final class Insert_Acf_Block extends Base_Acf_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Insert an ACF block instance into a post, with its field values in the data payload. ACF block values live in post_content as part of the block markup, NOT in post meta — so custom-fields/update-acf-field is the wrong tool for them and this is the right one. Call blocks/get-acf-block-fields first to learn the field names. Requires ACF PRO.',
+			'Insert an ACF block instance into a post, with its field values in the data payload. ACF block values live in post_content as part of the block markup, NOT in post meta: so custom-fields/update-acf-field is the wrong tool for them and this is the right one. Call blocks/get-acf-block-fields first to learn the field names. Requires ACF PRO.',
 			'devxpert-mcp'
 		);
 	}

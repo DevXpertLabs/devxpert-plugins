@@ -29,7 +29,7 @@ final class Get_Media_Status extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Whether lazy loading is active for images and iframes, what placeholder is in use, and how many exclusions are configured. The diagnostic when images do not appear — which is usually lazy loading plus a theme that moves images with JavaScript.',
+			'Whether lazy loading is active for images and iframes, what placeholder is in use, and how many exclusions are configured. The diagnostic when images do not appear: which is usually lazy loading plus a theme that moves images with JavaScript.',
 			'devxpert-mcp'
 		);
 	}

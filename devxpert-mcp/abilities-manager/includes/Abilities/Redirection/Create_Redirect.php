@@ -37,7 +37,7 @@ class Create_Redirect extends Base_Redirection_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Create a redirect from a source URL. The common case is a permanent redirect: action_type "url" with action_code 301 and a target. Also supports 302/307/308 temporary redirects, an "error" action returning 404/410 with no target, "pass" to serve the target without changing the URL, "random" to a random post, and "nothing" to only log. Defaults to a plain URL match; set regex true for a pattern source. Calling twice creates two redirects — check redirects/list-redirects first.', 'devxpert-mcp' );
+		return __( 'Create a redirect from a source URL. The common case is a permanent redirect: action_type "url" with action_code 301 and a target. Also supports 302/307/308 temporary redirects, an "error" action returning 404/410 with no target, "pass" to serve the target without changing the URL, "random" to a random post, and "nothing" to only log. Defaults to a plain URL match; set regex true for a pattern source. Calling twice creates two redirects: check redirects/list-redirects first.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

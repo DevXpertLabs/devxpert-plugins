@@ -37,7 +37,7 @@ final class Manage_Lesson extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-lesson',
 			'args'           => array(
 				'label'               => __( 'Create or update a LearnDash lesson', 'devxpert-mcp' ),
-				'description'         => __( 'Create a new lesson or update an existing one. Set action=create with a title, or action=update with a lesson_id. A newly created lesson is NOT attached to any course — call attach-step afterwards. Post fields and LearnDash settings can both be set; settings are written through LearnDash\'s own accessor so mirrored meta stays consistent. Common setting keys: lesson_assignment_upload, lesson_assignment_points_enabled, lesson_assignment_points_amount, sample_lesson (marks it a free preview), visible_after (drip-feed days), visible_after_specific_date, forced_lesson_time, lesson_video_enabled, lesson_video_url.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a new lesson or update an existing one. Set action=create with a title, or action=update with a lesson_id. A newly created lesson is NOT attached to any course: call attach-step afterwards. Post fields and LearnDash settings can both be set; settings are written through LearnDash\'s own accessor so mirrored meta stays consistent. Common setting keys: lesson_assignment_upload, lesson_assignment_points_enabled, lesson_assignment_points_amount, sample_lesson (marks it a free preview), visible_after (drip-feed days), visible_after_specific_date, forced_lesson_time, lesson_video_enabled, lesson_video_url.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

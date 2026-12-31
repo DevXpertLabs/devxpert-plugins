@@ -59,7 +59,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-elementor',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Elementor', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Elementor', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for managing Elementor page-builder documents: widget-schema discovery, element operations, template CRUD, kit and theme-builder management, design audits, and Elementor Pro custom-code and form-submission management.', 'devxpert-mcp' ),
 			)
 		);

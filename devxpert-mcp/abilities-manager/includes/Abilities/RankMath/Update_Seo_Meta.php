@@ -39,7 +39,7 @@ class Update_Seo_Meta extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Write Rank Math SEO metadata for one post: title, meta description, focus keyword, robots directives, canonical URL and the pillar/cornerstone flags. Values are encoded the way Rank Math expects — robots as a list, flags as presence rather than a boolean — which a generic post-meta writer would get wrong. Read the current values with Rank Math\'s own rank-math/get-post-seo-meta ability.', 'devxpert-mcp' );
+		return __( 'Write Rank Math SEO metadata for one post: title, meta description, focus keyword, robots directives, canonical URL and the pillar/cornerstone flags. Values are encoded the way Rank Math expects (robots as a list, flags as presence rather than a boolean) which a generic post-meta writer would get wrong. Read the current values with Rank Math\'s own rank-math/get-post-seo-meta ability.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

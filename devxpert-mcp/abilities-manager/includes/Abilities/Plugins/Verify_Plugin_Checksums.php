@@ -53,7 +53,7 @@ class Verify_Plugin_Checksums extends Ability_Definition {
 			'name' => 'plugins/verify-plugin-checksums',
 			'args' => array(
 				'label'               => __( 'Verify Plugin Checksums', 'devxpert-mcp' ),
-				'description'         => __( 'Verify an installed plugin\'s on-disk files against the official WordPress.org checksums manifest. Per-file status: ok / modified / missing / added (added only when strict:true), plus a summary. By default results lists only files needing attention — the summary carries the counts — and include_ok:true lists the matching files too. A plugin WordPress.org publishes no manifest for returns success:true with error_code "no_manifest"; a request that failed returns success:false with "manifest_fetch_failed", so a network problem is never reported as a fact about the plugin.', 'devxpert-mcp' ),
+				'description'         => __( 'Verify an installed plugin\'s on-disk files against the official WordPress.org checksums manifest. Per-file status: ok / modified / missing / added (added only when strict:true), plus a summary. By default results lists only files needing attention (the summary carries the counts) and include_ok:true lists the matching files too. A plugin WordPress.org publishes no manifest for returns success:true with error_code "no_manifest"; a request that failed returns success:false with "manifest_fetch_failed", so a network problem is never reported as a fact about the plugin.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-plugins',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

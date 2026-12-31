@@ -31,7 +31,7 @@ class Update_Form_Field extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Change one field of a form in place: its type, whether it is required, its options or its choices. Only that field\'s tag is rewritten — the surrounding markup, labels and other fields are left byte for byte as they were. Renaming a field is deliberately not offered here: the old name may appear in the mail templates, and a rename that leaves those behind breaks the notification silently. Remove and re-add instead, then check with contact-form-7/validate-mail-tags.', 'devxpert-mcp' );
+		return __( 'Change one field of a form in place: its type, whether it is required, its options or its choices. Only that field\'s tag is rewritten: the surrounding markup, labels and other fields are left byte for byte as they were. Renaming a field is deliberately not offered here: the old name may appear in the mail templates, and a rename that leaves those behind breaks the notification silently. Remove and re-add instead, then check with contact-form-7/validate-mail-tags.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

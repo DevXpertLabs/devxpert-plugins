@@ -31,7 +31,7 @@ class Insert_Reusable_Block_Into_Post extends Ability_Definition {
 			'name' => 'blocks/insert-reusable-block-into-post',
 			'args' => array(
 				'label'               => __( 'Insert Reusable Block Into Post', 'devxpert-mcp' ),
-				'description'         => __( 'Insert a core/block reference to a reusable block into a target post at parent_path and sibling index. Does not duplicate content — inserts a reference. Validates the reusable block exists.', 'devxpert-mcp' ),
+				'description'         => __( 'Insert a core/block reference to a reusable block into a target post at parent_path and sibling index. Does not duplicate content: inserts a reference. Validates the reusable block exists.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-block',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

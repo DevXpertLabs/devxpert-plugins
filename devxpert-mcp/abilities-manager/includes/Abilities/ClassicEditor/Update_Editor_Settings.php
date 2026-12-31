@@ -108,7 +108,7 @@ final class Update_Editor_Settings extends Base_Classic_Editor_Ability {
 		return array(
 			array(
 				'slug'   => 'editor/get-editor-settings',
-				'reason' => __( 'Read the effective state first — the stored value and the effective value differ, and on multisite the network may have locked per-site settings entirely.', 'devxpert-mcp' ),
+				'reason' => __( 'Read the effective state first: the stored value and the effective value differ, and on multisite the network may have locked per-site settings entirely.', 'devxpert-mcp' ),
 			),
 		);
 	}
@@ -140,7 +140,7 @@ final class Update_Editor_Settings extends Base_Classic_Editor_Ability {
 			'changed'  => $result['changed'],
 			'settings' => $settings,
 			'message'  => array() === $result['changed']
-				? __( 'No change — those settings already had those values.', 'devxpert-mcp' )
+				? __( 'No change: those settings already had those values.', 'devxpert-mcp' )
 				: sprintf(
 					/* translators: 1: comma-separated setting names, 2: classic or block */
 					__( 'Updated: %1$s. The site default is now %2$s.', 'devxpert-mcp' ),

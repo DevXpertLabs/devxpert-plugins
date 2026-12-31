@@ -34,7 +34,7 @@ class Inspect_Post_Type extends Ability_Definition {
 			'name' => 'content/inspect-post-type',
 			'args' => array(
 				'label'               => __( 'Inspect Post Type', 'devxpert-mcp' ),
-				'description'         => __( 'Report whether a post type\'s row in the posts table is the whole truth, and whether the content abilities will write it correctly. Some plugins keep the records elsewhere, or derive other values from the row that a plain write does not update — in both cases a write reports success and the site carries on using the old data. Run this before writing a post type you do not recognise. Returns a three-way verdict, what goes stale, and which abilities to use instead.', 'devxpert-mcp' ),
+				'description'         => __( 'Report whether a post type\'s row in the posts table is the whole truth, and whether the content abilities will write it correctly. Some plugins keep the records elsewhere, or derive other values from the row that a plain write does not update: in both cases a write reports success and the site carries on using the old data. Run this before writing a post type you do not recognise. Returns a three-way verdict, what goes stale, and which abilities to use instead.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

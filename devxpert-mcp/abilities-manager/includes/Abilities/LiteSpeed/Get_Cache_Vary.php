@@ -27,7 +27,7 @@ final class Get_Cache_Vary extends Base_Settings_Read_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Read the vary configuration — the cookies and groups that decide when LiteSpeed keeps a separate cached copy of a page. Read this before changing it: a wrong vary rule is how one visitor\'s page ends up served to another.',
+			'Read the vary configuration: the cookies and groups that decide when LiteSpeed keeps a separate cached copy of a page. Read this before changing it: a wrong vary rule is how one visitor\'s page ends up served to another.',
 			'devxpert-mcp'
 		);
 	}

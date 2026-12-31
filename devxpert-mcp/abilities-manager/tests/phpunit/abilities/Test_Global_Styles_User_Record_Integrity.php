@@ -585,7 +585,7 @@ class Test_Global_Styles_User_Record_Integrity extends WP_UnitTestCase {
 
 		$this->assertTrue( $response['success'], 'the typography half is still saved' );
 		$this->assertContains(
-			'ignored: styles.elements — not part of section "typography", so it was not saved.',
+			'ignored: styles.elements is not part of section "typography", so it was not saved.',
 			$response['warnings'],
 			'dropped input must be named, not discarded in silence'
 		);

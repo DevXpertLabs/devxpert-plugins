@@ -42,7 +42,7 @@ final class Manage_Topic extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-topic',
 			'args'           => array(
 				'label'               => __( 'Create or update a discussion topic', 'devxpert-mcp' ),
-				'description'         => __( 'Creates a topic in a forum or updates an existing one — title, body, forum, author, status and tags. Use act-on-topic instead to close, sticky, spam or trash a topic; this ability writes what a topic says, that one changes what state it is in. Topics are always attributed to the account running this — BuddyBoss strips the author field from its write routes, so a topic cannot be posted on behalf of another member. Topics cannot be created in a forum marked as a category, which list-forums reports: bbPress treats categories as containers and rejects them, so this checks before writing rather than letting the request fail obscurely.', 'devxpert-mcp' ),
+				'description'         => __( 'Creates a topic in a forum or updates an existing one: title, body, forum, author, status and tags. Use act-on-topic instead to close, sticky, spam or trash a topic; this ability writes what a topic says, that one changes what state it is in. Topics are always attributed to the account running this: BuddyBoss strips the author field from its write routes, so a topic cannot be posted on behalf of another member. Topics cannot be created in a forum marked as a category, which list-forums reports: bbPress treats categories as containers and rejects them, so this checks before writing rather than letting the request fail obscurely.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -177,7 +177,7 @@ final class Manage_Topic extends Ability_Definition {
 
 				if ( empty( $params ) ) {
 					return BuddyBoss_Guard::failure(
-						__( 'Nothing to update — pass at least one of title, content, forum_id, status or tags.', 'devxpert-mcp' ),
+						__( 'Nothing to update: pass at least one of title, content, forum_id, status or tags.', 'devxpert-mcp' ),
 						'devxpert_nothing_to_update'
 					);
 				}
@@ -224,7 +224,7 @@ final class Manage_Topic extends Ability_Definition {
 		return BuddyBoss_Guard::failure(
 			sprintf(
 				/* translators: %d: the forum id */
-				__( 'Forum %d is a category, and bbPress does not allow topics directly inside one. Use list-forums to find a child forum of it — categories are marked with is_forum_category.', 'devxpert-mcp' ),
+				__( 'Forum %d is a category, and bbPress does not allow topics directly inside one. Use list-forums to find a child forum of it: categories are marked with is_forum_category.', 'devxpert-mcp' ),
 				$forum_id
 			),
 			'devxpert_forum_is_category'

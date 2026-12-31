@@ -29,7 +29,7 @@ final class List_Event_Categories extends Base_Events_Calendar_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every event category with the number of events in each, including empty ones. Event categories are ordinary WordPress terms, so creating, renaming and deleting them is done with the taxonomy abilities — this exists because those cannot tell you how many events sit in each.',
+			'Every event category with the number of events in each, including empty ones. Event categories are ordinary WordPress terms, so creating, renaming and deleting them is done with the taxonomy abilities: this exists because those cannot tell you how many events sit in each.',
 			'devxpert-mcp'
 		);
 	}
@@ -66,7 +66,7 @@ final class List_Event_Categories extends Base_Events_Calendar_Ability {
 		return array(
 			array(
 				'slug'   => 'taxonomies/create-term',
-				'reason' => __( 'Create a new event category — pass taxonomy tribe_events_cat.', 'devxpert-mcp' ),
+				'reason' => __( 'Create a new event category: pass taxonomy tribe_events_cat.', 'devxpert-mcp' ),
 			),
 			array(
 				'slug'   => 'events/set-event-categories',

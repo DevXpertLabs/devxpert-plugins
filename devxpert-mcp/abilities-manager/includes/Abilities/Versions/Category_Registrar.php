@@ -70,7 +70,7 @@ class Category_Registrar {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Versions', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Versions', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for putting a plugin, a theme or WordPress core on a chosen version: listing what WordPress.org published, checking whether a move is safe, rolling a plugin or theme to an earlier release through WP Rollback, and pinning a core version through WP Downgrade.', 'devxpert-mcp' ),
 			)
 		);

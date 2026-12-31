@@ -90,7 +90,7 @@ abstract class Tabs {
 				if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
 					_doing_it_wrong(
 						esc_html( $this->get_tabs_filter_name() ),
-						sprintf( 'Duplicate tab slug "%s" — first registration wins.', esc_html( $slug ) ),
+						sprintf( 'Duplicate tab slug "%s": first registration wins.', esc_html( $slug ) ),
 						'0.0.4'
 					);
 				}

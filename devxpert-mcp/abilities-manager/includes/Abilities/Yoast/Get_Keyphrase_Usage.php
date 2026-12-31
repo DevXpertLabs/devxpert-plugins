@@ -29,7 +29,7 @@ final class Get_Keyphrase_Usage extends Base_Yoast_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Which focus keyphrases are in use and which posts use each. A keyphrase used on more than one page is keyword cannibalisation — those pages compete with each other in search results, and Yoast free does not warn about it, so this is often the first time anyone sees it.',
+			'Which focus keyphrases are in use and which posts use each. A keyphrase used on more than one page is keyword cannibalisation: those pages compete with each other in search results, and Yoast free does not warn about it, so this is often the first time anyone sees it.',
 			'devxpert-mcp'
 		);
 	}
@@ -85,7 +85,7 @@ final class Get_Keyphrase_Usage extends Base_Yoast_Ability {
 				? __( 'No keyphrase is used by more than one post.', 'devxpert-mcp' )
 				: sprintf(
 					/* translators: %d: number of duplicated keyphrases */
-					__( '%d keyphrase(s) used by more than one post — those pages compete with each other.', 'devxpert-mcp' ),
+					__( '%d keyphrase(s) used by more than one post: those pages compete with each other.', 'devxpert-mcp' ),
 					$dupes
 				),
 		);

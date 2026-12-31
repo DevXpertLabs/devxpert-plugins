@@ -57,7 +57,7 @@ class Set_Override extends Ability_Definition {
 						),
 						'active'      => array(
 							'type'        => 'boolean',
-							'description' => __( 'Desired effective state — true to force effectively-active, false to force effectively-inactive.', 'devxpert-mcp' ),
+							'description' => __( 'Desired effective state: true to force effectively-active, false to force effectively-inactive.', 'devxpert-mcp' ),
 						),
 						'cascade'     => array(
 							'type'        => 'boolean',

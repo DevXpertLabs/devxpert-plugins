@@ -30,7 +30,7 @@ final class Delete_Ticket extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Remove a ticket. Event Tickets deletes these permanently — there is no trash for tickets — and stamps the ticket name onto anyone who already bought one so their record is not orphaned. Confirm required.',
+			'Remove a ticket. Event Tickets deletes these permanently (there is no trash for tickets) and stamps the ticket name onto anyone who already bought one so their record is not orphaned. Confirm required.',
 			'devxpert-mcp'
 		);
 	}
@@ -74,7 +74,7 @@ final class Delete_Ticket extends Base_Event_Tickets_Ability {
 	}
 
 	protected function confirmation_message(): string {
-		return __( 'Deleting a ticket is permanent — Event Tickets does not trash them — and anyone who already bought one keeps an attendee record pointing at a ticket that no longer exists. Pass confirm: true to proceed.', 'devxpert-mcp' );
+		return __( 'Deleting a ticket is permanent (Event Tickets does not trash them) and anyone who already bought one keeps an attendee record pointing at a ticket that no longer exists. Pass confirm: true to proceed.', 'devxpert-mcp' );
 	}
 
 	protected function run( array $input ) {

@@ -65,7 +65,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-rank-math',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Rank Math', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Rank Math', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for managing Rank Math SEO: typed global settings, per-post and bulk SEO metadata, schema, primary terms, content audits, redirections, 404 logs, sitemaps, llms.txt routes, Instant Indexing, the Role Manager, status and maintenance tools, Search Console analytics, Content AI, and AI Visibility.', 'devxpert-mcp' ),
 			)
 		);

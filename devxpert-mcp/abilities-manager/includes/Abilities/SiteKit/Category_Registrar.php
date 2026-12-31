@@ -61,7 +61,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-site-kit',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Site Kit', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Site Kit', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for Site Kit by Google: connection and setup status, module activation and dashboard sharing, and reads of Search Console search analytics, Analytics 4 reports, PageSpeed Insights and AdSense earnings through Site Kit\'s own Google connection.', 'devxpert-mcp' ),
 			)
 		);

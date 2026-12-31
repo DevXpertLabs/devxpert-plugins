@@ -88,10 +88,10 @@ final class Ai_Image_Generator {
 
 		if ( ! $has_key ) {
 			$message = $has_connector
-				? __( 'This ability needs an AI connector with an API key, and none is set yet. Open Settings → Connectors, pick a provider that generates images — Cloudflare Workers AI (free daily allowance), Google (Gemini/Imagen) or OpenAI — and add its API key. No extra plugin is required.', 'devxpert-mcp' )
+				? __( 'This ability needs an AI connector with an API key, and none is set yet. Open Settings → Connectors, pick a provider that generates images, Cloudflare Workers AI (free daily allowance), Google (Gemini/Imagen) or OpenAI, and add its API key. No extra plugin is required.', 'devxpert-mcp' )
 				: __( 'This ability needs an AI connector, and none is configured. Open Settings → Connectors and connect a provider that generates images, such as Cloudflare Workers AI (free daily allowance), Google or OpenAI, then add its API key. No extra plugin is required.', 'devxpert-mcp' );
 		} else {
-			$message = __( 'An AI connector is configured, but it does not offer image generation. Connect a provider that does — Cloudflare Workers AI, Google (Imagen/Gemini) or OpenAI — under Settings → Connectors.', 'devxpert-mcp' );
+			$message = __( 'An AI connector is configured, but it does not offer image generation. Connect a provider that does, Cloudflare Workers AI, Google (Imagen/Gemini) or OpenAI, under Settings → Connectors.', 'devxpert-mcp' );
 		}
 
 		if ( function_exists( 'admin_url' ) ) {

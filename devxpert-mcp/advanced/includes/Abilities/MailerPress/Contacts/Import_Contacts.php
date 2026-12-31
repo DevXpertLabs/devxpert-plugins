@@ -43,7 +43,7 @@ final class Import_Contacts extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/import-contacts',
 			'args'           => array(
 				'label'               => __( 'Import MailerPress contacts (batch)', 'devxpert-mcp' ),
-				'description'         => __( 'Batch-import contacts. `data` is forwarded verbatim: `{tags: [{id}], lists: [{id}], status: <string>, mapping: <rows>}`. `mapping` holds the contact rows and is REQUIRED — MailerPress counts it unguarded, so omitting it is a fatal rather than a validation error. Send tags and lists as `{id: N}` objects, not bare ids. Dispatched via Action Scheduler — poll progress with track-import-progress.', 'devxpert-mcp' ),
+				'description'         => __( 'Batch-import contacts. `data` is forwarded verbatim: `{tags: [{id}], lists: [{id}], status: <string>, mapping: <rows>}`. `mapping` holds the contact rows and is REQUIRED: MailerPress counts it unguarded, so omitting it is a fatal rather than a validation error. Send tags and lists as `{id: N}` objects, not bare ids. Dispatched via Action Scheduler: poll progress with track-import-progress.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -53,7 +53,7 @@ final class Import_Contacts extends Ability_Definition {
 					'type'       => 'object',
 					'required'   => array( 'data' ),
 					'properties' => array(
-						'data' => array( 'type' => 'object', 'description' => 'Full import payload, forwarded verbatim. `mapping` (the contact rows) is required — MailerPress calls count() on it without checking. `tags` / `lists` take `{id: N}` objects. Consult MailerPress admin > Contacts > Import for a live shape reference.' ),
+						'data' => array( 'type' => 'object', 'description' => 'Full import payload, forwarded verbatim. `mapping` (the contact rows) is required: MailerPress calls count() on it without checking. `tags` / `lists` take `{id: N}` objects. Consult MailerPress admin > Contacts > Import for a live shape reference.' ),
 					),
 				),
 				'output_schema'       => array(

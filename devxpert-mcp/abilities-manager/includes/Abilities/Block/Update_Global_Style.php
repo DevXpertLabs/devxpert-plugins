@@ -102,7 +102,7 @@ class Update_Global_Style extends Ability_Definition {
 						'repair'        => array(
 							'type'        => 'boolean',
 							'default'     => false,
-							'description' => __( 'DB source only. Adds the version + isGlobalStylesUserThemeJSON keys WordPress requires to a record written without them, changing nothing else. Records written by earlier versions of this plugin are stored but ignored by WordPress until this runs — any ordinary write repairs them too.', 'devxpert-mcp' ),
+							'description' => __( 'DB source only. Adds the version + isGlobalStylesUserThemeJSON keys WordPress requires to a record written without them, changing nothing else. Records written by earlier versions of this plugin are stored but ignored by WordPress until this runs: any ordinary write repairs them too.', 'devxpert-mcp' ),
 						),
 						'return_content' => array(
 							'type'        => 'boolean',
@@ -211,7 +211,7 @@ class Update_Global_Style extends Ability_Definition {
 			if ( 'db' !== $selected_src ) {
 				return array(
 					'success' => false,
-					'message' => __( 'repair=true applies to the database record only — theme.json files never carry the isGlobalStylesUserThemeJSON flag.', 'devxpert-mcp' ),
+					'message' => __( 'repair=true applies to the database record only: theme.json files never carry the isGlobalStylesUserThemeJSON flag.', 'devxpert-mcp' ),
 				);
 			}
 			if ( ! empty( $payload ) ) {
@@ -333,7 +333,7 @@ class Update_Global_Style extends Ability_Definition {
 			'success'       => true,
 			'message'       => $result['changed']
 				? __( 'Added the version and isGlobalStylesUserThemeJSON keys. WordPress now applies this record; no styles were changed.', 'devxpert-mcp' )
-				: __( 'Nothing to repair — this record already carries the keys WordPress requires.', 'devxpert-mcp' ),
+				: __( 'Nothing to repair: this record already carries the keys WordPress requires.', 'devxpert-mcp' ),
 			'record'        => $updated ? Global_Styles_Db::to_row( $updated, $return_content ) : array(),
 			'content_bytes' => $updated ? strlen( (string) $updated->post_content ) : 0,
 			'warnings'      => array(),
@@ -373,7 +373,7 @@ class Update_Global_Style extends Ability_Definition {
 
 		if ( 'plugin' === ( $loc['source'] ?? '' ) && false === ( $loc['plugin_active'] ?? true ) ) {
 			/* translators: %s: plugin slug */
-			$warnings[] = sprintf( __( 'Plugin "%s" is inactive — your edit will only take effect once the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
+			$warnings[] = sprintf( __( 'Plugin "%s" is inactive: your edit will only take effect once the plugin is activated.', 'devxpert-mcp' ), $loc['plugin'] ?? '' );
 		}
 
 		return array(
@@ -479,7 +479,7 @@ class Update_Global_Style extends Ability_Definition {
 					$warnings[] = $del->get_error_message();
 				}
 			} elseif ( $delete_source ) {
-				$warnings[] = __( 'Skipped deleting source — parent-theme and plugin files are preserved.', 'devxpert-mcp' );
+				$warnings[] = __( 'Skipped deleting source: parent-theme and plugin files are preserved.', 'devxpert-mcp' );
 			}
 
 			$content_bytes = $new_post ? strlen( (string) $new_post->post_content ) : 0;
@@ -518,12 +518,12 @@ class Update_Global_Style extends Ability_Definition {
 			$post = get_post( (int) ( $loc['post_id'] ?? 0 ) );
 			if ( $post ) {
 				Global_Styles_Db::delete( $post );
-				$warnings[] = __( 'DB record deleted — child-theme theme.json is now the only copy.', 'devxpert-mcp' );
+				$warnings[] = __( 'DB record deleted: child-theme theme.json is now the only copy.', 'devxpert-mcp' );
 			}
 		} elseif ( $delete_source && 'theme' === $src && 'parent' === ( $loc['theme_type'] ?? '' ) ) {
-			$warnings[] = __( 'Skipped deleting parent-theme source — parent files are preserved.', 'devxpert-mcp' );
+			$warnings[] = __( 'Skipped deleting parent-theme source: parent files are preserved.', 'devxpert-mcp' );
 		} elseif ( $delete_source && 'plugin' === $src ) {
-			$warnings[] = __( 'Skipped deleting plugin source — plugin files are preserved.', 'devxpert-mcp' );
+			$warnings[] = __( 'Skipped deleting plugin source: plugin files are preserved.', 'devxpert-mcp' );
 		}
 
 		return array(
@@ -675,7 +675,7 @@ class Update_Global_Style extends Ability_Definition {
 		foreach ( $ignored as $path ) {
 			$warnings[] = sprintf(
 				/* translators: 1: JSON path that was not saved, 2: section name. */
-				__( 'ignored: %1$s — not part of section "%2$s", so it was not saved.', 'devxpert-mcp' ),
+				__( 'ignored: %1$s is not part of section "%2$s", so it was not saved.', 'devxpert-mcp' ),
 				$path,
 				Global_Styles_Db::normalize_section( $section )
 			);

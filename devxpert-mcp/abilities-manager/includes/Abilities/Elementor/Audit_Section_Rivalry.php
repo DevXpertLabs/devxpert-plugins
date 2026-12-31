@@ -31,7 +31,7 @@ class Audit_Section_Rivalry extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Catch pages where too many sections act like simultaneous high points — several backgrounded, heavily-populated sections in a row, each competing to be the one you look at. A page can support one or two of these; past that they cancel each other out.', 'devxpert-mcp' );
+		return __( 'Catch pages where too many sections act like simultaneous high points: several backgrounded, heavily-populated sections in a row, each competing to be the one you look at. A page can support one or two of these; past that they cancel each other out.', 'devxpert-mcp' );
 	}
 
 	/**

@@ -225,7 +225,7 @@ final class Widget_Repository {
 				'invalid_widget_id',
 				sprintf(
 					/* translators: %s: supplied id */
-					__( '"%s" is not a widget instance id. They look like "text-3" — a type followed by an instance number.', 'devxpert-mcp' ),
+					__( '"%s" is not a widget instance id. They look like "text-3": a type followed by an instance number.', 'devxpert-mcp' ),
 					$widget_id
 				)
 			);

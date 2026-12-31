@@ -64,7 +64,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-all-in-one',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — All-in-One WP Migration', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: All-in-One WP Migration', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for All-in-One WP Migration: what archives exist, how recent they are, whether they are exposed, and exporting, labelling or removing one.', 'devxpert-mcp' ),
 			)
 		);

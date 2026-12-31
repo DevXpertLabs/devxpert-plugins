@@ -49,7 +49,7 @@ final class Delete_Campaign extends Ability_Definition {
 						'confirm_name' => array(
 							'type'        => 'string',
 							'minLength'   => 1,
-							'description' => 'The campaign\'s CURRENT name as stored in MailerPress. Must match exactly. Guardrail — get-campaign first to confirm identity before deleting.',
+							'description' => 'The campaign\'s CURRENT name as stored in MailerPress. Must match exactly. Guardrail: get-campaign first to confirm identity before deleting.',
 						),
 					),
 				),
@@ -97,7 +97,7 @@ final class Delete_Campaign extends Ability_Definition {
 		if ( empty( $lookup['success'] ) ) {
 			return array(
 				'success'    => false,
-				'message'    => sprintf( /* translators: %d: campaign id */ __( 'Guardrail lookup failed — campaign id %d not found. Delete aborted.', 'devxpert-mcp' ), $id ),
+				'message'    => sprintf( /* translators: %d: campaign id */ __( 'Guardrail lookup failed: campaign id %d not found. Delete aborted.', 'devxpert-mcp' ), $id ),
 				'error_code' => 'delete_guardrail_lookup_failed',
 			);
 		}

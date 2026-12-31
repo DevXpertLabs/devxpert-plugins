@@ -38,7 +38,7 @@ class Image_Widget_To_Background_Container extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Move a lone decorative image out of its own lane and onto that lane as a background, which is what a full-bleed panel image usually wants to be. Only applies where a lane holds exactly one image widget and has no background of its own. The image widget is left in place and hidden rather than deleted, so the change can be undone by hand — nothing is destroyed.', 'devxpert-mcp' );
+		return __( 'Move a lone decorative image out of its own lane and onto that lane as a background, which is what a full-bleed panel image usually wants to be. Only applies where a lane holds exactly one image widget and has no background of its own. The image widget is left in place and hidden rather than deleted, so the change can be undone by hand: nothing is destroyed.', 'devxpert-mcp' );
 	}
 
 	protected function is_destructive(): bool {

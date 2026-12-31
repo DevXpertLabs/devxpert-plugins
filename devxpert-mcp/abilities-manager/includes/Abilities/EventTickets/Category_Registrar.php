@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-event-tickets',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Event Tickets', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Event Tickets', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for Event Tickets: tickets and their capacity modes, attendance and check-in, orders and sales totals, and which ticket providers are active. Attendee and purchaser details are aggregate by default.', 'devxpert-mcp' ),
 			)
 		);

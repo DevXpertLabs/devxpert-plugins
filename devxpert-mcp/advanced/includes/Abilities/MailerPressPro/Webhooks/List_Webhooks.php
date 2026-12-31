@@ -31,7 +31,7 @@ final class List_Webhooks extends Ability_Definition {
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/list-webhooks',
 			'args'           => array(
 				'label'               => __( 'List MailerPress Pro webhooks', 'devxpert-mcp' ),
-				'description'         => __( 'Return every registered incoming webhook configuration. Secrets are masked (`***`) in the response — MailerPress never returns raw secret values. Read-only.', 'devxpert-mcp' ),
+				'description'         => __( 'Return every registered incoming webhook configuration. Secrets are masked (`***`) in the response: MailerPress never returns raw secret values. Read-only.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

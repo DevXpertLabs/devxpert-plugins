@@ -31,7 +31,7 @@ final class Update_Segment extends Ability_Definition {
 			'name'           => MailerPress_Pro_Guard::NAME_PREFIX . '/update-segment',
 			'args'           => array(
 				'label'               => __( 'Update a MailerPress Pro segment', 'devxpert-mcp' ),
-				'description'         => __( 'Rename a segment and/or replace its conditions. Both `name` and `conditions` are required by MailerPress even for partial updates. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}` — see list-segment-condition-metadata for the valid type/operator vocabulary.', 'devxpert-mcp' ),
+				'description'         => __( 'Rename a segment and/or replace its conditions. Both `name` and `conditions` are required by MailerPress even for partial updates. `conditions` must be an OBJECT of shape `{operator: "AND"|"OR", conditions: [ {type, operator, value}, ... ]}`: see list-segment-condition-metadata for the valid type/operator vocabulary.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Pro_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

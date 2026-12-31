@@ -34,7 +34,7 @@ class Manage_Content_Ai_Output extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Save or delete a stored Content AI output on this site. Local storage only — no credits are spent. Note that deleting an output discards work already paid for, so regenerating it would consume credits again.', 'devxpert-mcp' );
+		return __( 'Save or delete a stored Content AI output on this site. Local storage only: no credits are spent. Note that deleting an output discards work already paid for, so regenerating it would consume credits again.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

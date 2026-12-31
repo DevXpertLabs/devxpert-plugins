@@ -27,7 +27,7 @@ final class Update_Archive_Settings extends Base_Settings_Write_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Which archives exist and which are told not to be indexed: per post type, per taxonomy, the author, date and format archives, and whether each shows in search. Disabling an archive redirects it away entirely; noindexing leaves it reachable but out of search results — a distinction worth getting right, because they are not interchangeable.',
+			'Which archives exist and which are told not to be indexed: per post type, per taxonomy, the author, date and format archives, and whether each shows in search. Disabling an archive redirects it away entirely; noindexing leaves it reachable but out of search results: a distinction worth getting right, because they are not interchangeable.',
 			'devxpert-mcp'
 		);
 	}

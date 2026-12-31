@@ -42,7 +42,7 @@ final class Get_Elementor_Widget_Schema extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/get-elementor-widget-schema',
 			'args'           => array(
 				'label'               => __( 'Get a LearnDash Elementor widget\'s settings and element shape', 'devxpert-mcp' ),
-				'description'         => __( 'Return one LearnDash Elementor widget\'s settings keys, the shortcode parameter each maps to, and a ready-to-adapt _elementor_data element for it. Use list-elementor-widgets first to get a valid widget_type. The element shape is what you write into the page\'s _elementor_data JSON — an Elementor layout is an array of sections containing columns containing widgets, and this returns the widget-level object to drop into that structure. Settings are read from a live widget instance, so if the list comes back unavailable the widget type and shortcode are still correct and usable.', 'devxpert-mcp' ),
+				'description'         => __( 'Return one LearnDash Elementor widget\'s settings keys, the shortcode parameter each maps to, and a ready-to-adapt _elementor_data element for it. Use list-elementor-widgets first to get a valid widget_type. The element shape is what you write into the page\'s _elementor_data JSON: an Elementor layout is an array of sections containing columns containing widgets, and this returns the widget-level object to drop into that structure. Settings are read from a live widget instance, so if the list comes back unavailable the widget type and shortcode are still correct and usable.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -147,7 +147,7 @@ final class Get_Elementor_Widget_Schema extends Ability_Definition {
 				// send an agent to write a widget with no configuration.
 				$data['settings_available'] = false;
 				$data['warnings']           = array(
-					__( 'The settings list could not be read — Elementor would not construct the widget outside an editor request. The widget type, shortcode and element shape above are still correct; consult the shortcode\'s own documentation for its parameters.', 'devxpert-mcp' ),
+					__( 'The settings list could not be read: Elementor would not construct the widget outside an editor request. The widget type, shortcode and element shape above are still correct; consult the shortcode\'s own documentation for its parameters.', 'devxpert-mcp' ),
 				);
 			} else {
 				$data['settings_available'] = true;

@@ -81,7 +81,7 @@ final class Get_Ticket extends Base_Event_Tickets_Ability {
 			'ticket'  => $row,
 			'message' => sprintf(
 				/* translators: 1: ticket name, 2: available count */
-				__( '"%1$s" — %2$s.', 'devxpert-mcp' ),
+				__( '"%1$s": %2$s.', 'devxpert-mcp' ),
 				$row['name'],
 				$row['unlimited'] ? __( 'unlimited', 'devxpert-mcp' ) : sprintf( /* translators: %d: count */ __( '%d available', 'devxpert-mcp' ), $row['available'] )
 			),

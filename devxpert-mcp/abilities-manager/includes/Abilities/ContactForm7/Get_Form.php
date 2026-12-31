@@ -28,7 +28,7 @@ class Get_Form extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return everything about one form: the form template with its field tags, both mail templates, the validation messages, the additional settings, the shortcode and any configuration errors. Read this before changing a form — the update abilities patch individual properties, and knowing the current template is what makes a field edit safe.', 'devxpert-mcp' );
+		return __( 'Return everything about one form: the form template with its field tags, both mail templates, the validation messages, the additional settings, the shortcode and any configuration errors. Read this before changing a form: the update abilities patch individual properties, and knowing the current template is what makes a field edit safe.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

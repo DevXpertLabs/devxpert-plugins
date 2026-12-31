@@ -176,7 +176,7 @@ function PhpCodeConfig({ config, onChange }) {
 // ---------------------------------------------------------------------------
 
 const LABEL_MAP = {
-	noop: 'noop — no execution',
+	noop: 'noop: no execution',
 	filter_hook: 'filter_hook configuration',
 	wp_remote_post: 'wp_remote_post configuration',
 	php_code: 'php_code configuration',

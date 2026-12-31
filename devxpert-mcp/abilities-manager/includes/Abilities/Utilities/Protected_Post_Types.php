@@ -111,7 +111,7 @@ final class Protected_Post_Types {
 				'owner'      => __( 'WooCommerce', 'devxpert-mcp' ),
 				'writes'     => self::WRITES_INCOMPLETE,
 				'active_if'  => $woo,
-				'authority'  => __( 'the posts table, plus a lookup table — and stock may be managed on the parent product rather than here', 'devxpert-mcp' ),
+				'authority'  => __( 'the posts table, plus a lookup table: and stock may be managed on the parent product rather than here', 'devxpert-mcp' ),
 				'stale'      => array( 'wc_product_meta_lookup', '_price', 'parent stock row' ),
 				'instead'    => array( 'store/update-variation', 'store/adjust-stock' ),
 			),
@@ -247,7 +247,7 @@ final class Protected_Post_Types {
 			$result           = self::ordinary( $post_type );
 			$result['note']   = sprintf(
 				/* translators: %s: plugin name. */
-				__( 'This post type belongs to %s, which is not active here, so nothing is reading the data it would normally derive. A plain write applies now — and would be wrong again the moment that plugin is reactivated.', 'devxpert-mcp' ),
+				__( 'This post type belongs to %s, which is not active here, so nothing is reading the data it would normally derive. A plain write applies now: and would be wrong again the moment that plugin is reactivated.', 'devxpert-mcp' ),
 				(string) ( $d['owner'] ?? '' )
 			);
 			$result['owner']  = (string) ( $d['owner'] ?? '' );
@@ -265,7 +265,7 @@ final class Protected_Post_Types {
 		 */
 		if ( ! empty( $d['hpos_only'] ) && ! self::orders_are_elsewhere() ) {
 			$writes        = self::WRITES_INCOMPLETE;
-			$d['authority'] = __( 'the posts table — this store keeps orders there rather than in the dedicated order tables', 'devxpert-mcp' );
+			$d['authority'] = __( 'the posts table: this store keeps orders there rather than in the dedicated order tables', 'devxpert-mcp' );
 			$d['stale']     = array( 'order totals and counts', 'order status transitions', 'analytics tables' );
 		}
 
@@ -345,7 +345,7 @@ final class Protected_Post_Types {
 		if ( self::WRITES_DISCARDED === $writes ) {
 			return sprintf(
 				/* translators: 1: owner plugin, 2: where the data really lives, 3: ability list. */
-				__( '%1$s does not keep these records in the posts table — they live in %2$s. A write here changes a row nothing reads, and %1$s eventually deletes it. Use %3$s instead.', 'devxpert-mcp' ),
+				__( '%1$s does not keep these records in the posts table: they live in %2$s. A write here changes a row nothing reads, and %1$s eventually deletes it. Use %3$s instead.', 'devxpert-mcp' ),
 				$owner,
 				(string) ( $d['authority'] ?? '' ),
 				$instead

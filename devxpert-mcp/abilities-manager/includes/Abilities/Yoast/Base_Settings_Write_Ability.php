@@ -116,7 +116,7 @@ abstract class Base_Settings_Write_Ability extends Base_Yoast_Ability {
 			'updated'  => $updated,
 			'settings' => Settings_Repository::describe_area( $area ),
 			'message'  => array() === $updated
-				? __( 'No change — those settings already had those values.', 'devxpert-mcp' )
+				? __( 'No change: those settings already had those values.', 'devxpert-mcp' )
 				: sprintf(
 					/* translators: %s: comma-separated setting keys */
 					__( 'Updated: %s.', 'devxpert-mcp' ),

@@ -30,7 +30,7 @@ class Toggle_Mail_2 extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Activate or deactivate a form\'s second mail template — the autoresponder sent to whoever submitted the form. Kept separate from editing its content because switching it on while it is still empty sends blank replies to visitors. Read it with contact-form-7/get-mail using which=mail_2 before enabling.', 'devxpert-mcp' );
+		return __( 'Activate or deactivate a form\'s second mail template: the autoresponder sent to whoever submitted the form. Kept separate from editing its content because switching it on while it is still empty sends blank replies to visitors. Read it with contact-form-7/get-mail using which=mail_2 before enabling.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -140,8 +140,8 @@ class Toggle_Mail_2 extends Base_Contact_Form_7_Ability {
 			$message = sprintf(
 				/* translators: 1: number of unresolved tags, 2: comma-separated field names */
 				_n(
-					'Autoresponder enabled, but %1$d mail tag resolves to nothing (%2$s). It will send anyway, and the visitor still sees success — fix it with contact-form-7/update-mail using which=mail_2.',
-					'Autoresponder enabled, but %1$d mail tags resolve to nothing (%2$s). It will send anyway, and the visitor still sees success — fix them with contact-form-7/update-mail using which=mail_2.',
+					'Autoresponder enabled, but %1$d mail tag resolves to nothing (%2$s). It will send anyway, and the visitor still sees success: fix it with contact-form-7/update-mail using which=mail_2.',
+					'Autoresponder enabled, but %1$d mail tags resolve to nothing (%2$s). It will send anyway, and the visitor still sees success: fix them with contact-form-7/update-mail using which=mail_2.',
 					count( $unresolved ),
 					'devxpert-mcp'
 				),

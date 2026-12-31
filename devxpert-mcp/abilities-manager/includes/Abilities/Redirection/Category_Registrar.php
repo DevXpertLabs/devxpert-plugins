@@ -61,7 +61,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-redirects',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Redirection', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Redirection', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for the Redirection plugin: create, list, update and delete redirects, read the 404 error log and the redirect hit log, list redirect groups, and read Redirection\'s settings.', 'devxpert-mcp' ),
 			)
 		);

@@ -154,7 +154,7 @@ class Update_Additional_Settings extends Base_Contact_Form_7_Ability {
 				'settings' => Form_Repository::describe_additional_settings( $form ),
 				'updated'  => array(),
 				'raw'      => (string) $form->prop( 'additional_settings' ),
-				'message'  => __( 'No change — the settings already had those values.', 'devxpert-mcp' ),
+				'message'  => __( 'No change: the settings already had those values.', 'devxpert-mcp' ),
 			);
 		}
 

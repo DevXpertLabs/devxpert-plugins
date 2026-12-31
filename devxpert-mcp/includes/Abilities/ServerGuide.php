@@ -82,7 +82,7 @@ final class ServerGuide {
 			self::SLUG,
 			array(
 				'label'               => __( 'Server guide', 'devxpert-mcp' ),
-				'description'         => __( 'Read this first. Explains how to use this server — the three tools, every filter they accept and their real limits — and reports what this site actually contains: which categories, namespaces and toolset groups exist, with an ability count for each. That inventory is not obtainable any other way without paging through every ability, and it is what lets you narrow on the first attempt rather than guessing a filter value. Takes no input and changes nothing.', 'devxpert-mcp' ),
+				'description'         => __( 'Read this first. Explains how to use this server (the three tools, every filter they accept and their real limits) and reports what this site actually contains: which categories, namespaces and toolset groups exist, with an ability count for each. That inventory is not obtainable any other way without paging through every ability, and it is what lets you narrow on the first attempt rather than guessing a filter value. Takes no input and changes nothing.', 'devxpert-mcp' ),
 				'category'            => self::CATEGORY,
 				'meta'                => array(
 					'mcp' => array(
@@ -147,7 +147,7 @@ final class ServerGuide {
 	 */
 	private static function tools(): array {
 		$use_for = array(
-			'mcp-adapter/discover-abilities' => __( 'Find abilities. Start here, narrowed by a filter — never page through everything.', 'devxpert-mcp' ),
+			'mcp-adapter/discover-abilities' => __( 'Find abilities. Start here, narrowed by a filter: never page through everything.', 'devxpert-mcp' ),
 			'mcp-adapter/get-ability-info'   => __( 'Read one ability\'s input and output schema. Call this before executing rather than guessing parameters.', 'devxpert-mcp' ),
 			'mcp-adapter/execute-ability'    => __( 'Run one ability with the parameters its schema declares.', 'devxpert-mcp' ),
 		);
@@ -179,7 +179,7 @@ final class ServerGuide {
 			'filters'  => array(
 				'search'    => __( 'Case-insensitive substring across name, label, description and category.', 'devxpert-mcp' ),
 				'category'  => __( 'Exact match on an ability\'s category.', 'devxpert-mcp' ),
-				'namespace' => __( 'Everything before the first slash in an ability name — scopes to one plugin.', 'devxpert-mcp' ),
+				'namespace' => __( 'Everything before the first slash in an ability name: scopes to one plugin.', 'devxpert-mcp' ),
 				'tab_group' => __( 'Exact match on the toolset group. Usually the sharpest cut, because it is the axis the library is organised on.', 'devxpert-mcp' ),
 			),
 			'per_page' => array(
@@ -188,7 +188,7 @@ final class ServerGuide {
 			),
 			'notes'    => array(
 				__( 'Filters AND together. Combine them rather than raising per_page.', 'devxpert-mcp' ),
-				__( 'When has_more is true you did not receive everything — request the next page.', 'devxpert-mcp' ),
+				__( 'When has_more is true you did not receive everything: request the next page.', 'devxpert-mcp' ),
 				__( 'Call get-ability-info before execute-ability. Guessed parameters fail at the ability\'s own validation, which reports less than the schema would have told you.', 'devxpert-mcp' ),
 			),
 		);

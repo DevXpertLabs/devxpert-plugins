@@ -29,7 +29,7 @@ final class List_Events extends Base_Events_Calendar_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Find events by date range, venue, organizer, category, cost or featured flag. This is the ability that answers calendar questions — starts_after and starts_before take any date string WordPress understands, so "what is on next week" is one call. Returns each event with its dates, timezone, venue and organizers already resolved.',
+			'Find events by date range, venue, organizer, category, cost or featured flag. This is the ability that answers calendar questions: starts_after and starts_before take any date string WordPress understands, so "what is on next week" is one call. Returns each event with its dates, timezone, venue and organizers already resolved.',
 			'devxpert-mcp'
 		);
 	}

@@ -81,7 +81,7 @@ const Step4Integrations = () => {
 			) : (
 				<Notice status="info">
 					{__(
-						'No integration groups are registered yet. This is normal on a new site — groups appear as abilities are added, and optional integrations show up once their plugin is active.',
+						'No integration groups are registered yet. This is normal on a new site: groups appear as abilities are added, and optional integrations show up once their plugin is active.',
 						'devxpert-mcp'
 					)}
 				</Notice>

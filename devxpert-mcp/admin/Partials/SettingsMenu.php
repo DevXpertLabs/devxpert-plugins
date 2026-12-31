@@ -515,7 +515,7 @@ class SettingsMenu {
 			checked( $enabled, true, false ),
 			esc_html__( 'Record one row per ability run', 'devxpert-mcp' ),
 			esc_html__(
-				'Much noisier: one tool call can run several abilities, and REST, WP-CLI and admin callers are recorded too. Ability arguments are recorded — sensitive values are redacted by key name, so a secret inside a free-text field is stored as sent.',
+				'Much noisier: one tool call can run several abilities, and REST, WP-CLI and admin callers are recorded too. Ability arguments are recorded: sensitive values are redacted by key name, so a secret inside a free-text field is stored as sent.',
 				'devxpert-mcp'
 			)
 		);

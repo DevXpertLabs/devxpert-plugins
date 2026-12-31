@@ -31,7 +31,7 @@ final class Resume_Campaign_Batch extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/resume-campaign-batch',
 			'args'           => array(
 				'label'               => __( 'Resume a paused MailerPress campaign send batch', 'devxpert-mcp' ),
-				'description'         => __( 'Flip a paused batch back to `pending` so Action Scheduler picks it up on the next tick. Only affects the batch state — cancelled Action Scheduler actions are NOT recreated; MailerPress reissues them.', 'devxpert-mcp' ),
+				'description'         => __( 'Flip a paused batch back to `pending` so Action Scheduler picks it up on the next tick. Only affects the batch state: cancelled Action Scheduler actions are NOT recreated; MailerPress reissues them.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

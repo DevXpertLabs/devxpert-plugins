@@ -109,7 +109,7 @@ final class Update_Campaign extends Ability_Definition {
 			if ( empty( $current['success'] ) || empty( $current['data'] ) || ! is_array( $current['data'] ) ) {
 				return array(
 					'success'    => false,
-					'message'    => __( 'Could not fetch current campaign state — refusing to proceed. Confirm the campaign id exists.', 'devxpert-mcp' ),
+					'message'    => __( 'Could not fetch current campaign state: refusing to proceed. Confirm the campaign id exists.', 'devxpert-mcp' ),
 					'error_code' => 'update_precondition_lookup_failed',
 				);
 			}

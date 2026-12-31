@@ -31,7 +31,7 @@ class Add_Form_Field extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Add a field to a form, composing the Contact Form 7 tag and its label for you. Check contact-form-7/list-field-types first — the available types depend on which modules are active. The field is added at the end of the form by default, before or after the submit button depending on your template; use prepend to put it first. The new field name immediately becomes available as a mail tag, but it is not added to any mail template automatically.', 'devxpert-mcp' );
+		return __( 'Add a field to a form, composing the Contact Form 7 tag and its label for you. Check contact-form-7/list-field-types first: the available types depend on which modules are active. The field is added at the end of the form by default, before or after the submit button depending on your template; use prepend to put it first. The new field name immediately becomes available as a mail tag, but it is not added to any mail template automatically.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

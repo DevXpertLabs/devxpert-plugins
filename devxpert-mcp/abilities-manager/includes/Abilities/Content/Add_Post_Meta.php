@@ -35,7 +35,7 @@ class Add_Post_Meta extends Ability_Definition {
 			'name' => 'content/add-post-meta',
 			'args' => array(
 				'label'               => __( 'Add Post Meta', 'devxpert-mcp' ),
-				'description'         => __( 'Append a new post-meta row via add_post_meta() — additive, does not replace existing rows for the same key. Set unique:true to refuse the append if any row already exists for the (post_id, key) pair (matches WordPress core add_post_meta( ..., true ) behaviour).', 'devxpert-mcp' ),
+				'description'         => __( 'Append a new post-meta row via add_post_meta(): additive, does not replace existing rows for the same key. Set unique:true to refuse the append if any row already exists for the (post_id, key) pair (matches WordPress core add_post_meta(..., true) behaviour).', 'devxpert-mcp' ),
 				'category'            => 'devxpert-content',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {
@@ -172,7 +172,7 @@ class Add_Post_Meta extends Ability_Definition {
 			'message' => false === $meta_id
 				? sprintf(
 					/* translators: 1: meta key, 2: post id */
-					__( 'Append refused — a row for "%1$s" already exists on post #%2$d and unique:true was set.', 'devxpert-mcp' ),
+					__( 'Append refused: a row for "%1$s" already exists on post #%2$d and unique:true was set.', 'devxpert-mcp' ),
 					$key,
 					$post_id
 				)

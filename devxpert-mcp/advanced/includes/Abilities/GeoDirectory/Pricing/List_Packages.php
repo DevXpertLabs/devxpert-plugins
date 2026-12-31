@@ -38,7 +38,7 @@ final class List_Packages extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-packages',
 			'args'           => array(
 				'label'               => __( 'List GeoDirectory pricing packages', 'devxpert-mcp' ),
-				'description'         => __( 'List the pricing packages for a listing type — price, billing interval, trial terms, recurring settings, and which is the default. Requires the Pricing Manager add-on. Call this before assigning a package to a listing or editing package-gated fields.', 'devxpert-mcp' ),
+				'description'         => __( 'List the pricing packages for a listing type: price, billing interval, trial terms, recurring settings, and which is the default. Requires the Pricing Manager add-on. Call this before assigning a package to a listing or editing package-gated fields.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -59,7 +59,7 @@ final class List_Packages extends Ability_Definition {
 						'include_meta' => array(
 							'type'        => 'boolean',
 							'default'     => false,
-							'description' => 'Include each package\'s meta — limits, excluded fields, featured/private flags. Larger response.',
+							'description' => 'Include each package\'s meta: limits, excluded fields, featured/private flags. Larger response.',
 						),
 						'status'       => array(
 							'type'        => 'string',

@@ -37,7 +37,7 @@ class Bulk_Set_Overrides extends Ability_Definition {
 			'name' => 'devxpert/conflict-test-bulk-set-overrides',
 			'args' => array(
 				'label'               => __( 'Bulk Set Conflict-Test Overrides', 'devxpert-mcp' ),
-				'description'         => __( 'Set the effective active state of many plugins in one atomic write. Best-effort with a per-plugin report — unknowns and fatals do not abort the call, they are recorded under skipped.', 'devxpert-mcp' ),
+				'description'         => __( 'Set the effective active state of many plugins in one atomic write. Best-effort with a per-plugin report: unknowns and fatals do not abort the call, they are recorded under skipped.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-debugging',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

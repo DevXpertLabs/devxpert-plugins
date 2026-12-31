@@ -29,7 +29,7 @@ class List_Form_Fields extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Parse a form template and return its fields as structured data: name, type, whether it is required, and its options and choices. Use this rather than reading the raw template when you need to reason about the fields — it is also the list of names available as mail tags. Entries with an empty name are controls such as the submit button.', 'devxpert-mcp' );
+		return __( 'Parse a form template and return its fields as structured data: name, type, whether it is required, and its options and choices. Use this rather than reading the raw template when you need to reason about the fields: it is also the list of names available as mail tags. Entries with an empty name are controls such as the submit button.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

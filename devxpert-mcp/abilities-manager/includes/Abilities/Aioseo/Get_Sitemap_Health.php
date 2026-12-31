@@ -53,7 +53,7 @@ class Get_Sitemap_Health extends Base_Aioseo_Ability {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Report the live state of All in One SEO\'s sitemaps: whether the XML sitemap is on, its index URL, which post types and taxonomies are actually included, the links-per-index limit, whether the RSS, HTML and llms.txt sitemaps are on, whether AIOSEO is serving static files or generating on request, and — unless you pass fetch_index=false — a real fetch of the index reporting its HTTP status and whether XML came back. Use this when the sitemap looks correctly configured and still 404s: stale rewrite rules and an intercepting server or security rule are the usual causes, and the response names which it looks like. AIOSEO has no sitemap ability of its own.', 'devxpert-mcp' );
+		return __( 'Report the live state of All in One SEO\'s sitemaps: whether the XML sitemap is on, its index URL, which post types and taxonomies are actually included, the links-per-index limit, whether the RSS, HTML and llms.txt sitemaps are on, whether AIOSEO is serving static files or generating on request, and (unless you pass fetch_index=false) a real fetch of the index reporting its HTTP status and whether XML came back. Use this when the sitemap looks correctly configured and still 404s: stale rewrite rules and an intercepting server or security rule are the usual causes, and the response names which it looks like. AIOSEO has no sitemap ability of its own.', 'devxpert-mcp' );
 	}
 
 	/**

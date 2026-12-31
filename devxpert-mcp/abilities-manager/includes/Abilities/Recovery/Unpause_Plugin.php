@@ -122,7 +122,7 @@ class Unpause_Plugin extends Ability_Definition {
 				'success'    => false,
 				'unpaused'   => false,
 				'candidates' => $resolved['candidates'],
-				'message'    => __( 'Ambiguous plugin identifier — pass a more specific slug or the full plugin_file value.', 'devxpert-mcp' ),
+				'message'    => __( 'Ambiguous plugin identifier: pass a more specific slug or the full plugin_file value.', 'devxpert-mcp' ),
 			);
 		}
 

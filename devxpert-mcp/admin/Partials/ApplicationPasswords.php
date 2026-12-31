@@ -323,8 +323,8 @@ class ApplicationPasswords {
 				printf(
 					'<tr><td>%s</td><td>%s</td><td>%s</td></tr>',
 					esc_html( (string) ( $pwd['name'] ?? '' ) ),
-					esc_html( isset( $pwd['created'] ) ? gmdate( 'Y-m-d H:i', (int) $pwd['created'] ) : '—' ),
-					esc_html( isset( $pwd['last_used'] ) && $pwd['last_used'] ? gmdate( 'Y-m-d H:i', (int) $pwd['last_used'] ) : '—' )
+					esc_html( isset( $pwd['created'] ) ? gmdate( 'Y-m-d H:i', (int) $pwd['created'] ) : '-' ),
+					esc_html( isset( $pwd['last_used'] ) && $pwd['last_used'] ? gmdate( 'Y-m-d H:i', (int) $pwd['last_used'] ) : '-' )
 				);
 			}
 			echo '</tbody></table>';

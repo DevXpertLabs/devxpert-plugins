@@ -64,7 +64,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-updraftplus',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — UpdraftPlus', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: UpdraftPlus', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for UpdraftPlus: what backups exist, how recent they are, whether they are exposed, and taking or restoring one.', 'devxpert-mcp' ),
 			)
 		);

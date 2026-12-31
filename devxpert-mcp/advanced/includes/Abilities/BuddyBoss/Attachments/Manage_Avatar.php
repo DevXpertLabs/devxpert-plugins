@@ -45,7 +45,7 @@ final class Manage_Avatar extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-avatar',
 			'args'           => array(
 				'label'               => __( 'Read or remove a member or group avatar or cover image', 'devxpert-mcp' ),
-				'description'         => __( 'Reads or removes profile pictures and cover images, for either a member or a group. Uploading a NEW image is not possible here — BuddyBoss requires a multipart file upload that a JSON call cannot make, so images must be set through the site. action=get reports the current image and whether it is the default; action=delete removes it and falls back to the default. Deleting discards the original file: the member or group can upload a new picture, but the old one is not recoverable.', 'devxpert-mcp' ),
+				'description'         => __( 'Reads or removes profile pictures and cover images, for either a member or a group. Uploading a NEW image is not possible here: BuddyBoss requires a multipart file upload that a JSON call cannot make, so images must be set through the site. action=get reports the current image and whether it is the default; action=delete removes it and falls back to the default. Deleting discards the original file: the member or group can upload a new picture, but the old one is not recoverable.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -162,7 +162,7 @@ final class Manage_Avatar extends Ability_Definition {
 				// confidently-wrong answer this suite tries not to produce.
 				$data['is_default'] = ! $this->has_custom_image( $owner_type, $object_id, $image );
 			} else {
-				$data['note'] = __( 'Reset to the default image. The original file has been discarded and cannot be restored — a new one must be uploaded through the site.', 'devxpert-mcp' );
+				$data['note'] = __( 'Reset to the default image. The original file has been discarded and cannot be restored: a new one must be uploaded through the site.', 'devxpert-mcp' );
 			}
 
 			return BuddyBoss_Guard::success( $data );

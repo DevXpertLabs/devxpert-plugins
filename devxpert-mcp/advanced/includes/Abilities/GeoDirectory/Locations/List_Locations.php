@@ -45,7 +45,7 @@ final class List_Locations extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/list-locations',
 			'args'           => array(
 				'label'               => __( 'List GeoDirectory locations', 'devxpert-mcp' ),
-				'description'         => __( 'List the countries, regions, cities, or neighbourhoods configured on this site. Requires the Location Manager add-on. Note that countries, regions and cities are not separate records — each row is a city carrying its region and country, so the country and region views are projections over the same data.', 'devxpert-mcp' ),
+				'description'         => __( 'List the countries, regions, cities, or neighbourhoods configured on this site. Requires the Location Manager add-on. Note that countries, regions and cities are not separate records: each row is a city carrying its region and country, so the country and region views are projections over the same data.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -178,7 +178,7 @@ final class List_Locations extends Ability_Definition {
 				);
 
 				if ( in_array( $type, array( 'countries', 'regions' ), true ) ) {
-					$envelope['data']['note'] = __( 'Countries and regions are projections over the city rows in post_locations, not records of their own — there is no id to update or delete at this level.', 'devxpert-mcp' );
+					$envelope['data']['note'] = __( 'Countries and regions are projections over the city rows in post_locations, not records of their own: there is no id to update or delete at this level.', 'devxpert-mcp' );
 				}
 			}
 

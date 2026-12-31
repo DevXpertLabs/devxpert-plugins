@@ -58,7 +58,7 @@ final class Category_Registrar {
 		wp_register_ability_category(
 			'devxpert-store',
 			array(
-				'label'       => __( 'Devxpert Abilities Manager — Store', 'devxpert-mcp' ),
+				'label'       => __( 'Devxpert Abilities Manager: Store', 'devxpert-mcp' ),
 				'description' => __( 'Abilities for the store: the catalogue, stock, orders, customers and store health.', 'devxpert-mcp' ),
 			)
 		);

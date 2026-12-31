@@ -30,7 +30,7 @@ final class List_Tickets extends Base_Event_Tickets_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Every ticket on a post, across all active providers, with the full capacity picture: the number, whether it is unlimited, which capacity mode it uses, and how many are sold, pending and still available. Capacity is not a single number in Event Tickets — a ticket can keep its own stock, draw from a shared event pool, draw from that pool up to a cap, or be unlimited — so all of it is reported rather than flattened.',
+			'Every ticket on a post, across all active providers, with the full capacity picture: the number, whether it is unlimited, which capacity mode it uses, and how many are sold, pending and still available. Capacity is not a single number in Event Tickets (a ticket can keep its own stock, draw from a shared event pool, draw from that pool up to a cap, or be unlimited) so all of it is reported rather than flattened.',
 			'devxpert-mcp'
 		);
 	}

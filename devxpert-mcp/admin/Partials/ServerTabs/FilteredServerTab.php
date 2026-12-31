@@ -220,7 +220,7 @@ final class FilteredServerTab extends AbstractServerTab {
 		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: third-party callback failures MUST reach the site administrator's debug.log.
 		error_log(
 			sprintf(
-				'[devxpert-mcp] Feature 019 — third-party %1$s for tab "%2$s" threw %3$s: %4$s in %5$s:%6$d',
+				'[devxpert-mcp] Feature 019: third-party %1$s for tab "%2$s" threw %3$s: %4$s in %5$s:%6$d',
 				$origin,
 				$this->slug(),
 				get_class( $t ),

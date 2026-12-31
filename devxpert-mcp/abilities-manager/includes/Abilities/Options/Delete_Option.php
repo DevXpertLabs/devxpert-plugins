@@ -29,7 +29,7 @@ class Delete_Option extends Ability_Definition {
 			'name' => 'options/delete-option',
 			'args' => array(
 				'label'               => __( 'Delete Option', 'devxpert-mcp' ),
-				'description'         => __( 'Delete a wp_options row via delete_option(). Idempotent — succeeds even if the option does not exist.', 'devxpert-mcp' ),
+				'description'         => __( 'Delete a wp_options row via delete_option(). Idempotent: succeeds even if the option does not exist.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-options',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

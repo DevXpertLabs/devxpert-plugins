@@ -31,7 +31,7 @@ final class Get_Batch_Chunks extends Ability_Definition {
 			'name'           => MailerPress_Guard::NAME_PREFIX . '/get-batch-chunks',
 			'args'           => array(
 				'label'               => __( 'Get MailerPress batch chunks', 'devxpert-mcp' ),
-				'description'         => __( 'Debug-oriented drill-down into a send batch\'s chunks (unit of Action Scheduler dispatch). Useful when a batch stalls — inspect which chunks are pending / processing / completed and their scheduled_at times.', 'devxpert-mcp' ),
+				'description'         => __( 'Debug-oriented drill-down into a send batch\'s chunks (unit of Action Scheduler dispatch). Useful when a batch stalls: inspect which chunks are pending / processing / completed and their scheduled_at times.', 'devxpert-mcp' ),
 				'category'            => MailerPress_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

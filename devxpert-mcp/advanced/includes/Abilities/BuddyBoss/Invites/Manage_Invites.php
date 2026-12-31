@@ -38,7 +38,7 @@ final class Manage_Invites extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-invites',
 			'args'           => array(
 				'label'               => __( 'List, send or cancel email invitations to join the site', 'devxpert-mcp' ),
-				'description'         => __( 'Invites people who are NOT yet members, by email address. This is different from manage-group-invites, which moves existing members into a group — this one sends mail to strangers. Sending cannot be undone: cancelling an invitation afterwards removes the record but not the email that already arrived, and there is no recall. action=list shows outstanding invitations, send issues them, cancel removes a pending one.', 'devxpert-mcp' ),
+				'description'         => __( 'Invites people who are NOT yet members, by email address. This is different from manage-group-invites, which moves existing members into a group: this one sends mail to strangers. Sending cannot be undone: cancelling an invitation afterwards removes the record but not the email that already arrived, and there is no recall. action=list shows outstanding invitations, send issues them, cancel removes a pending one.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -206,7 +206,7 @@ final class Manage_Invites extends Ability_Definition {
 					return BuddyBoss_Guard::failure(
 						sprintf(
 							/* translators: %s: the invalid address */
-							__( '"%s" is not a valid email address. Nothing was sent — fix it and re-send the whole batch.', 'devxpert-mcp' ),
+							__( '"%s" is not a valid email address. Nothing was sent: fix it and re-send the whole batch.', 'devxpert-mcp' ),
 							$email
 						),
 						'devxpert_invalid_email'

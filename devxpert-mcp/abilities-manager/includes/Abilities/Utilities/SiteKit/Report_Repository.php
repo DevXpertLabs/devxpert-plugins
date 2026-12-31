@@ -110,7 +110,7 @@ final class Report_Repository {
 		if ( ! is_array( $metrics ) || array() === $metrics ) {
 			return new WP_Error(
 				'invalid_input',
-				__( 'metrics is required — Analytics cannot run a report without at least one. Common choices: sessions, totalUsers, screenPageViews, engagementRate.', 'devxpert-mcp' )
+				__( 'metrics is required: Analytics cannot run a report without at least one. Common choices: sessions, totalUsers, screenPageViews, engagementRate.', 'devxpert-mcp' )
 			);
 		}
 

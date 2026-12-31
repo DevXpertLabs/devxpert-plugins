@@ -35,7 +35,7 @@ class Copy_Lane_Settings extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Copy the spacing settings of one lane onto its siblings in the same row, so lanes that should match actually do. Pass source_id as the lane to copy from; without it the first lane in the row is used. Copies padding, margin and width only — content and every other setting are left alone.', 'devxpert-mcp' );
+		return __( 'Copy the spacing settings of one lane onto its siblings in the same row, so lanes that should match actually do. Pass source_id as the lane to copy from; without it the first lane in the row is used. Copies padding, margin and width only: content and every other setting are left alone.', 'devxpert-mcp' );
 	}
 
 	protected function is_destructive(): bool {

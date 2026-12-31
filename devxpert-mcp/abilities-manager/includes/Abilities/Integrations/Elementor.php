@@ -81,7 +81,7 @@ final class Elementor implements Devxpert_Toolset_Integration, Devxpert_Toolset_
 	 */
 	public function toolset_description(): string {
 		return __(
-			'Work with Elementor: build and edit pages, manage templates and global widgets, read form submissions, manage custom code and site settings, clear its cache and toggle maintenance mode. Covers both the abilities this plugin provides and the ones Elementor registers itself. Elementor stores its pages as its own JSON document, not as post_content — use this tool rather than the Content or Blocks tools for anything on an Elementor page. Only present when Elementor is active. action=discover lists this group; action=info returns schemas; action=execute runs one ability.',
+			'Work with Elementor: build and edit pages, manage templates and global widgets, read form submissions, manage custom code and site settings, clear its cache and toggle maintenance mode. Covers both the abilities this plugin provides and the ones Elementor registers itself. Elementor stores its pages as its own JSON document, not as post_content: use this tool rather than the Content or Blocks tools for anything on an Elementor page. Only present when Elementor is active. action=discover lists this group; action=info returns schemas; action=execute runs one ability.',
 			'devxpert-mcp'
 		);
 	}

@@ -29,7 +29,7 @@ class Find_Form extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Find a form by its exact title or by the hash used in its shortcode, and return its summary. Use this when you know what a form is called but not its id — for example when a person says "the contact form" or pastes a shortcode.', 'devxpert-mcp' );
+		return __( 'Find a form by its exact title or by the hash used in its shortcode, and return its summary. Use this when you know what a form is called but not its id: for example when a person says "the contact form" or pastes a shortcode.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

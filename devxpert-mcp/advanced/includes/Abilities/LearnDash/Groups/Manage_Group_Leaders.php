@@ -39,7 +39,7 @@ final class Manage_Group_Leaders extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/manage-group-leaders',
 			'args'           => array(
 				'label'               => __( 'Add or remove LearnDash group leaders', 'devxpert-mcp' ),
-				'description'         => __( 'Add or remove the users who lead a group. Pass add and/or remove as arrays of user ids, logins or email addresses — this is incremental, so leaders you do not mention keep their role. Leading a group does not grant the leader the group\'s course access; use manage-group-membership for that. A leader normally needs the group_leader role to use their permissions, and the response warns when someone was added who does not have it.', 'devxpert-mcp' ),
+				'description'         => __( 'Add or remove the users who lead a group. Pass add and/or remove as arrays of user ids, logins or email addresses: this is incremental, so leaders you do not mention keep their role. Leading a group does not grant the leader the group\'s course access; use manage-group-membership for that. A leader normally needs the group_leader role to use their permissions, and the response warns when someone was added who does not have it.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -57,12 +57,12 @@ final class Manage_Group_Leaders extends Ability_Definition {
 						'add'      => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => array( 'string', 'integer' ) ),
-							'description' => 'Users to make leaders — ids, logins or email addresses.',
+							'description' => 'Users to make leaders: ids, logins or email addresses.',
 						),
 						'remove'   => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => array( 'string', 'integer' ) ),
-							'description' => 'Users to stop being leaders — ids, logins or email addresses.',
+							'description' => 'Users to stop being leaders: ids, logins or email addresses.',
 						),
 					),
 				),

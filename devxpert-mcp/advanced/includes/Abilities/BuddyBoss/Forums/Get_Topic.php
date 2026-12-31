@@ -35,7 +35,7 @@ final class Get_Topic extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/get-topic',
 			'args'           => array(
 				'label'               => __( 'Get one topic with its replies', 'devxpert-mcp' ),
-				'description'         => __( 'Returns a single discussion topic — title, body, forum, author, status, sticky and closed flags — together with its replies in order. The replies carry the ids that manage-reply and the reply moderation actions need, and their count is what restructure-topic reports before a merge, since merging re-parents every reply and cannot be undone. Set include_replies false for the topic alone.', 'devxpert-mcp' ),
+				'description'         => __( 'Returns a single discussion topic (title, body, forum, author, status, sticky and closed flags) together with its replies in order. The replies carry the ids that manage-reply and the reply moderation actions need, and their count is what restructure-topic reports before a merge, since merging re-parents every reply and cannot be undone. Set include_replies false for the topic alone.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

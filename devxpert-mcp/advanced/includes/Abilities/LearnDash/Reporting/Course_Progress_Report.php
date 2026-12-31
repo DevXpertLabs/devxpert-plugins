@@ -37,7 +37,7 @@ final class Course_Progress_Report extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/course-progress-report',
 			'args'           => array(
 				'label'               => __( 'Report progress for everyone in a LearnDash course', 'devxpert-mcp' ),
-				'description'         => __( 'Report how far every learner in one course has got: their status, completed step count and percentage, plus cohort totals for how many have not started, are in progress, or have finished. Administrators are excluded by default because they can open every course. Paginated — raise per_page for a larger cohort, or filter to one group with group_id.', 'devxpert-mcp' ),
+				'description'         => __( 'Report how far every learner in one course has got: their status, completed step count and percentage, plus cohort totals for how many have not started, are in progress, or have finished. Administrators are excluded by default because they can open every course. Paginated: raise per_page for a larger cohort, or filter to one group with group_id.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

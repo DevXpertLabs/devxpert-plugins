@@ -27,7 +27,7 @@ final class List_Cache_Exclusions extends Base_Settings_Read_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Read all six cache exclusion lists at once — URIs, categories, tags, cookies, user agents and roles — plus the forced-cache and forced-private URI lists and the dropped query strings. Use litespeed/update-cache-exclusions to change one list.',
+			'Read all six cache exclusion lists at once (URIs, categories, tags, cookies, user agents and roles) plus the forced-cache and forced-private URI lists and the dropped query strings. Use litespeed/update-cache-exclusions to change one list.',
 			'devxpert-mcp'
 		);
 	}

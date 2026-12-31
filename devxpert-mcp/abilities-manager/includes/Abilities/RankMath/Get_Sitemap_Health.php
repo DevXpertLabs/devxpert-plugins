@@ -42,7 +42,7 @@ class Get_Sitemap_Health extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Return live Rank Math sitemap state: module status, which post types and taxonomies are included, whether the sitemap_index.xml rewrite rule is actually persisted, whether the file cache is enabled, and a live fetch of the index. Use this when the sitemap 404s despite looking correctly configured — a missing rewrite rule is the usual cause, fixable with rank-math/set-module-status.', 'devxpert-mcp' );
+		return __( 'Return live Rank Math sitemap state: module status, which post types and taxonomies are included, whether the sitemap_index.xml rewrite rule is actually persisted, whether the file cache is enabled, and a live fetch of the index. Use this when the sitemap 404s despite looking correctly configured: a missing rewrite rule is the usual cause, fixable with rank-math/set-module-status.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {

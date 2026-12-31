@@ -154,7 +154,7 @@ final class Site_Tools_Ability {
 			'label' => (string) $site['label'],
 			'count' => count( $tools ),
 			'tools' => $tools,
-			'hint'  => __( 'Call "fleet/tool-info" with this site and one of these tool names for its full input schema, then "fleet/call-site" to run it here or "fleet/ask-sites" to run it across several. Sites do not all offer the same tools — check another with "fleet/site-tools" rather than assuming. Where "flags" is missing the site published nothing about that tool\'s risk; it does not mean the tool is safe.', 'devxpert-mcp' ),
+			'hint'  => __( 'Call "fleet/tool-info" with this site and one of these tool names for its full input schema, then "fleet/call-site" to run it here or "fleet/ask-sites" to run it across several. Sites do not all offer the same tools: check another with "fleet/site-tools" rather than assuming. Where "flags" is missing the site published nothing about that tool\'s risk; it does not mean the tool is safe.', 'devxpert-mcp' ),
 		);
 	}
 }

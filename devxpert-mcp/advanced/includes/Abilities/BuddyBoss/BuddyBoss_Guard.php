@@ -68,7 +68,7 @@ final class BuddyBoss_Guard {
 	/**
 	 * Human-readable category label for the abilities-manager UI.
 	 */
-	public const CATEGORY_LABEL = 'Devxpert — BuddyBoss';
+	public const CATEGORY_LABEL = 'Devxpert: BuddyBoss';
 
 	/**
 	 * Top-level `tab_group` for the abilities-manager Integrations page.
@@ -434,7 +434,7 @@ final class BuddyBoss_Guard {
 		if ( 'media' === $component ) {
 			// Worth saying, because documents and videos have their own
 			// abilities but no component of their own to switch on.
-			$extra = ' ' . __( 'Documents and videos are part of this component too — BuddyBoss keeps all three switched together.', 'devxpert-mcp' );
+			$extra = ' ' . __( 'Documents and videos are part of this component too: BuddyBoss keeps all three switched together.', 'devxpert-mcp' );
 		}
 
 		return array(

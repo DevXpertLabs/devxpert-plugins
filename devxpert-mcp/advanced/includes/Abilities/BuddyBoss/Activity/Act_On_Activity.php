@@ -41,7 +41,7 @@ final class Act_On_Activity extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/act-on-activity',
 			'args'           => array(
 				'label'               => __( 'Favourite or spam-flag an activity item', 'devxpert-mcp' ),
-				'description'         => __( 'Sets whether an activity item is favourited or marked as spam. Pass the state you want as a boolean; both are safe to retry, because the item is read first and nothing is sent when it is already in that state. Marking as spam is the REVERSIBLE way to take something out of the feeds — the item survives and can be unmarked — so prefer it to delete-activity, which is permanent and also destroys every comment on the item.', 'devxpert-mcp' ),
+				'description'         => __( 'Sets whether an activity item is favourited or marked as spam. Pass the state you want as a boolean; both are safe to retry, because the item is read first and nothing is sent when it is already in that state. Marking as spam is the REVERSIBLE way to take something out of the feeds (the item survives and can be unmarked) so prefer it to delete-activity, which is permanent and also destroys every comment on the item.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

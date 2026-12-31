@@ -35,7 +35,7 @@ class Normalize_Responsive_Values extends Base_Audit_Ability {
 	}
 
 	protected function audit_description(): string {
-		return __( 'Remove tablet and mobile overrides that repeat the desktop value exactly. These are usually left behind by editing at one breakpoint and then changing your mind — they do nothing visually, but they pin the value so later desktop changes stop cascading down. Overrides that genuinely differ are kept.', 'devxpert-mcp' );
+		return __( 'Remove tablet and mobile overrides that repeat the desktop value exactly. These are usually left behind by editing at one breakpoint and then changing your mind: they do nothing visually, but they pin the value so later desktop changes stop cascading down. Overrides that genuinely differ are kept.', 'devxpert-mcp' );
 	}
 
 	protected function is_destructive(): bool {

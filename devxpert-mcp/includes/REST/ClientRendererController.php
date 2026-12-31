@@ -259,7 +259,7 @@ final class ClientRendererController {
 		}
 
 		$app_name = sprintf(
-			'Devxpert MCP — %1$s (server #%2$d)',
+			'Devxpert MCP: %1$s (server #%2$d)',
 			$client_slug,
 			$server_id
 		);

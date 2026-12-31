@@ -58,7 +58,7 @@ final class GeoDirectory_Guard {
 	/**
 	 * Human-readable category label for the abilities-manager UI.
 	 */
-	public const CATEGORY_LABEL = 'Devxpert — GeoDirectory';
+	public const CATEGORY_LABEL = 'Devxpert: GeoDirectory';
 
 	/**
 	 * Top-level `tab_group` for the abilities-manager Integrations page.

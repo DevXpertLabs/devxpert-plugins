@@ -43,7 +43,7 @@ final class Assign_Directory_Page extends Ability_Definition {
 			'name'           => GeoDirectory_Guard::NAME_PREFIX . '/assign-directory-page',
 			'args'           => array(
 				'label'               => __( 'Assign a GeoDirectory directory page', 'devxpert-mcp' ),
-				'description'         => __( 'Point a GeoDirectory role — Add Listing, Search, Location, Details, Archive, or Archive Item — at a different WordPress page. Use this after building a custom page to make it the live one. Call geodirectory/list-directory-pages first to see current assignments. Note that add/details/archive/archive_item can be set per listing type, and a per-type override beats the site-wide value.', 'devxpert-mcp' ),
+				'description'         => __( 'Point a GeoDirectory role (Add Listing, Search, Location, Details, Archive, or Archive Item) at a different WordPress page. Use this after building a custom page to make it the live one. Call geodirectory/list-directory-pages first to see current assignments. Note that add/details/archive/archive_item can be set per listing type, and a per-type override beats the site-wide value.', 'devxpert-mcp' ),
 				'category'            => GeoDirectory_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

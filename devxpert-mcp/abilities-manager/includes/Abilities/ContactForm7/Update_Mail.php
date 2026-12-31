@@ -35,7 +35,7 @@ class Update_Mail extends Base_Contact_Form_7_Ability {
 	}
 
 	protected function ability_description(): string {
-		return __( 'Change fields of one mail template, merging into what is already there — fields you omit keep their current values. Use contact-form-7/list-mail-tags to see which tags this form provides before writing a body. Changing the recipient requires confirm: true, because that decides where every submission is delivered and a wrong address fails silently: the visitor still sees a success message.', 'devxpert-mcp' );
+		return __( 'Change fields of one mail template, merging into what is already there: fields you omit keep their current values. Use contact-form-7/list-mail-tags to see which tags this form provides before writing a body. Changing the recipient requires confirm: true, because that decides where every submission is delivered and a wrong address fails silently: the visitor still sees a success message.', 'devxpert-mcp' );
 	}
 
 	protected function sub_group(): string {
@@ -211,7 +211,7 @@ class Update_Mail extends Base_Contact_Form_7_Ability {
 				)
 				: sprintf(
 					/* translators: 1: mail or mail_2, 2: comma-separated field names, 3: comma-separated field names */
-					__( 'Updated %1$s: %2$s. Sanitising changed what was stored for: %3$s — read the returned mail before assuming it says what you sent.', 'devxpert-mcp' ),
+					__( 'Updated %1$s: %2$s. Sanitising changed what was stored for: %3$s; read the returned mail before assuming it says what you sent.', 'devxpert-mcp' ),
 					$which,
 					implode( ', ', $updated ),
 					implode( ', ', $sanitised )

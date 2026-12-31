@@ -58,7 +58,7 @@ final class Ask_Sites_Ability {
 			self::SLUG,
 			array(
 				'label'               => __( 'Run a tool across several managed sites', 'devxpert-mcp' ),
-				'description'         => __( 'Run the same tool on several managed sites at once and return one answer. Name the sites with a list of site keys from "fleet/list-sites", or "all". Anything that changes a site is refused on the first call and answered with the list of sites it would affect — show that to the person, then repeat with confirmed=true. Sites do not all offer the same tools, so check with "fleet/site-tools" before assuming. For a single site, "fleet/call-site" is simpler.', 'devxpert-mcp' ),
+				'description'         => __( 'Run the same tool on several managed sites at once and return one answer. Name the sites with a list of site keys from "fleet/list-sites", or "all". Anything that changes a site is refused on the first call and answered with the list of sites it would affect: show that to the person, then repeat with confirmed=true. Sites do not all offer the same tools, so check with "fleet/site-tools" before assuming. For a single site, "fleet/call-site" is simpler.', 'devxpert-mcp' ),
 				'category'            => Ability_Support::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -89,19 +89,19 @@ final class Ask_Sites_Ability {
 						'idempotency_key' => array(
 							'type'        => 'string',
 							'maxLength'   => 64,
-							'description' => 'Optional, and worth setting on anything that changes a site. Pick a string for this request and reuse it if the call has to be retried: a retry carrying the same key carries on the SAME job instead of starting a second one over the same sites. A call that times out on your side may well have started — without a key, retrying it runs the change twice.',
+							'description' => 'Optional, and worth setting on anything that changes a site. Pick a string for this request and reuse it if the call has to be retried: a retry carrying the same key carries on the SAME job instead of starting a second one over the same sites. A call that times out on your side may well have started: without a key, retrying it runs the change twice.',
 						),
 						'job'             => array(
 							'type'        => 'string',
-							'description' => 'Carry on an unfinished run. A reply that is not finished hands back a "resume" object — send it back exactly as given. Everything else is ignored when this is set, and no site already done is touched again.',
+							'description' => 'Carry on an unfinished run. A reply that is not finished hands back a "resume" object: send it back exactly as given. Everything else is ignored when this is set, and no site already done is touched again.',
 						),
 						'chunk'           => array(
 							'type'        => 'object',
-							'description' => 'Optional, for work too large for one call to a single site: name one list argument to apply in slices, e.g. {"argument": "plugins", "size": 3}. Each site then advances through its own list a slice per round. Only set this for an argument where applying a subset is meaningful — splitting a list that REPLACES something (a user\'s roles, say) would leave each site holding only the last slice.',
+							'description' => 'Optional, for work too large for one call to a single site: name one list argument to apply in slices, e.g. {"argument": "plugins", "size": 3}. Each site then advances through its own list a slice per round. Only set this for an argument where applying a subset is meaningful: splitting a list that REPLACES something (a user\'s roles, say) would leave each site holding only the last slice.',
 							'properties'  => array(
 								'argument' => array(
 									'type'        => 'string',
-									'description' => 'Where the list is. A dotted path when it is nested — for a toolset call that is usually "parameters.<name>", e.g. "parameters.plugins".',
+									'description' => 'Where the list is. A dotted path when it is nested: for a toolset call that is usually "parameters.<name>", e.g. "parameters.plugins".',
 								),
 								'size'     => array(
 									'type'        => 'integer',
@@ -177,7 +177,7 @@ final class Ask_Sites_Ability {
 		if ( '' === $tool ) {
 			return new WP_Error(
 				'devxpert_pro_fleet_no_tool',
-				__( 'Name the tool to run. Call "fleet/site-tools" for the names a site offers — this hub does not know what any site can do.', 'devxpert-mcp' ),
+				__( 'Name the tool to run. Call "fleet/site-tools" for the names a site offers: this hub does not know what any site can do.', 'devxpert-mcp' ),
 				array( 'status' => 400 )
 			);
 		}

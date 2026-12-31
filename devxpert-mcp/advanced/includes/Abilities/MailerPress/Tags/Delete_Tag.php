@@ -116,7 +116,7 @@ final class Delete_Tag extends Ability_Definition {
 			if ( '' === $actual_name ) {
 				return array(
 					'success'    => false,
-					'message'    => sprintf( /* translators: %d: tag id */ __( 'Guardrail lookup failed — tag id %d not found in the first 200 tags. Delete aborted.', 'devxpert-mcp' ), $id ),
+					'message'    => sprintf( /* translators: %d: tag id */ __( 'Guardrail lookup failed: tag id %d not found in the first 200 tags. Delete aborted.', 'devxpert-mcp' ), $id ),
 					'error_code' => 'delete_guardrail_lookup_failed',
 				);
 			}

@@ -37,7 +37,7 @@ class Create_Font_Family extends Ability_Definition {
 			'name' => 'fonts/create-font-family',
 			'args' => array(
 				'label'               => __( 'Create Font Family', 'devxpert-mcp' ),
-				'description'         => __( 'Create a Font Library font family (wp_font_family CPT). Requires name, slug, and fontFamily — matches the theme.json font family preset shape.', 'devxpert-mcp' ),
+				'description'         => __( 'Create a Font Library font family (wp_font_family CPT). Requires name, slug, and fontFamily: matches the theme.json font family preset shape.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-fonts',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

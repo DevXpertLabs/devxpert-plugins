@@ -33,7 +33,7 @@ class Delete_Font_Family extends Ability_Definition {
 			'name' => 'fonts/delete-font-family',
 			'args' => array(
 				'label'               => __( 'Delete Font Family', 'devxpert-mcp' ),
-				'description'         => __( 'Permanently delete a Font Library font family and all of its child font faces. Trash is not supported for font CPTs — deletion is immediate.', 'devxpert-mcp' ),
+				'description'         => __( 'Permanently delete a Font Library font family and all of its child font faces. Trash is not supported for font CPTs: deletion is immediate.', 'devxpert-mcp' ),
 				'category'            => 'devxpert-fonts',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

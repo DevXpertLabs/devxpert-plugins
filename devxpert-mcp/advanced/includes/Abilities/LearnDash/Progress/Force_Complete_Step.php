@@ -41,7 +41,7 @@ final class Force_Complete_Step extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/force-complete-step',
 			'args'           => array(
 				'label'               => __( 'Force a LearnDash step complete, bypassing requirements (destructive)', 'devxpert-mcp' ),
-				'description'         => __( 'Mark a step complete for a learner while skipping every requirement LearnDash would normally enforce: prerequisites, required quizzes, assignment approval and video progression. DESTRUCTIVE — it records a completion the learner did not earn, and completing the last step this way can issue a certificate. Requires confirm_bypass_requirements=true. Try mark-step-complete first; it reports plainly when a requirement is blocking, and that reason is usually worth knowing before overriding it.', 'devxpert-mcp' ),
+				'description'         => __( 'Mark a step complete for a learner while skipping every requirement LearnDash would normally enforce: prerequisites, required quizzes, assignment approval and video progression. DESTRUCTIVE: it records a completion the learner did not earn, and completing the last step this way can issue a certificate. Requires confirm_bypass_requirements=true. Try mark-step-complete first; it reports plainly when a requirement is blocking, and that reason is usually worth knowing before overriding it.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -53,7 +53,7 @@ final class Force_Complete_Step extends Ability_Definition {
 					'properties' => array(
 						'user'                        => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'step_id'                     => array(
 							'type'        => 'integer',

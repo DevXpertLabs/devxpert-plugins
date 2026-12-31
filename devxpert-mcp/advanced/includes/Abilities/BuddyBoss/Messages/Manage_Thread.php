@@ -37,7 +37,7 @@ final class Manage_Thread extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-thread',
 			'args'           => array(
 				'label'               => __( 'Mark a thread read, unread, starred or archived', 'devxpert-mcp' ),
-				'description'         => __( 'Changes a thread\'s state for ONE participant. Read state, starring and archiving are all per-person — a thread is never read in itself, only read by somebody — so user_id says whose view is being changed, and changing another member\'s state alters what their inbox shows them without notifying them. Marking a thread read on someone\'s behalf is a reliable way to make them miss it. Use delete-thread to remove a thread from a participant\'s mailbox entirely.', 'devxpert-mcp' ),
+				'description'         => __( 'Changes a thread\'s state for ONE participant. Read state, starring and archiving are all per-person (a thread is never read in itself, only read by somebody) so user_id says whose view is being changed, and changing another member\'s state alters what their inbox shows them without notifying them. Marking a thread read on someone\'s behalf is a reliable way to make them miss it. Use delete-thread to remove a thread from a participant\'s mailbox entirely.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {

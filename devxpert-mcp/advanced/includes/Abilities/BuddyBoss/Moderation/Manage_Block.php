@@ -42,7 +42,7 @@ final class Manage_Block extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-block',
 			'args'           => array(
 				'label'               => __( 'Block or unblock a member for the current account', 'devxpert-mcp' ),
-				'description'         => __( 'Blocks or unblocks a member on behalf of the account running this request. IMPORTANT: BuddyBoss blocking is personal, not administrative. It hides that member from this one account\'s feeds and messages; it does not suspend them, hide their content from anyone else, or stop them posting. If the intent is to stop somebody affecting the whole community, this is not the tool — use manage-group-membership to ban them from groups, act-on-activity to spam their posts, or wp-admin for suspension. Unblocking is safe and loses nothing.', 'devxpert-mcp' ),
+				'description'         => __( 'Blocks or unblocks a member on behalf of the account running this request. IMPORTANT: BuddyBoss blocking is personal, not administrative. It hides that member from this one account\'s feeds and messages; it does not suspend them, hide their content from anyone else, or stop them posting. If the intent is to stop somebody affecting the whole community, this is not the tool: use manage-group-membership to ban them from groups, act-on-activity to spam their posts, or wp-admin for suspension. Unblocking is safe and loses nothing.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -165,7 +165,7 @@ final class Manage_Block extends Ability_Definition {
 				// is not a personal block to undo.
 				$envelope['message'] = sprintf(
 					/* translators: %s: the underlying message */
-					__( '%s If this record was hidden site-wide, it is an administrative suspension rather than a personal block and cannot be lifted through this route — use wp-admin.', 'devxpert-mcp' ),
+					__( '%s If this record was hidden site-wide, it is an administrative suspension rather than a personal block and cannot be lifted through this route: use wp-admin.', 'devxpert-mcp' ),
 					(string) ( $envelope['message'] ?? '' )
 				);
 

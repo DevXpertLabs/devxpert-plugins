@@ -162,7 +162,7 @@ const BackupAuditPanel = ( { data, onSave, statsPath } ) => {
 
 			<h3>{ __( 'Audit log', 'devxpert-mcp' ) }</h3>
 			<p className="description">
-				{ __( 'When enabled, every mutation appends one entry to wp-content/devxpert-file-manager.log — timestamp, ability slug, user, IP, size delta, and (if backups are on) the backup path. Callers can also pass an optional context string on each write to explain the change.', 'devxpert-mcp' ) }
+				{ __( 'When enabled, every mutation appends one entry to wp-content/devxpert-file-manager.log: timestamp, ability slug, user, IP, size delta, and (if backups are on) the backup path. Callers can also pass an optional context string on each write to explain the change.', 'devxpert-mcp' ) }
 			</p>
 			<label>
 				<input type="checkbox" checked={ auditEnabled } onChange={ ( ev ) => setAuditEnabled( ev.target.checked ) } />{ ' ' }

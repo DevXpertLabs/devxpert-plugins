@@ -91,8 +91,8 @@ class Flush_Rewrite_Rules extends Ability_Definition {
 			'success' => true,
 			'hard'    => $hard,
 			'message' => $hard
-				? __( 'Rewrite rules flushed (hard — .htaccess regenerated).', 'devxpert-mcp' )
-				: __( 'Rewrite rules flushed (soft — in-memory only).', 'devxpert-mcp' ),
+				? __( 'Rewrite rules flushed (hard: .htaccess regenerated).', 'devxpert-mcp' )
+				: __( 'Rewrite rules flushed (soft: in-memory only).', 'devxpert-mcp' ),
 		);
 	}
 }

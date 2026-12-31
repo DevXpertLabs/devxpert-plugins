@@ -673,7 +673,7 @@ final class ImportExportTab {
 
 			$detail = '' !== (string) $server['detail'] ? ' (' . (string) $server['detail'] . ')' : '';
 
-			$lines[] = sprintf( '%s — %s%s', (string) $server['slug'], $label, $detail );
+			$lines[] = sprintf( '%s: %s%s', (string) $server['slug'], $label, $detail );
 		}
 
 		$message = implode( '; ', $lines );

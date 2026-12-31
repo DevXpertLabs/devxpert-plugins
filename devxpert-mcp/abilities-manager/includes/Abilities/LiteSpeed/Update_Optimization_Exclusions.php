@@ -30,7 +30,7 @@ final class Update_Optimization_Exclusions extends Base_LiteSpeed_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Add to, remove from, or replace one optimisation exclusion list. Types: css (skip CSS combine), js (skip JS combine), js-defer (skip deferring), js-delay (include in delay), uri (skip optimisation entirely), role, guest-js. This is the correct fix when combining or deferring breaks one script — hold that script back rather than turning the feature off for the whole site.',
+			'Add to, remove from, or replace one optimisation exclusion list. Types: css (skip CSS combine), js (skip JS combine), js-defer (skip deferring), js-delay (include in delay), uri (skip optimisation entirely), role, guest-js. This is the correct fix when combining or deferring breaks one script: hold that script back rather than turning the feature off for the whole site.',
 			'devxpert-mcp'
 		);
 	}
@@ -134,7 +134,7 @@ final class Update_Optimization_Exclusions extends Base_LiteSpeed_Ability {
 			'values'  => $merged,
 			'changed' => array() !== $updated,
 			'message' => array() === $updated
-				? __( 'No change — that list already had those values.', 'devxpert-mcp' )
+				? __( 'No change: that list already had those values.', 'devxpert-mcp' )
 				: sprintf(
 					/* translators: 1: exclusion type, 2: number of entries */
 					__( 'Updated the "%1$s" list; it now has %2$d entr(y/ies).', 'devxpert-mcp' ),

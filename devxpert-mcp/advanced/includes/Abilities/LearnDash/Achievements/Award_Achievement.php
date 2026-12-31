@@ -39,7 +39,7 @@ final class Award_Achievement extends Ability_Definition {
 			'name'           => LearnDash_Guard::NAME_PREFIX . '/award-achievement',
 			'args'           => array(
 				'label'               => __( 'Award a LearnDash achievement to a learner', 'devxpert-mcp' ),
-				'description'         => __( 'Give a specific badge to a specific learner, bypassing its trigger. Use this to grant an achievement manually; the learner does not have to have met the condition. The badge\'s own points are recorded with the award. Respects the achievement\'s occurrence limit by default — pass ignore_limit=true to award beyond it. Pass the learner as a user id, login or email.', 'devxpert-mcp' ),
+				'description'         => __( 'Give a specific badge to a specific learner, bypassing its trigger. Use this to grant an achievement manually; the learner does not have to have met the condition. The badge\'s own points are recorded with the award. Respects the achievement\'s occurrence limit by default: pass ignore_limit=true to award beyond it. Pass the learner as a user id, login or email.', 'devxpert-mcp' ),
 				'category'            => LearnDash_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -51,7 +51,7 @@ final class Award_Achievement extends Ability_Definition {
 					'properties' => array(
 						'user'           => array(
 							'type'        => array( 'string', 'integer' ),
-							'description' => 'The learner — a user id, login or email address.',
+							'description' => 'The learner: a user id, login or email address.',
 						),
 						'achievement_id' => array(
 							'type'        => 'integer',
@@ -133,7 +133,7 @@ final class Award_Achievement extends Ability_Definition {
 
 			if ( empty( $award_id ) ) {
 				return LearnDash_Guard::failure(
-					__( 'The Achievements add-on refused to record the award. Its awards table may not exist yet — it is only created on activation and on admin_init.', 'devxpert-mcp' ),
+					__( 'The Achievements add-on refused to record the award. Its awards table may not exist yet: it is only created on activation and on admin_init.', 'devxpert-mcp' ),
 					'learndash_award_failed'
 				);
 			}

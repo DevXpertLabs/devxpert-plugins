@@ -27,7 +27,7 @@ final class MailerPress_Pro_Guard {
 
 	public const PROBE_CLASS   = '\\MailerPressPro\\Core\\Kernel';
 	public const CATEGORY      = 'devxpert-mailerpress-pro';
-	public const CATEGORY_LABEL = 'Devxpert — MailerPress Pro';
+	public const CATEGORY_LABEL = 'Devxpert: MailerPress Pro';
 	public const TAB_GROUP      = 'mailerpress-pro';
 	public const NAME_PREFIX    = 'mailerpress-pro';
 	public const REST_NAMESPACE = 'mailerpress/v1';
@@ -61,7 +61,7 @@ final class MailerPress_Pro_Guard {
 			// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operator-facing diagnostics; the wire body stays sanitized.
 			error_log(
 				sprintf(
-					'devxpert-pro MailerPress Pro ability exception: %s in %s:%d — %s',
+					'devxpert-pro MailerPress Pro ability exception: %s in %s:%d; %s',
 					get_class( $e ),
 					$e->getFile(),
 					$e->getLine(),

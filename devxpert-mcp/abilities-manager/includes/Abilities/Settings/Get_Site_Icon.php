@@ -29,7 +29,7 @@ class Get_Site_Icon extends Ability_Definition {
 			'name' => 'settings/get-site-icon',
 			'args' => array(
 				'label'               => __( 'Get Site Icon', 'devxpert-mcp' ),
-				'description'         => __( 'Returns the current site icon (favicon) — attachment ID plus URLs at the standard sizes (32, 192, 270, 512).', 'devxpert-mcp' ),
+				'description'         => __( 'Returns the current site icon (favicon): attachment ID plus URLs at the standard sizes (32, 192, 270, 512).', 'devxpert-mcp' ),
 				'category'            => 'devxpert-settings',
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function (): bool {

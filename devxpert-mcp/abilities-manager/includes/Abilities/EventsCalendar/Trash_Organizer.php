@@ -30,7 +30,7 @@ final class Trash_Organizer extends Base_Events_Calendar_Ability {
 
 	protected function ability_description(): string {
 		return __(
-			'Move a organizer to the trash. Reports how many events still point at it first — the calendar does not clear those links, so they would be left referencing a trashed post. Trash only, never permanent deletion.',
+			'Move a organizer to the trash. Reports how many events still point at it first: the calendar does not clear those links, so they would be left referencing a trashed post. Trash only, never permanent deletion.',
 			'devxpert-mcp'
 		);
 	}
@@ -74,7 +74,7 @@ final class Trash_Organizer extends Base_Events_Calendar_Ability {
 	}
 
 	protected function confirmation_message(): string {
-		return __( 'Events already linked to this are not updated — they keep pointing at it. Pass confirm: true to proceed.', 'devxpert-mcp' );
+		return __( 'Events already linked to this are not updated: they keep pointing at it. Pass confirm: true to proceed.', 'devxpert-mcp' );
 	}
 
 	protected function run( array $input ) {

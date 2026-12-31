@@ -41,7 +41,7 @@ final class Manage_Profile_Data extends Ability_Definition {
 			'name'           => BuddyBoss_Guard::NAME_PREFIX . '/manage-profile-data',
 			'args'           => array(
 				'label'               => __( 'Set or clear a member\'s profile field answers', 'devxpert-mcp' ),
-				'description'         => __( 'Writes one member\'s answers to profile fields, or clears them. Call list-profile-fields first for the field ids and, just as importantly, their types and permitted options: a value that does not match the field type is accepted without complaint and then displays as nothing. Pass several fields at once with the values array. action=clear empties an answer for this member only — the field itself and everyone else\'s answers are untouched; deleting a field for the whole community is delete-profile-field.', 'devxpert-mcp' ),
+				'description'         => __( 'Writes one member\'s answers to profile fields, or clears them. Call list-profile-fields first for the field ids and, just as importantly, their types and permitted options: a value that does not match the field type is accepted without complaint and then displays as nothing. Pass several fields at once with the values array. action=clear empties an answer for this member only: the field itself and everyone else\'s answers are untouched; deleting a field for the whole community is delete-profile-field.', 'devxpert-mcp' ),
 				'category'            => BuddyBoss_Guard::CATEGORY,
 				'execute_callback'    => array( $this, 'execute' ),
 				'permission_callback' => static function () {
@@ -200,7 +200,7 @@ final class Manage_Profile_Data extends Ability_Definition {
 					'failed'    => $failed,
 					'note'      => empty( $failed )
 						? null
-						: __( 'Some fields were not written. A value whose shape does not match the field type is the usual cause — check the type and options with list-profile-fields.', 'devxpert-mcp' ),
+						: __( 'Some fields were not written. A value whose shape does not match the field type is the usual cause: check the type and options with list-profile-fields.', 'devxpert-mcp' ),
 				)
 			);
 		} catch ( \Throwable $e ) {

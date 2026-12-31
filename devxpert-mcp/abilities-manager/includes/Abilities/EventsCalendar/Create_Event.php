@@ -60,7 +60,7 @@ final class Create_Event extends Base_Events_Calendar_Ability {
 			),
 			'end_date' => array(
 				'type'        => 'string',
-				'description' => __( 'Local end. Must not precede the start — the calendar discards the whole date block if it does, and this ability reports that rather than claiming success.', 'devxpert-mcp' ),
+				'description' => __( 'Local end. Must not precede the start: the calendar discards the whole date block if it does, and this ability reports that rather than claiming success.', 'devxpert-mcp' ),
 			),
 			'all_day' => array(
 				'type'        => 'boolean',

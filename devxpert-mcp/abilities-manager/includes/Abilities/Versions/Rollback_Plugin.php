@@ -66,7 +66,7 @@ class Rollback_Plugin extends Base_Asset_Rollback {
 	 * @return string
 	 */
 	protected function ability_description(): string {
-		return __( 'Move an installed plugin onto a specific version — older or newer — by replacing its files with that version\'s package from WordPress.org, or from a local archive kept by WP Rollback for a privately-hosted plugin. The recovery step for a bad update, and the only way to install a version other than the latest. Settings and database content are untouched; an active plugin stays active. The previous copy is backed up first and restored automatically if the package fails to apply. Requires confirm: true. Run versions/check-asset-rollback first to see what it will affect.', 'devxpert-mcp' );
+		return __( 'Move an installed plugin onto a specific version (older or newer) by replacing its files with that version\'s package from WordPress.org, or from a local archive kept by WP Rollback for a privately-hosted plugin. The recovery step for a bad update, and the only way to install a version other than the latest. Settings and database content are untouched; an active plugin stays active. The previous copy is backed up first and restored automatically if the package fails to apply. Requires confirm: true. Run versions/check-asset-rollback first to see what it will affect.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -74,7 +74,7 @@ class Rollback_Plugin extends Base_Asset_Rollback {
 	 * @return string
 	 */
 	protected function confirmation_message(): string {
-		return __( 'This replaces the plugin\'s files with a different version. Settings and database content are kept, and the previous copy is restored automatically if the package fails to apply — but a version change can break a site whose other plugins expect the current one. Pass confirm: true to proceed.', 'devxpert-mcp' );
+		return __( 'This replaces the plugin\'s files with a different version. Settings and database content are kept, and the previous copy is restored automatically if the package fails to apply: but a version change can break a site whose other plugins expect the current one. Pass confirm: true to proceed.', 'devxpert-mcp' );
 	}
 
 	/**
@@ -139,7 +139,7 @@ class Rollback_Plugin extends Base_Asset_Rollback {
 		);
 
 		if ( $was_active && ! $reactivated ) {
-			$fields['message'] .= ' ' . __( 'It was active before the change but could not be reactivated — the version you moved to may be incompatible with this site. Check it before activating manually.', 'devxpert-mcp' );
+			$fields['message'] .= ' ' . __( 'It was active before the change but could not be reactivated: the version you moved to may be incompatible with this site. Check it before activating manually.', 'devxpert-mcp' );
 		}
 
 		return $fields;

@@ -125,17 +125,17 @@ final class Settings_Registry {
 			'search-appearance-global'   => array(
 				'path'       => array( 'searchAppearance', 'global' ),
 				'capability' => 'aioseo_search_appearance_settings',
-				'label'      => __( 'Search appearance — global', 'devxpert-mcp' ),
+				'label'      => __( 'Search appearance: global', 'devxpert-mcp' ),
 			),
 			'search-appearance-advanced' => array(
 				'path'       => array( 'searchAppearance', 'advanced' ),
 				'capability' => 'aioseo_search_appearance_settings',
-				'label'      => __( 'Search appearance — advanced', 'devxpert-mcp' ),
+				'label'      => __( 'Search appearance: advanced', 'devxpert-mcp' ),
 			),
 			'search-appearance-archives' => array(
 				'path'       => array( 'searchAppearance', 'archives' ),
 				'capability' => 'aioseo_search_appearance_settings',
-				'label'      => __( 'Search appearance — author and date archives', 'devxpert-mcp' ),
+				'label'      => __( 'Search appearance: author and date archives', 'devxpert-mcp' ),
 			),
 			'sitemap-general'            => array(
 				'path'       => array( 'sitemap', 'general' ),
@@ -452,7 +452,7 @@ final class Settings_Registry {
 				'invalid_field_value',
 				sprintf(
 					/* translators: %s: field id */
-					__( 'The field "%s" takes a number, and null was given. AIOSEO would store it as 0, which is a value rather than a cleared field — pass the number you want.', 'devxpert-mcp' ),
+					__( 'The field "%s" takes a number, and null was given. AIOSEO would store it as 0, which is a value rather than a cleared field: pass the number you want.', 'devxpert-mcp' ),
 					$id
 				)
 			);
