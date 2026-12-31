@@ -8,6 +8,10 @@ One WordPress plugin that connects AI assistants (Claude, ChatGPT, Gemini, Grok,
 | `devxpert-mcp/abilities-manager/` | The Abilities Manager, built in: the library of WordPress abilities the MCP servers expose, with per-ability controls. It used to be the separate Devxpert Abilities Manager plugin. |
 | `devxpert-mcp/advanced/` | The advanced features, always on and free: Fleet, n8n, MCP embeds, membership access rules and extra integrations. |
 
+## User guide
+
+Step-by-step, with screenshots: installing, the setup wizard, connecting Claude, ChatGPT, Gemini, Grok, Cursor and desktop apps, controlling access and reading the activity log. See [devxpert-mcp/docs/user-guide](devxpert-mcp/docs/user-guide/README.md).
+
 ## Install
 
 1. Copy `devxpert-mcp/` into `wp-content/plugins/`.

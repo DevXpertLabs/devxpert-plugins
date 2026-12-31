@@ -134,7 +134,7 @@ final class AccessControlTab extends AbstractServerTab {
 		echo '<p class="devxpert-mcp-pom__intro">';
 		printf(
 			/* translators: 1: <code>permission_callback</code>, 2: <code>permission_callback</code>. */
-			esc_html__( 'Control how MCP requests to this server evaluate each ability’s %1$s. Either flip the coarse per-server override below, or install the Devxpert Abilities Manager for a UI that edits every ability’s %2$s individually.', 'devxpert-mcp' ),
+			esc_html__( 'Control how MCP requests to this server evaluate each ability’s %1$s. Either flip the coarse per-server override below, or use the Abilities screen to edit every ability’s %2$s individually.', 'devxpert-mcp' ),
 			'<code>permission_callback</code>',
 			'<code>permission_callback</code>'
 		);

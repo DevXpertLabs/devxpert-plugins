@@ -158,7 +158,7 @@ const Step5_Abilities = () => {
 							: __( 'abilities available', 'devxpert-mcp' ) }
 					</div>
 					<div className="qs-stat__note">
-						{ __( 'From Devxpert Abilities Manager.', 'devxpert-mcp' ) }
+						{ __( 'From the Abilities screen.', 'devxpert-mcp' ) }
 					</div>
 				</div>
 			</div>
