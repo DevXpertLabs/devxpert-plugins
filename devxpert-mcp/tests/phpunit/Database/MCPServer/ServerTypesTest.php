@@ -214,43 +214,21 @@ class ServerTypesTest extends WP_UnitTestCase {
 	// --------------------------------------------------------- default_slug --
 
 	/**
-	 * The type this plugin SHIPS as preferred, asserted with no filters in play.
+	 * The Abilities Manager that supplies the Devxpert type's tools ships
+	 * inside this plugin, so the Devxpert type needs no other plugin: it is
+	 * available, and the default, on every site.
 	 *
-	 * The two tests below cover the MECHANISM — that an unmet requirement is
-	 * skipped and a met one is honoured — using throwaway filter-registered
-	 * types. Neither says anything about which type a stock install actually
-	 * lands on, which is exactly how the shipped default could drift unnoticed.
-	 *
-	 * Asserted against the constants rather than the literals 'devxpert' /
-	 * 'mcp-adapter': a literal restates the constant instead of checking it,
-	 * and goes stale the day the constant moves (B48).
-	 *
-	 * BOTH shipped entries carry `is_default`, so the two cases below are the
-	 * whole contract: the add-on decides which one `default_slug()` lands on.
+	 * Asserted against the constant rather than the literal 'devxpert': a
+	 * literal restates the constant instead of checking it (B48).
 	 */
-	public function test_a_site_with_the_add_on_defaults_to_the_devxpert_type(): void {
-		update_option( 'active_plugins', array( 'devxpert-abilities-manager/devxpert-abilities-manager.php' ) );
+	public function test_the_devxpert_type_is_the_default_with_no_other_plugin_active(): void {
+		update_option( 'active_plugins', array() );
 
 		$this->assertTrue(
 			ServerTypes::is_available( ServerTypes::DEVXPERT ),
-			'setup: the Devxpert type must be AVAILABLE, or this asserts nothing.'
+			'The Devxpert type must not depend on a separate plugin.'
 		);
 		$this->assertSame( ServerTypes::DEVXPERT, ServerTypes::default_slug() );
-	}
-
-	/**
-	 * The floor still holds. Without the add-on the preferred type is
-	 * unavailable, so the requirement check must fall back rather than hand a
-	 * new server a type the site cannot run.
-	 */
-	public function test_a_site_without_the_add_on_falls_back_to_the_mcp_adapter_type(): void {
-		update_option( 'active_plugins', array() );
-
-		$this->assertFalse(
-			ServerTypes::is_available( ServerTypes::DEVXPERT ),
-			'setup: the Devxpert type must be UNAVAILABLE, or this asserts nothing.'
-		);
-		$this->assertSame( ServerTypes::LEGACY, ServerTypes::default_slug() );
 	}
 
 	public function test_default_slug_skips_a_type_whose_requirement_is_unmet(): void {
@@ -269,8 +247,9 @@ class ServerTypesTest extends WP_UnitTestCase {
 		);
 
 		// FR-009: a site without the dependency must never default to a type it
-		// cannot use, however loudly that type claims to be the default.
-		$this->assertSame( ServerTypes::LEGACY, ServerTypes::default_slug() );
+		// cannot use, however loudly that type claims to be the default. It
+		// falls back to the last default whose requirement is met: Devxpert.
+		$this->assertSame( ServerTypes::DEVXPERT, ServerTypes::default_slug() );
 	}
 
 	public function test_default_slug_accepts_a_default_whose_requirement_is_met(): void {

@@ -42,6 +42,18 @@ return array(
 		'version' => 'dev-main',
 		'path'    => array( $baseDir . '/advanced/admin' )
 	),
+	'Devxpert_Abilities_Manager\\Includes\\' => array(
+		'version' => 'dev-main',
+		'path'    => array( $baseDir . '/abilities-manager/includes' )
+	),
+	'Devxpert_Abilities_Manager\\Front\\' => array(
+		'version' => 'dev-main',
+		'path'    => array( $baseDir . '/abilities-manager/public' )
+	),
+	'Devxpert_Abilities_Manager\\Admin\\' => array(
+		'version' => 'dev-main',
+		'path'    => array( $baseDir . '/abilities-manager/admin' )
+	),
 	'BerlinDB\\' => array(
 		'version' => '3.0.1.0',
 		'path'    => array( $vendorDir . '/berlindb/core/src' )

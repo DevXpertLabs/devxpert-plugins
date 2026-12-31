@@ -59,6 +59,13 @@ tests_add_filter(
 			define( 'DEVXPERT_ADVANCED_PLUGIN_FILE', dirname( __DIR__ ) . '/advanced/devxpert-advanced.php' );
 		}
 
+		// Likewise the bundled Abilities Manager, which used to be a separate
+		// plugin these suites never loaded. Its own suite lives in
+		// abilities-manager/tests.
+		if ( ! getenv( 'DEVXPERT_TEST_ABILITIES_MANAGER' ) ) {
+			add_filter( 'devxpert_mcp_load_abilities_manager', '__return_false' );
+		}
+
 		$plugin = dirname( __DIR__ ) . '/devxpert-mcp.php';
 		if ( file_exists( $plugin ) ) {
 			require_once $plugin;

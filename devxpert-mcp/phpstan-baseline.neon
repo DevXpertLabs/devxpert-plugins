@@ -2022,12 +2022,6 @@ parameters:
 			path: includes/REST/QuickConnectController.php
 
 		-
-			message: '#^Cannot access property \$download_link on array\|object\.$#'
-			identifier: property.nonObject
-			count: 1
-			path: includes/REST/QuickConnectController.php
-
-		-
 			message: '#^Method Devxpert_MCP\\Includes\\REST\\QuickConnectController\:\:apply_step_1\(\) has parameter \$data with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -2102,12 +2096,6 @@ parameters:
 		-
 			message: '#^Method Devxpert_MCP\\Includes\\REST\\QuickConnectController\:\:handle_state\(\) never returns WP_Error so it can be removed from the return type\.$#'
 			identifier: return.unusedType
-			count: 1
-			path: includes/REST/QuickConnectController.php
-
-		-
-			message: '#^Strict comparison using \=\=\= between null and true will always evaluate to false\.$#'
-			identifier: identical.alwaysFalse
 			count: 1
 			path: includes/REST/QuickConnectController.php
 

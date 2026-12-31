@@ -493,6 +493,11 @@ final class Main {
 		 * plugin_action_links_<basename> is the row-specific filter — fires
 		 * only for this plugin's row on the Plugins screen (FR-003).
 		 */
+		// The standalone Abilities Manager, once retired: notice + shared-data guard.
+		$am_takeover = \Devxpert_MCP\Admin\Partials\AbilitiesManagerTakeover::instance();
+		$this->loader->add_action( 'admin_init', $am_takeover, 'guard_shared_data' );
+		$this->loader->add_action( 'admin_notices', $am_takeover, 'render_notice' );
+
 		$menu = \Devxpert_MCP\Admin\Partials\Menu::instance();
 		$this->loader->add_action( 'admin_menu', $menu, 'register_submenu' );
 

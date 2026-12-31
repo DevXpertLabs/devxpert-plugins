@@ -25,6 +25,9 @@ class ComposerStaticInit2945edf0da068cd194ffdb11e75d6980
             'Devxpert_MCP\\Admin\\' => 19,
             'Devxpert_Advanced\\Includes\\' => 27,
             'Devxpert_Advanced\\Admin\\' => 24,
+            'Devxpert_Abilities_Manager\\Includes\\' => 36,
+            'Devxpert_Abilities_Manager\\Front\\' => 33,
+            'Devxpert_Abilities_Manager\\Admin\\' => 33,
         ),
         'B' => 
         array (
@@ -72,6 +75,18 @@ class ComposerStaticInit2945edf0da068cd194ffdb11e75d6980
         'Devxpert_Advanced\\Admin\\' => 
         array (
             0 => __DIR__ . '/../..' . '/advanced/admin',
+        ),
+        'Devxpert_Abilities_Manager\\Includes\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/abilities-manager/includes',
+        ),
+        'Devxpert_Abilities_Manager\\Front\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/abilities-manager/public',
+        ),
+        'Devxpert_Abilities_Manager\\Admin\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/abilities-manager/admin',
         ),
         'BerlinDB\\' => 
         array (

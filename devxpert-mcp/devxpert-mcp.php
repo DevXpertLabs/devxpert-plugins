@@ -49,6 +49,35 @@ if ( ! defined( 'WPINC' ) ) {
 define( 'DEVXPERT_MCP_PLUGIN_FILE', __FILE__ );
 
 /**
+ * The Abilities Manager ships inside this plugin (abilities-manager/). It used
+ * to be a separate plugin. If that copy is still active, it is switched off
+ * here, before either copy has loaded, so the two never run side by side. The
+ * data is shared, so nothing moves. A notice tells the administrator the old
+ * plugin can be deleted (Admin\Partials\AbilitiesManagerTakeover).
+ */
+const DEVXPERT_MCP_STANDALONE_ABILITIES_MANAGER = 'devxpert-abilities-manager/devxpert-abilities-manager.php';
+
+// The standalone plugin's own gate: when false it loads none of its code.
+add_filter( 'devxpert_abilities_manager_load_plugin', '__return_false' );
+
+/**
+ * Switch off the standalone Abilities Manager if it is still active.
+ *
+ * @return void
+ */
+function devxpert_mcp_retire_standalone_abilities_manager(): void {
+	$active = (array) get_option( 'active_plugins', array() );
+	$key    = array_search( DEVXPERT_MCP_STANDALONE_ABILITIES_MANAGER, $active, true );
+	if ( false === $key ) {
+		return;
+	}
+	unset( $active[ $key ] );
+	update_option( 'active_plugins', array_values( $active ) );
+	update_option( 'devxpert_mcp_abilities_manager_retired', 1, false );
+}
+devxpert_mcp_retire_standalone_abilities_manager();
+
+/**
  * The code that runs during plugin activation.
  * This action is documented in includes/activator.php
  */
@@ -66,6 +95,12 @@ function devxpert_mcp_activate() {
 	Includes\Database\RebrandMigration::instance()->maybe_run();
 
 	Includes\Activator::activate();
+
+	// Abilities Manager (bundled in abilities-manager/): create its tables.
+	require_once __DIR__ . '/abilities-manager/abilities-manager.php';
+	if ( function_exists( '\Devxpert_MCP\AbilitiesManager\activate' ) ) {
+		AbilitiesManager\activate();
+	}
 
 	// Advanced features (bundled in advanced/): always on.
 	require_once __DIR__ . '/advanced/devxpert-advanced.php';
@@ -97,6 +132,10 @@ function devxpert_mcp_activate() {
 function devxpert_mcp_deactivate() {
 	require_once plugin_dir_path( __FILE__ ) . 'includes/Deactivator.php';
 	Includes\Deactivator::deactivate();
+
+	if ( function_exists( '\Devxpert_MCP\AbilitiesManager\deactivate' ) ) {
+		AbilitiesManager\deactivate();
+	}
 
 	if ( function_exists( '\Devxpert_Advanced\devxpert_advanced_deactivate' ) ) {
 		\Devxpert_Advanced\devxpert_advanced_deactivate();
@@ -200,6 +239,12 @@ add_action(
 );
 
 devxpert_mcp_run();
+
+/**
+ * Abilities Manager: the ability library and its admin screens. Formerly a
+ * separate plugin, now part of this one.
+ */
+require_once __DIR__ . '/abilities-manager/abilities-manager.php';
 
 /**
  * Advanced features: Fleet, n8n, MCP embeds, membership access-control

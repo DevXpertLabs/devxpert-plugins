@@ -88,3 +88,15 @@ phpstan-bootstrap.php
 # Design notes for contributors
 /DESIGN.md
 /advanced/webpack.config.js
+
+# The bundled Abilities Manager's development files
+/abilities-manager/.agents
+/abilities-manager/.specify
+/abilities-manager/.gitattributes
+/abilities-manager/.gitignore
+/abilities-manager/src
+/abilities-manager/specs
+/abilities-manager/docs
+/abilities-manager/tests
+/abilities-manager/scripts
+/abilities-manager/changelog.txt

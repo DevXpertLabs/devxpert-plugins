@@ -15,6 +15,9 @@ return array(
     'Devxpert_MCP\\Admin\\' => array($baseDir . '/admin'),
     'Devxpert_Advanced\\Includes\\' => array($baseDir . '/advanced/includes'),
     'Devxpert_Advanced\\Admin\\' => array($baseDir . '/advanced/admin'),
+    'Devxpert_Abilities_Manager\\Includes\\' => array($baseDir . '/abilities-manager/includes'),
+    'Devxpert_Abilities_Manager\\Front\\' => array($baseDir . '/abilities-manager/public'),
+    'Devxpert_Abilities_Manager\\Admin\\' => array($baseDir . '/abilities-manager/admin'),
     'BerlinDB\\' => array($vendorDir . '/berlindb/core/src'),
     'Automattic\\Jetpack\\Autoloader\\' => array($vendorDir . '/automattic/jetpack-autoloader/src'),
 );

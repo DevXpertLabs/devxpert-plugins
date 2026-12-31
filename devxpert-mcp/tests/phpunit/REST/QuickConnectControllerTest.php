@@ -339,82 +339,24 @@ final class QuickConnectControllerTest extends WP_UnitTestCase {
 	}
 
 	// ─────────────────────────────────────────────────────────────────────
-	// POST /install-plugin
+	// The Abilities Manager ships inside this plugin
 	// ─────────────────────────────────────────────────────────────────────
 
-	public function test_install_plugin_permission_check_requires_install_and_activate_caps(): void {
-		wp_set_current_user( $this->admin_id );
-		$this->assertTrue( QuickConnectController::instance()->install_plugin_permission_check() );
-
-		wp_set_current_user( $this->subscriber_id );
-		$this->assertFalse( QuickConnectController::instance()->install_plugin_permission_check() );
-	}
-
-	public function test_install_plugin_rejects_slug_not_on_whitelist_400(): void {
-		wp_set_current_user( $this->admin_id );
-
-		$req = new WP_REST_Request( 'POST', '/devxpert-mcp/v1/quick-connect/install-plugin' );
-		$req->set_param( 'slug', 'hello-dolly' );
-		$response = rest_get_server()->dispatch( $req );
-
-		$this->assertSame( 400, $response->get_status() );
-		$this->assertSame( 'devxpert_mcp_quick_connect_invalid_plugin', $response->get_data()['code'] );
-	}
-
-	public function test_install_plugin_rejects_missing_slug_400(): void {
-		wp_set_current_user( $this->admin_id );
-
-		$req = new WP_REST_Request( 'POST', '/devxpert-mcp/v1/quick-connect/install-plugin' );
-		$response = rest_get_server()->dispatch( $req );
-
-		$this->assertSame( 400, $response->get_status() );
-	}
-
 	/**
-	 * Regression: a throwing activation hook must not escape as a fatal.
-	 *
-	 * `activate_plugin()` fires the target plugin's own activation hook, which
-	 * is third-party code. The upstream Abilities Manager 0.0.46 threw there — its
-	 * autoloader was never registered on an activation request, so the first
-	 * autoloaded class it named raised `Error: Class ... not found`. Unguarded,
-	 * that unwinds through the REST dispatcher and PHP's fatal output replaces
-	 * the JSON body, so the wizard surfaces apiFetch's "The response is not a
-	 * valid JSON response" — a message about the transport that says nothing
-	 * about the cause.
-	 *
-	 * A source contract rather than a behavioural test: reaching the call needs
-	 * a real installed-but-inactive plugin on disk whose activation hook throws,
-	 * which the harness has no way to stage. What matters is that the call is
-	 * wrapped and the catch feeds the SAME WP_Error path as a returned error,
-	 * so there is one failure path to reason about rather than two.
+	 * The wizard never offers to install the Abilities Manager: it is part of
+	 * this plugin, so it always reports it active and has no install route.
 	 *
 	 * @return void
 	 */
-	public function test_install_plugin_catches_a_throwing_activation_hook(): void {
-		$source = (string) file_get_contents(
-			dirname( __DIR__, 3 ) . '/includes/REST/QuickConnectController.php'
-		);
+	public function test_the_abilities_manager_is_always_reported_active_and_never_installed(): void {
+		wp_set_current_user( $this->admin_id );
 
-		$this->assertSame(
-			1,
-			preg_match(
-				'/try\s*\{\s*\$activate\s*=\s*activate_plugin\s*\(\s*\$plugin_file\s*\)\s*;\s*\}'
-					. '\s*catch\s*\(\s*\\\\?Throwable\s+\$e\s*\)\s*\{/s',
-				$source
-			),
-			'activate_plugin() must be wrapped in try/catch( \Throwable ) — a plugin\'s own activation hook is third-party code that can throw.'
-		);
+		$req  = new WP_REST_Request( 'GET', '/devxpert-mcp/v1/quick-connect/state' );
+		$data = rest_get_server()->dispatch( $req )->get_data();
 
-		$this->assertSame(
-			1,
-			preg_match(
-				'/catch\s*\(\s*\\\\?Throwable\s+\$e\s*\)\s*\{.*?'
-					. '\$activate\s*=\s*new\s+WP_Error\s*\(.*?\}\s*'
-					. 'if\s*\(\s*is_wp_error\s*\(\s*\$activate\s*\)\s*\)/s',
-				$source
-			),
-			'The catch must assign a WP_Error into $activate so it rejoins the single existing failure path.'
-		);
+		$this->assertSame( 'active', $data['plugins']['abilitiesManager'] );
+		$this->assertNull( $data['plugins']['abilitiesManagerActivateUrl'] );
+		$this->assertArrayNotHasKey( '/devxpert-mcp/v1/quick-connect/install-plugin', rest_get_server()->get_routes() );
 	}
 
 	// ─────────────────────────────────────────────────────────────────────

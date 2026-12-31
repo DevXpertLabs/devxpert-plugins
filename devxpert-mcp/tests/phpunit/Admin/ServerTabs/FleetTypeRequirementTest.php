@@ -1,11 +1,7 @@
 <?php
 /**
- * What the Fleet server type declares it needs.
- *
- * The type carried no `requires` for a while, on two beliefs that were both
- * wrong — see the constant's docblock. The cost was silent: the type reported
- * itself available on a site where its tools could not exist, so a hub calling
- * in got an empty answer instead of one naming what was missing.
+ * What the Fleet server type declares it needs: nothing, now that the
+ * Abilities Manager that supplies its tools ships inside this plugin.
  *
  * @package Devxpert_MCP\Tests
  */
@@ -14,7 +10,6 @@ declare(strict_types=1);
 
 namespace Devxpert_MCP\Tests\Admin\ServerTabs;
 
-use Devxpert_MCP\Includes\Abilities\SetupRequired;
 use Devxpert_MCP\Includes\Database\MCPServer\ServerTypes;
 use Devxpert_MCP\Includes\Database\MCPServer\ToolPolicy;
 use WP_UnitTestCase;
@@ -22,26 +17,19 @@ use WP_UnitTestCase;
 final class FleetTypeRequirementTest extends WP_UnitTestCase {
 
 	/**
-	 * Fleet needs the same add-on as the Devxpert type.
+	 * Neither Fleet nor the Devxpert type needs another plugin.
 	 *
-	 * It serves the same toolsets, so it cannot need less.
+	 * Their toolsets come from the Abilities Manager, which ships inside this
+	 * plugin, so neither can be unavailable for want of an add-on.
 	 */
-	public function test_fleet_requires_the_same_add_on_as_the_devxpert_type(): void {
+	public function test_fleet_and_devxpert_need_no_other_plugin(): void {
 		$fleet    = ServerTypes::get( ServerTypes::FLEET );
 		$devxpert = ServerTypes::get( ServerTypes::DEVXPERT );
 
 		$this->assertNotNull( $fleet );
 		$this->assertNotNull( $devxpert );
-
-		$this->assertNotEmpty(
-			$fleet['requires'],
-			'A type whose tools come from an add-on must say so, or it claims to be available where its tools cannot exist.'
-		);
-		$this->assertSame(
-			$devxpert['requires'],
-			$fleet['requires'],
-			'Fleet serves the Devxpert toolsets, so it cannot require less than the Devxpert type.'
-		);
+		$this->assertEmpty( $fleet['requires'], 'Fleet serves bundled toolsets and needs no other plugin.' );
+		$this->assertEmpty( $devxpert['requires'], 'The Devxpert type serves bundled toolsets and needs no other plugin.' );
 	}
 
 	/** Both types draw on the same toolset list, which is why the above holds. */
@@ -53,30 +41,19 @@ final class FleetTypeRequirementTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * The message a hub gets when the add-on is missing names the right plugin.
+	 * No built-in type declares a requirement.
 	 *
-	 * `SetupRequired` is one global ability with no server-type context, so its
-	 * message is hardcoded. That is only correct while every type that can
-	 * trigger it needs the SAME add-on — which is exactly what the first test
-	 * above keeps true. If a future type requires something else, this is the
-	 * test that should fail and send someone to parameterise the message.
+	 * `SetupRequired` hardcodes the Abilities Manager's name in its message.
+	 * Only a type that requires a plugin can trigger it, and no built-in one
+	 * does now. If one ever does again, this fails, and the message has to
+	 * take its plugin name from the type.
 	 */
-	public function test_the_setup_message_names_what_every_requiring_type_needs(): void {
-		$needed = array();
-
-		foreach ( ServerTypes::all() as $slug => $type ) {
-			if ( ! empty( $type['requires'] ) ) {
-				$needed[] = (string) $type['requires'];
-			}
+	public function test_no_built_in_type_requires_another_plugin(): void {
+		foreach ( array( ServerTypes::LEGACY, ServerTypes::DEVXPERT, ServerTypes::FLEET ) as $slug ) {
+			$type = ServerTypes::get( $slug );
+			$this->assertNotNull( $type, $slug );
+			$this->assertEmpty( $type['requires'], $slug . ' must not require another plugin.' );
 		}
-
-		$this->assertNotEmpty( $needed, 'At least one type should declare a requirement.' );
-		$this->assertCount(
-			1,
-			array_unique( $needed ),
-			'SetupRequired hardcodes one add-on name. Once two types need DIFFERENT add-ons, that message must take the name from the type.'
-		);
-		$this->assertStringContainsString( 'Abilities Manager', SetupRequired::message() );
 	}
 
 	/**

@@ -38,10 +38,14 @@
             "Devxpert_MCP\\Public\\": "public/",
             "Devxpert_Main_Menu\\": "lib/main-menu/src/",
             "Devxpert_Advanced\\Includes\\": "advanced/includes/",
-            "Devxpert_Advanced\\Admin\\": "advanced/admin/"
+            "Devxpert_Advanced\\Admin\\": "advanced/admin/",
+            "Devxpert_Abilities_Manager\\Includes\\": "abilities-manager/includes/",
+            "Devxpert_Abilities_Manager\\Admin\\": "abilities-manager/admin/",
+            "Devxpert_Abilities_Manager\\Front\\": "abilities-manager/public/"
         },
         "exclude-from-classmap": [
-            "/tests/"
+            "/tests/",
+            "/abilities-manager/tests/"
         ]
     },
     "require-dev": {

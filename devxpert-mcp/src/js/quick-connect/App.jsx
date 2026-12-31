@@ -32,7 +32,6 @@ import { WizardGuardContext } from './hooks/useAdvanceGuard.js';
 import Step1_ServerPick from './steps/Step1_ServerPick.jsx';
 import Step2_ServerCreate from './steps/Step2_ServerCreate.jsx';
 import Step3_AccessControl from './steps/Step3_AccessControl.jsx';
-import Step4_AbilitiesManager from './steps/Step4_AbilitiesManager.jsx';
 import Step5_Abilities from './steps/Step5_Abilities.jsx';
 import Step6_EnableServer from './steps/Step6_EnableServer.jsx';
 import Step7_MethodGrid from './steps/Step7_MethodGrid.jsx';
@@ -55,7 +54,9 @@ const stepRegistry = {
 	'1': () => <Step1_ServerPick />,
 	'2': () => <Step2_ServerCreate />,
 	'3': () => <Step3_AccessControl />,
-	'4': () => <Step4_AbilitiesManager />,
+	// Step 4 offered to install the Abilities Manager, which ships inside
+	// this plugin now. It is always skipped; this keeps old links working.
+	'4': () => null,
 	'5': () => <Step5_Abilities />,
 	'6': () => <Step6_EnableServer />,
 	'7': () => <Step7_MethodGrid />,
@@ -114,8 +115,8 @@ const App = () => {
 		skipCreate:
 			state.wizardState.server_id !== null &&
 			! state.wizardState.create_intent,
-		// Step 4 (abilities-manager gate) offered to install a third-party
-		// companion plugin. The Devxpert build never shows it.
+		// Step 4 (abilities-manager gate) offered to install the Abilities
+		// Manager, which now ships inside this plugin. Always skipped.
 		skipAbilitiesGate: true,
 		// Step 5 (abilities picker) is skipped when every ability is already
 		// enabled for this server — nothing left for the user to do here.

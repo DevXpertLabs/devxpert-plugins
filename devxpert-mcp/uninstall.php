@@ -30,6 +30,18 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Housekeeping flags from the Abilities Manager takeover: never user data.
+delete_option( 'devxpert_mcp_abilities_manager_retired' );
+delete_option( 'devxpert_mcp_abilities_delete_data_held' );
+
+// The bundled Abilities Manager has its own "delete data on uninstall" setting
+// and checks it itself, so it runs before, and apart from, the gate below.
+// Skipped while the old standalone copy is still installed, because that copy
+// uses the same tables and settings.
+if ( ! file_exists( trailingslashit( WP_PLUGIN_DIR ) . 'devxpert-abilities-manager/devxpert-abilities-manager.php' ) ) {
+	require __DIR__ . '/abilities-manager/uninstall.php';
+}
+
 // Preserve-by-default gate. Operators opt into destructive teardown by
 // ticking the "Delete all data on uninstall" checkbox on the MCP tab.
 if ( 1 !== (int) get_option( 'devxpert_mcp_uninstall_delete_data', 0 ) ) {
