@@ -58,9 +58,10 @@ module.exports = {
 		...defaultConfig.resolve,
 		alias: {
 			...(defaultConfig.resolve?.alias ?? {}),
+			// The library ships in the host plugin's vendor folder.
 			'@wpb/access-control': path.resolve(
-				process.cwd(),
-				'vendor/wpboilerplate/wpb-access-control/js/AccessControl.js'
+				__dirname,
+				'../vendor/wpboilerplate/wpb-access-control/js/AccessControl.js'
 			),
 		},
 	},
