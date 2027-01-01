@@ -332,7 +332,7 @@ class Update_Block_Template extends Ability_Definition {
 					'message' => sprintf( __( 'Target slug already has a file at %s.', 'devxpert-mcp' ), $new_abs ),
 				);
 			}
-			if ( ! @rename( $path, $new_abs ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( ! @rename( $path, $new_abs ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- same-directory rename of a theme file; WP_Filesystem may need FTP credentials an ability call cannot supply.
 				return array(
 					'success' => false,
 					'message' => __( 'Failed to rename template file.', 'devxpert-mcp' ),
@@ -346,7 +346,7 @@ class Update_Block_Template extends Ability_Definition {
 			'source'   => (string) ( $loc['source'] ?? '' ),
 			'slug'     => $final_slug,
 			'path'     => $final_path,
-			'writable' => is_writable( $final_path ),
+			'writable' => wp_is_writable( $final_path ),
 		);
 		if ( 'theme' === ( $loc['source'] ?? '' ) ) {
 			$template['theme']      = (string) ( $loc['theme'] ?? '' );

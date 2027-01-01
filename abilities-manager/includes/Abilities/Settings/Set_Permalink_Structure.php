@@ -165,9 +165,9 @@ class Set_Permalink_Structure extends Ability_Definition {
 
 		return array(
 			'success'            => true,
-			/* translators: %s: new permalink structure */
 			'message'            => '' === $structure
 				? __( 'Permalink structure set to "plain".', 'devxpert-mcp' )
+				/* translators: %s: new permalink structure */
 				: sprintf( __( 'Permalink structure set to "%s".', 'devxpert-mcp' ), $structure ),
 			'structure'          => $structure,
 			'structure_preset'   => Permalink_Presets::match( $structure ),

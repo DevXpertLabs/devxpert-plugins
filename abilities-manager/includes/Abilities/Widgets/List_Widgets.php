@@ -14,6 +14,7 @@
 
 namespace Devxpert_Abilities_Manager\Includes\Abilities\Widgets;
 
+use Devxpert_Abilities_Manager\Includes\Abilities\Utilities\Widget_Repository;
 use Devxpert_Abilities_Manager\Includes\Modules\Library\Ability_Definition;
 
 defined( 'ABSPATH' ) || exit;
@@ -83,7 +84,7 @@ class List_Widgets extends Ability_Definition {
 	 * @return array
 	 */
 	public function execute( array $input = array() ): array {
-		$sidebars = wp_get_sidebars_widgets();
+		$sidebars = Widget_Repository::stored_sidebars();
 		if ( ! is_array( $sidebars ) ) {
 			$sidebars = array();
 		}

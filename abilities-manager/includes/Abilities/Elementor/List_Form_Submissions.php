@@ -89,18 +89,19 @@ class List_Form_Submissions extends Ability_Definition {
 		if ( $exists !== $table ) {
 			return array( 'success' => true, 'submissions' => array(), 'count' => 0, 'message' => __( 'Elementor Pro submissions storage not available.', 'devxpert-mcp' ) );
 		}
-		$where  = '';
-		$params = array();
 		if ( '' !== $form_id ) {
-			$where    = ' WHERE form_id = %s';
-			$params[] = $form_id;
+			$rows = $wpdb->get_results(
+				$wpdb->prepare( 'SELECT id, form_id, form_name, post_id, created_at FROM %i WHERE form_id = %s ORDER BY id DESC LIMIT %d OFFSET %d', $table, $form_id, $limit, $offset ),
+				ARRAY_A
+			);
+		} else {
+			$rows = $wpdb->get_results(
+				$wpdb->prepare( 'SELECT id, form_id, form_name, post_id, created_at FROM %i ORDER BY id DESC LIMIT %d OFFSET %d', $table, $limit, $offset ),
+				ARRAY_A
+			);
 		}
-		$params[]     = $limit;
-		$params[]     = $offset;
-		$query        = 'SELECT id, form_id, form_name, post_id, created_at FROM ' . $table . $where . ' ORDER BY id DESC LIMIT %d OFFSET %d';
-		$rows         = $wpdb->get_results( $wpdb->prepare( $query, $params ), ARRAY_A );
 		// phpcs:enable
-		$submissions  = array();
+		$submissions = array();
 		foreach ( (array) $rows as $row ) {
 			$entry = array(
 				'id'         => (int) $row['id'],
@@ -137,7 +138,7 @@ class List_Form_Submissions extends Ability_Definition {
 		if ( $exists !== $table ) {
 			return array();
 		}
-		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT `key`, `value` FROM ' . $table . ' WHERE submission_id = %d', $submission_id ), ARRAY_A );
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT `key`, `value` FROM %i WHERE submission_id = %d', $table, $submission_id ), ARRAY_A );
 		// phpcs:enable
 		$values = array();
 		foreach ( (array) $rows as $row ) {

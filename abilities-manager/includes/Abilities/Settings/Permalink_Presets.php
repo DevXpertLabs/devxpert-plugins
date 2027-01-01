@@ -105,8 +105,8 @@ final class Permalink_Presets {
 
 		return new \WP_Error(
 			'invalid_structure',
-			/* translators: %s: list of valid rewrite tags */
 			sprintf(
+				/* translators: %s: list of valid rewrite tags */
 				__( 'Permalink structure must contain at least one rewrite tag (%s) or be empty for "plain".', 'devxpert-mcp' ),
 				implode( ', ', self::TAGS )
 			)

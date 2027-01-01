@@ -86,9 +86,10 @@ class Get_Official_Widget_Catalog extends Ability_Definition {
 			'success' => true,
 			'widgets' => $widgets,
 			'count'   => count( $widgets ),
-			/* translators: 1: count, 2: category */
 			'message' => '' !== $category
+				/* translators: 1: number of widgets, 2: category name */
 				? sprintf( __( 'Returned %1$d widgets in category "%2$s".', 'devxpert-mcp' ), count( $widgets ), $category )
+				/* translators: %d: number of widgets */
 				: sprintf( __( 'Returned %d widgets across all categories.', 'devxpert-mcp' ), count( $widgets ) ),
 		);
 	}

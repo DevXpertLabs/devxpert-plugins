@@ -164,7 +164,7 @@ class Delete_Block_Pattern extends Ability_Definition {
 
 		// File-based
 		$path = (string) $selected['path'];
-		if ( ! is_writable( $path ) ) {
+		if ( ! wp_is_writable( $path ) ) {
 			return array(
 				'success'    => false,
 				'message'    => sprintf(

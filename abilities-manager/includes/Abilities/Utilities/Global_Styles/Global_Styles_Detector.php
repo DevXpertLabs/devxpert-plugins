@@ -64,7 +64,7 @@ final class Global_Styles_Detector {
 					'theme_type' => 'child',
 					'theme'      => basename( $child_dir ),
 					'path'       => $file,
-					'writable'   => is_writable( $file ),
+					'writable'   => wp_is_writable( $file ),
 				);
 			}
 		}
@@ -79,7 +79,7 @@ final class Global_Styles_Detector {
 				'theme_type' => $is_child_set ? 'parent' : 'theme',
 				'theme'      => basename( $parent_dir ),
 				'path'       => $parent_file,
-				'writable'   => is_writable( $parent_file ),
+				'writable'   => wp_is_writable( $parent_file ),
 			);
 		}
 
@@ -90,7 +90,7 @@ final class Global_Styles_Detector {
 				'plugin'        => $plugin['slug'],
 				'plugin_active' => (bool) $plugin['active'],
 				'path'          => $plugin['path'],
-				'writable'      => is_writable( $plugin['path'] ),
+				'writable'      => wp_is_writable( $plugin['path'] ),
 			);
 		}
 

@@ -2,6 +2,25 @@
 /**
  * Abstract base class for third-party plugin integrations on the Ability Library page.
  *
+ * Design notes follow the direct-access guard below.
+ *
+ * @license    GPL-2.0-or-later
+ * @package    Devxpert_Abilities_Manager
+ * @subpackage includes/Modules/Library/Integrations
+ * @since      0.1.0
+ */
+
+namespace Devxpert_Abilities_Manager\Includes\Modules\Library\Integrations;
+
+use Devxpert_Abilities_Manager\Includes\Modules\Library\Devxpert_Integration_Settings;
+
+use Devxpert_Abilities_Manager\Includes\Utilities\Devxpert_Key_Sanitizer;
+
+defined( 'ABSPATH' ) || exit;
+
+/*
+ * Design notes.
+ *
  * Feature 060. A concrete subclass represents one third-party WordPress plugin
  * whose WP Abilities API abilities are gated behind a plugin-specific filter
  * (e.g. Advanced Custom Fields requires add_filter('acf/settings/enable_acf_ai',
@@ -129,20 +148,7 @@
  * Devxpert_Abilities_Manager\Includes\Modules\Library\Ability_Definition
  * pattern (~176 concrete subclasses). See DEC-ABILITY-DEFINITION-CTOR-HOOKS
  * (Feature 060) — accepted deviation sibling to DEC-EXTERNAL-PACKAGE-HOOK-CTOR.
- *
- * @license    GPL-2.0-or-later
- * @package    Devxpert_Abilities_Manager
- * @subpackage includes/Modules/Library/Integrations
- * @since      0.1.0
  */
-
-namespace Devxpert_Abilities_Manager\Includes\Modules\Library\Integrations;
-
-use Devxpert_Abilities_Manager\Includes\Modules\Library\Devxpert_Integration_Settings;
-
-use Devxpert_Abilities_Manager\Includes\Utilities\Devxpert_Key_Sanitizer;
-
-defined( 'ABSPATH' ) || exit;
 
 /**
  * Abstract base for third-party integration cards on the Library page.

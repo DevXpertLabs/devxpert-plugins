@@ -204,8 +204,8 @@ class Update_Upload_Mime_Types extends Ability_Definition {
 			'removed'   => $removed,
 			'not_found' => $not_found,
 			'skipped'   => $skipped,
-			/* translators: 1: number added, 2: number removed, 3: number skipped, 4: number not-found */
 			'message'   => sprintf(
+				/* translators: 1: number added, 2: number removed, 3: number skipped, 4: number not-found */
 				__( 'Added %1$d; removed %2$d; skipped %3$d; not-found %4$d.', 'devxpert-mcp' ),
 				count( $added ),
 				count( $removed ),

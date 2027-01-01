@@ -224,7 +224,7 @@ class List_Block_Patterns extends Ability_Definition {
 					'theme'      => $target['theme'],
 					'slug'       => preg_replace( '/\.php$/i', '', basename( $file ) ),
 					'path'       => $file,
-					'writable'   => is_writable( $file ),
+					'writable'   => wp_is_writable( $file ),
 				);
 			}
 		}
@@ -261,7 +261,7 @@ class List_Block_Patterns extends Ability_Definition {
 					'plugin_active' => $plugin['active'],
 					'slug'          => preg_replace( '/\.php$/i', '', basename( $file ) ),
 					'path'          => $file,
-					'writable'      => is_writable( $file ),
+					'writable'      => wp_is_writable( $file ),
 				);
 			}
 		}

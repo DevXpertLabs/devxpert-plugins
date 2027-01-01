@@ -111,14 +111,18 @@ class Cleanup_Expired_Transients extends Ability_Definition {
 		$confirm = (bool) ( $input['confirm'] ?? false );
 
 		global $wpdb;
-		$now   = time();
-		$table = $wpdb->options;
+		$now     = time();
+		$table   = $wpdb->options;
+		$like_t  = $wpdb->esc_like( '_transient_timeout_' ) . '%';
+		$like_st = $wpdb->esc_like( '_site_transient_timeout_' ) . '%';
 
 		$expired_before = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(*) FROM {$table}
-				WHERE (option_name LIKE '\\_transient_timeout\\_%%' OR option_name LIKE '\\_site\\_transient_timeout\\_%%')
+				WHERE (option_name LIKE %s OR option_name LIKE %s)
 				AND CAST(option_value AS UNSIGNED) < %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->options.
+				$like_t,
+				$like_st,
 				$now
 			)
 		);
@@ -126,10 +130,12 @@ class Cleanup_Expired_Transients extends Ability_Definition {
 		$timeout_rows = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT option_name FROM {$table}
-				WHERE (option_name LIKE '\\_transient_timeout\\_%%' OR option_name LIKE '\\_site\\_transient_timeout\\_%%')
+				WHERE (option_name LIKE %s OR option_name LIKE %s)
 				AND CAST(option_value AS UNSIGNED) < %d
 				ORDER BY option_id ASC
 				LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->options.
+				$like_t,
+				$like_st,
 				$now,
 				$limit
 			)
@@ -182,8 +188,10 @@ class Cleanup_Expired_Transients extends Ability_Definition {
 		$expired_after = (int) $wpdb->get_var(
 			$wpdb->prepare(
 				"SELECT COUNT(*) FROM {$table}
-				WHERE (option_name LIKE '\\_transient_timeout\\_%%' OR option_name LIKE '\\_site\\_transient_timeout\\_%%')
+				WHERE (option_name LIKE %s OR option_name LIKE %s)
 				AND CAST(option_value AS UNSIGNED) < %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->options.
+				$like_t,
+				$like_st,
 				time()
 			)
 		);

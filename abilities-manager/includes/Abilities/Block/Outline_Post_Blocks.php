@@ -325,7 +325,7 @@ class Outline_Post_Blocks extends Ability_Definition {
 		if ( '' === $inner_html ) {
 			return '';
 		}
-		$text = function_exists( 'wp_strip_all_tags' ) ? wp_strip_all_tags( $inner_html ) : strip_tags( $inner_html );
+		$text = wp_strip_all_tags( $inner_html );
 		$text = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
 		$text = preg_replace( '/\s+/u', ' ', $text ) ?? '';
 		$text = trim( $text );

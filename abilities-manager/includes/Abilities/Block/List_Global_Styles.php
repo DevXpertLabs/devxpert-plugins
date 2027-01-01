@@ -256,7 +256,7 @@ class List_Global_Styles extends Ability_Definition {
 				'plugin'        => $plugin['slug'],
 				'plugin_active' => (bool) $plugin['active'],
 				'path'          => $plugin['path'],
-				'writable'      => is_writable( $plugin['path'] ),
+				'writable'      => wp_is_writable( $plugin['path'] ),
 			);
 			if ( $include_content ) {
 				$data = Global_Styles_File::read_json( $plugin['path'] );
@@ -287,7 +287,7 @@ class List_Global_Styles extends Ability_Definition {
 			'theme_type'      => $theme_type,
 			'theme'           => $theme,
 			'path'            => $path,
-			'writable'        => is_writable( $path ),
+			'writable'        => wp_is_writable( $path ),
 			'is_active_theme' => $theme === (string) get_stylesheet() || $theme === (string) get_template(),
 		);
 		if ( $include_content ) {

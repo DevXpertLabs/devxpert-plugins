@@ -60,7 +60,7 @@ final class Variation_Detector {
 					'theme'      => basename( $child_dir ),
 					'slug'       => $slug,
 					'path'       => $file,
-					'writable'   => is_writable( $file ),
+					'writable'   => wp_is_writable( $file ),
 				);
 			}
 		}
@@ -76,7 +76,7 @@ final class Variation_Detector {
 				'theme'      => basename( $parent_dir ),
 				'slug'       => $slug,
 				'path'       => $parent_file,
-				'writable'   => is_writable( $parent_file ),
+				'writable'   => wp_is_writable( $parent_file ),
 			);
 		}
 
@@ -90,7 +90,7 @@ final class Variation_Detector {
 					'plugin_active' => (bool) $plugin['active'],
 					'slug'          => $slug,
 					'path'          => $file,
-					'writable'      => is_writable( $file ),
+					'writable'      => wp_is_writable( $file ),
 				);
 			}
 		}

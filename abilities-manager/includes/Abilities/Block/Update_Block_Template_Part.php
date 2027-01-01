@@ -208,8 +208,8 @@ class Update_Block_Template_Part extends Ability_Definition {
 		if ( ! empty( $used_by ) && ! $confirm_usage ) {
 			return array(
 				'success' => false,
-				/* translators: %d: number of templates */
 				'message' => sprintf(
+					/* translators: %d: number of templates */
 					__( 'This template part is used by %d template(s). Re-run with confirm_usage=true to proceed.', 'devxpert-mcp' ),
 					count( $used_by )
 				),
@@ -365,7 +365,7 @@ class Update_Block_Template_Part extends Ability_Definition {
 					'message' => sprintf( __( 'Target slug already has a file at %s.', 'devxpert-mcp' ), $new_abs ),
 				);
 			}
-			if ( ! @rename( $path, $new_abs ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( ! @rename( $path, $new_abs ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- same-directory rename of a theme file; WP_Filesystem may need FTP credentials an ability call cannot supply.
 				return array(
 					'success' => false,
 					'message' => __( 'Failed to rename template part file.', 'devxpert-mcp' ),
@@ -379,7 +379,7 @@ class Update_Block_Template_Part extends Ability_Definition {
 			'source'   => (string) ( $loc['source'] ?? '' ),
 			'slug'     => $final_slug,
 			'path'     => $final_path,
-			'writable' => is_writable( $final_path ),
+			'writable' => wp_is_writable( $final_path ),
 		);
 		if ( 'theme' === ( $loc['source'] ?? '' ) ) {
 			$part['theme']      = (string) ( $loc['theme'] ?? '' );
