@@ -152,7 +152,7 @@ class Deploy_Mu_Plugin extends Ability_Definition {
 			);
 		}
 
-		if ( ! rename( $tmp_path, $deployed_path ) ) {
+		if ( ! rename( $tmp_path, $deployed_path ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- atomic swap of a temp file written just above; WP_Filesystem::move() is not atomic.
 			@unlink( $tmp_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink, WordPress.PHP.NoSilencedErrors.Discouraged
 			return array(
 				'success' => false,

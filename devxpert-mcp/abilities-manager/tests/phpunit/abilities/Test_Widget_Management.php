@@ -183,6 +183,47 @@ class Test_Widget_Management extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The sidebar map is read from the stored option, not core's private helper.
+	 *
+	 * Plugin Check forbids wp_get_sidebars_widgets(). stored_sidebars() returns the same
+	 * data: the `sidebars_widgets` option without its `array_version` key.
+	 */
+	public function test_stored_sidebars_reads_the_option_without_the_version_key(): void {
+		global $__devxpert_test_options;
+		$saved = $__devxpert_test_options;
+
+		$__devxpert_test_options = array(
+			'sidebars_widgets' => array(
+				'wp_inactive_widgets' => array(),
+				'sidebar-1'           => array( 'text-2' ),
+				'array_version'       => 3,
+			),
+		);
+		$this->assertSame(
+			array(
+				'wp_inactive_widgets' => array(),
+				'sidebar-1'           => array( 'text-2' ),
+			),
+			Widget_Repository::stored_sidebars()
+		);
+
+		$__devxpert_test_options = array( 'sidebars_widgets' => 'not an array' );
+		$this->assertSame( array(), Widget_Repository::stored_sidebars() );
+
+		$__devxpert_test_options = $saved;
+	}
+
+	public function test_no_widget_code_calls_the_private_core_helper(): void {
+		foreach ( array_merge( self::ability_files(), array( self::repository() ) ) as $file ) {
+			$this->assertStringNotContainsString(
+				'wp_get_sidebars_widgets(',
+				self::code_only( (string) file_get_contents( $file ) ),
+				basename( $file ) . ' calls the private wp_get_sidebars_widgets().'
+			);
+		}
+	}
+
+	/**
 	 * A partial reorder is refused.
 	 *
 	 * Applying one would silently drop every widget the caller left out — that looks like a reorder

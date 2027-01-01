@@ -63,7 +63,7 @@ class Test_List_Widgets extends WP_UnitTestCase {
 	}
 
 	public function test_reads_sidebar_widgets_and_registered_widgets_registry(): void {
-		$this->assertStringContainsString( 'wp_get_sidebars_widgets()', $this->src );
+		$this->assertStringContainsString( 'Widget_Repository::stored_sidebars()', $this->src );
 		$this->assertStringContainsString( "\$GLOBALS['wp_registered_widgets']", $this->src );
 	}
 

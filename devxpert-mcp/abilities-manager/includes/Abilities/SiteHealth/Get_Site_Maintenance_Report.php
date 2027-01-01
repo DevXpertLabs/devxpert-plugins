@@ -139,8 +139,8 @@ class Get_Site_Maintenance_Report extends Ability_Definition {
 			'active_theme'     => $active_theme,
 			'site_url'         => esc_url_raw( (string) home_url( '/' ) ),
 			'is_multisite'     => is_multisite(),
-			/* translators: 1: core, 2: plugin, 3: theme */
 			'message'          => sprintf(
+				/* translators: 1: core, 2: plugin, 3: theme */
 				__( 'Pending updates: core: %1$s, plugins: %2$d, themes: %3$d.', 'devxpert-mcp' ),
 				$core_offer['available'] ? __( 'yes', 'devxpert-mcp' ) : __( 'no', 'devxpert-mcp' ),
 				$plugin_updates,

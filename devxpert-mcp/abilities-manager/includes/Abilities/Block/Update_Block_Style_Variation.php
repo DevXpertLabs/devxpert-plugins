@@ -328,7 +328,7 @@ class Update_Block_Style_Variation extends Ability_Definition {
 					'message' => sprintf( __( 'Target slug already has a file at %s.', 'devxpert-mcp' ), $new_abs ),
 				);
 			}
-			if ( ! @rename( $path, $new_abs ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			if ( ! @rename( $path, $new_abs ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- same-directory rename of a theme file; WP_Filesystem may need FTP credentials an ability call cannot supply.
 				return array(
 					'success' => false,
 					'message' => __( 'Failed to rename variation file.', 'devxpert-mcp' ),

@@ -65,7 +65,7 @@ final class Template_Part_Detector {
 					'theme'      => basename( $child_dir ),
 					'path'       => $file,
 					'slug'       => $slug,
-					'writable'   => is_writable( $file ),
+					'writable'   => wp_is_writable( $file ),
 				);
 			}
 		}
@@ -81,7 +81,7 @@ final class Template_Part_Detector {
 				'theme'      => basename( $parent_dir ),
 				'path'       => $parent_file,
 				'slug'       => $slug,
-				'writable'   => is_writable( $parent_file ),
+				'writable'   => wp_is_writable( $parent_file ),
 			);
 		}
 
@@ -95,7 +95,7 @@ final class Template_Part_Detector {
 					'plugin_active' => (bool) $plugin['active'],
 					'path'          => $file,
 					'slug'          => $slug,
-					'writable'      => is_writable( $file ),
+					'writable'      => wp_is_writable( $file ),
 				);
 			}
 		}

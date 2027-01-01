@@ -374,7 +374,7 @@ class Create_Global_Style extends Ability_Definition {
 				'theme'    => basename( $dir ),
 				'path'     => $path,
 				'bytes'    => (int) $bytes,
-				'writable' => is_writable( $path ),
+				'writable' => wp_is_writable( $path ),
 			),
 			'warnings' => $warnings,
 		);

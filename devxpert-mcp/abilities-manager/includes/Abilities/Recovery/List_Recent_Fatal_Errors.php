@@ -218,7 +218,7 @@ class List_Recent_Fatal_Errors extends Ability_Definition {
 			++$groups[ $sig ]['count'];
 		}
 
-		fclose( $fh );
+		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- closes the handle opened above to stream the log line by line.
 
 		usort( $groups, static function ( array $a, array $b ): int {
 			return strcmp( $b['last_seen'], $a['last_seen'] );

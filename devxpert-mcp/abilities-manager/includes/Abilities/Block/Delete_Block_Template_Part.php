@@ -173,8 +173,8 @@ class Delete_Block_Template_Part extends Ability_Definition {
 		if ( ! empty( $used_by ) && ! $confirm_usage ) {
 			return array(
 				'success' => false,
-				/* translators: %d: number of templates */
 				'message' => sprintf(
+					/* translators: %d: number of templates */
 					__( 'This template part is used by %d template(s). Re-run with confirm_usage=true to delete it anyway.', 'devxpert-mcp' ),
 					count( $used_by )
 				),

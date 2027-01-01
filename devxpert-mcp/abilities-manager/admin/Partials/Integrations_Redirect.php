@@ -98,7 +98,7 @@ class Integrations_Redirect {
 	 */
 	public function redirect_target(): ?string {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- reading the page argument to route a GET, no state change.
-		$page = $this->request_key( $_GET['page'] ?? null );
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 
 		if ( Menu::INTEGRATIONS_LEGACY_SLUG !== $page ) {
 			return null;
@@ -107,7 +107,7 @@ class Integrations_Redirect {
 		$query = 'admin.php?page=' . Menu::ABILITIES_SLUG;
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- ditto.
-		$tab = $this->request_key( $_GET['tab'] ?? null );
+		$tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
 
 		if ( '' !== $tab ) {
 			$query .= '&tab=' . $tab;
@@ -117,24 +117,5 @@ class Integrations_Redirect {
 		// caller-supplied host or path anywhere in the destination — no open-redirect surface,
 		// whatever arrives in the query string.
 		return admin_url( $query );
-	}
-
-	/**
-	 * Reduce one raw request value to a key, or to an empty string.
-	 *
-	 * `sanitize_key()` takes a string. Pass it `?page[]=x` and it raises a TypeError — which on
-	 * this hook, at priority 1, would be a fatal on an arbitrary admin request rather than a
-	 * failed redirect. So non-scalars are discarded before they get there.
-	 *
-	 * @since  0.0.34
-	 * @param  mixed $value Raw value from the request.
-	 * @return string Sanitised key, or '' when the value was absent or not scalar.
-	 */
-	private function request_key( $value ): string {
-		if ( ! is_scalar( $value ) ) {
-			return '';
-		}
-
-		return sanitize_key( (string) wp_unslash( $value ) );
 	}
 }

@@ -32,6 +32,7 @@ class Update_Primary_Term extends Base_Rank_Math_Ability {
 	}
 
 	protected function ability_description(): string {
+		/* translators: %category% is a Rank Math permalink tag, shown as is. It is not a placeholder. */
 		return __( 'Set or clear the Rank Math primary term for a post and taxonomy, which drives the %category% permalink and breadcrumb trail. Pass term_id 0 to clear it. A term the post is not assigned to is refused, because Rank Math would ignore it and the write would appear to succeed while changing nothing.', 'devxpert-mcp' );
 	}
 

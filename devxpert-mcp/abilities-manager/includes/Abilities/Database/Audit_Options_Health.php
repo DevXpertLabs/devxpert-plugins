@@ -106,8 +106,10 @@ class Audit_Options_Health extends Ability_Definition {
 		$limit = max( 1, min( self::MAX_LIMIT, $limit ) );
 
 		global $wpdb;
-		$table = $wpdb->options;
-		$now   = time();
+		$table   = $wpdb->options;
+		$now     = time();
+		$like_t  = $wpdb->esc_like( '_transient_timeout_' ) . '%';
+		$like_st = $wpdb->esc_like( '_site_transient_timeout_' ) . '%';
 
 		$totals = $wpdb->get_row(
 			$wpdb->prepare(
@@ -117,10 +119,14 @@ class Audit_Options_Health extends Ability_Definition {
 					COALESCE(SUM(CASE WHEN autoload IN ('yes','on','auto','auto-on') THEN 1 ELSE 0 END), 0) AS autoload_count,
 					COALESCE(SUM(CASE WHEN autoload IN ('yes','on','auto','auto-on') THEN OCTET_LENGTH(option_value) ELSE 0 END), 0) AS autoload_bytes,
 					COALESCE(SUM(CASE WHEN autoload IN ('yes','on','auto','auto-on') AND OCTET_LENGTH(option_value) > %d THEN 1 ELSE 0 END), 0) AS oversized_autoload_count,
-					COALESCE(SUM(CASE WHEN option_name LIKE '\\_transient_timeout\\_%%' OR option_name LIKE '\\_site\\_transient_timeout\\_%%' THEN 1 ELSE 0 END), 0) AS transient_row_count,
-					COALESCE(SUM(CASE WHEN (option_name LIKE '\\_transient_timeout\\_%%' OR option_name LIKE '\\_site\\_transient_timeout\\_%%') AND CAST(option_value AS UNSIGNED) < %d THEN 1 ELSE 0 END), 0) AS expired_transient_count
+					COALESCE(SUM(CASE WHEN option_name LIKE %s OR option_name LIKE %s THEN 1 ELSE 0 END), 0) AS transient_row_count,
+					COALESCE(SUM(CASE WHEN (option_name LIKE %s OR option_name LIKE %s) AND CAST(option_value AS UNSIGNED) < %d THEN 1 ELSE 0 END), 0) AS expired_transient_count
 				FROM {$table}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table is $wpdb->options.
 				self::OVERSIZED_AUTOLOAD_BYTES,
+				$like_t,
+				$like_st,
+				$like_t,
+				$like_st,
 				$now
 			),
 			ARRAY_A

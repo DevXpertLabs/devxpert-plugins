@@ -202,7 +202,7 @@ final class Variation_File {
 				return new \WP_Error( 'mkdir_failed', __( 'Could not create /styles directory.', 'devxpert-mcp' ) );
 			}
 		}
-		if ( ! is_writable( $styles_dir ) ) {
+		if ( ! wp_is_writable( $styles_dir ) ) {
 			return new \WP_Error( 'dir_not_writable', __( 'The /styles directory is not writable.', 'devxpert-mcp' ) );
 		}
 		return $styles_dir;
@@ -228,7 +228,7 @@ final class Variation_File {
 			$out[] = array(
 				'slug'     => (string) $slug,
 				'path'     => $file,
-				'writable' => is_writable( $file ),
+				'writable' => wp_is_writable( $file ),
 			);
 		}
 		return $out;
@@ -289,14 +289,14 @@ final class Variation_File {
 				return new \WP_Error( 'mkdir_failed', __( 'Could not create directory for variation.', 'devxpert-mcp' ) );
 			}
 		}
-		if ( file_exists( $abs_path ) && ! is_writable( $abs_path ) ) {
+		if ( file_exists( $abs_path ) && ! wp_is_writable( $abs_path ) ) {
 			return new \WP_Error(
 				'file_not_writable',
 				/* translators: %s: absolute file path */
 				sprintf( __( 'Variation file is read-only: %s. Check file permissions or save to the database instead.', 'devxpert-mcp' ), $abs_path )
 			);
 		}
-		if ( ! file_exists( $abs_path ) && ! is_writable( $dir ) ) {
+		if ( ! file_exists( $abs_path ) && ! wp_is_writable( $dir ) ) {
 			return new \WP_Error(
 				'dir_not_writable',
 				/* translators: %s: directory path */
@@ -334,7 +334,7 @@ final class Variation_File {
 		if ( ! file_exists( $abs_path ) ) {
 			return new \WP_Error( 'file_not_found', __( 'Variation file not found.', 'devxpert-mcp' ) );
 		}
-		if ( ! is_writable( $abs_path ) ) {
+		if ( ! wp_is_writable( $abs_path ) ) {
 			return new \WP_Error(
 				'file_not_writable',
 				/* translators: %s: absolute file path */

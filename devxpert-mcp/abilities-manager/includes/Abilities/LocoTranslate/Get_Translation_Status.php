@@ -114,7 +114,7 @@ final class Get_Translation_Status extends Base_Loco_Ability {
 			'languages_dir_exists'   => $exists,
 			// A missing directory is not a failure: Loco creates it on first save. What matters is
 			// whether the PARENT can be written, which is what decides if that save can succeed.
-			'languages_dir_writable' => $exists ? is_writable( $dir ) : ( '' !== $dir && is_writable( dirname( $dir ) ) ),
+			'languages_dir_writable' => $exists ? wp_is_writable( $dir ) : ( '' !== $dir && wp_is_writable( dirname( $dir ) ) ),
 			'uses_php_cache'         => Loco_Guard::uses_php_cache(),
 			'bundle_count'           => is_wp_error( $bundles ) ? 0 : count( $bundles ),
 			// A FUNCTION, not a constant, despite the lower-case name. `defined()` is always false for

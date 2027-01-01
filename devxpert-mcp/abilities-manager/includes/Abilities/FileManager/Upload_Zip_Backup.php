@@ -511,7 +511,7 @@ class Upload_Zip_Backup extends Ability_Definition {
 		$filename = Backups_Storage::random_backup_filename( 'upload', $filename_hint );
 		$dest     = trailingslashit( $backups ) . $filename;
 
-		if ( ! @rename( $tmp, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( ! @rename( $tmp, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- moves the staged upload; falls back to copy() below.
 			if ( ! @copy( $tmp, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 				if ( file_exists( $tmp ) ) {
 					wp_delete_file( $tmp );
@@ -667,7 +667,7 @@ class Upload_Zip_Backup extends Ability_Definition {
 		if ( false === $fp ) {
 			return __( 'Could not read the uploaded file for zip validation.', 'devxpert-mcp' );
 		}
-		$head = fread( $fp, 4 );
+		$head = fread( $fp, 4 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread -- reads only the 4-byte zip signature.
 		fclose( $fp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		if ( false === $head || strlen( $head ) < 4 ) {
 			return __( 'Uploaded file is too small to be a zip archive.', 'devxpert-mcp' );

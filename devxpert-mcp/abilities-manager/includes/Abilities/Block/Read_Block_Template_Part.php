@@ -182,8 +182,8 @@ class Read_Block_Template_Part extends Ability_Definition {
 		}
 
 		if ( $effective && ( $selected['source'] ?? '' ) !== ( $effective['source'] ?? '' ) ) {
-			/* translators: %s: effective source */
 			$warnings[] = sprintf(
+				/* translators: 1: chosen source, 2: effective source */
 				__( 'You are reading the %1$s copy, but WordPress is currently serving the %2$s copy.', 'devxpert-mcp' ),
 				$this->describe( $selected ),
 				$this->describe( $effective )

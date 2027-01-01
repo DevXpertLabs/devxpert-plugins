@@ -6,6 +6,8 @@
  *              Supercharged addon's Conflict Testing panel.
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $override_file = WP_CONTENT_DIR . '/conflict-test-overrides.json';
 if ( ! file_exists( $override_file ) ) {
 	return;

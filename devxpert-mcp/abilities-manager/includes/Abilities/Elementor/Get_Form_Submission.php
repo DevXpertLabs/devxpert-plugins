@@ -74,7 +74,7 @@ class Get_Form_Submission extends Ability_Definition {
 		if ( $exists !== $table ) {
 			return array( 'success' => false, 'message' => __( 'Elementor Pro submissions storage not available.', 'devxpert-mcp' ), 'error_code' => 'submission_storage_missing' );
 		}
-		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT id, form_id, form_name, post_id, created_at FROM ' . $table . ' WHERE id = %d', $submission_id ), ARRAY_A );
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT id, form_id, form_name, post_id, created_at FROM %i WHERE id = %d', $table, $submission_id ), ARRAY_A );
 		// phpcs:enable
 		if ( ! $row ) {
 			return array( 'success' => false, 'message' => __( 'Submission not found.', 'devxpert-mcp' ), 'error_code' => 'submission_not_found' );

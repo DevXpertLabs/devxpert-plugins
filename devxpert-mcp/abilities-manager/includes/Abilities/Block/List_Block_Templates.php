@@ -301,7 +301,7 @@ class List_Block_Templates extends Ability_Definition {
 			'source'   => $source,
 			'slug'     => (string) $slug,
 			'path'     => $path,
-			'writable' => is_writable( $path ),
+			'writable' => wp_is_writable( $path ),
 		);
 		if ( 'theme' === $source ) {
 			$row['theme']      = $owner;

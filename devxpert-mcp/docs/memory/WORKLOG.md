@@ -548,3 +548,20 @@ around the users/usermeta denylist (admin-only, not MCP-public by default). OWAS
   `wp plugin uninstall` checked three ways (module setting on, off, old folder still present). Note: `wp plugin
   delete` skips uninstall code.
 - zoctech.local: old folder keeps only its untracked node_modules and .claude settings; not removed.
+
+## 2027-01-01 — F116 Plugin Check: 89 errors to 0
+
+- Plugin Check 2.2.0 on the release ZIP, WordPress 7.2, empty site: 89 errors, all in `abilities-manager/` except
+  readme `Tested up to`. Now 0 errors, 263 warnings (direct-query and hook-name notes).
+- Fixes: `wp_is_writable()` for `is_writable()` (45); translator comments moved onto the line before `__()` (12);
+  LIKE patterns via `$wpdb->esc_like()` and `%s` (10); `%i` for Elementor submission tables (3);
+  `Widget_Repository::stored_sidebars()` replaces core's private `wp_get_sidebars_widgets()` (5);
+  `wp_strip_all_tags()`; `Integrations_Redirect` sanitizes `$_GET` where read; `Tested up to: 7.2`.
+- Kept with a reasoned `phpcs:ignore`: atomic temp-file `rename()` (2), same-folder theme-file renames (3), the
+  staged-upload move, a 4-byte zip signature `fread()`, a log `fclose()`.
+- Plugin Check reads only the first 50 lines of a namespaced file for the ABSPATH guard: `Elementor_Opt_In` and
+  `Devxpert_Integration_Ability_Base` had long file docblocks, now moved below the guard. Guards added to
+  `abilities-manager/uninstall.php` and the conflict-tester mu-plugin asset.
+- Checked: module suite 3,749 tests, no new failures against the baseline; PHPStan OK; PHPCS adds nothing on the
+  46 changed files; transient audit, cleanup (dry and real), widget list and form submission queries run on a
+  real database. All four bundled themes load every plugin page with no PHP notices.

@@ -61,13 +61,30 @@ final class Widget_Repository {
 	private function __construct() {}
 
 	/**
+	 * The stored sidebar map, read from the `sidebars_widgets` option.
+	 *
+	 * Same data as core's private wp_get_sidebars_widgets(), without its
+	 * display filter, so the result is what is saved, not what a theme shows.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function stored_sidebars(): array {
+		$sidebars = get_option( 'sidebars_widgets', array() );
+		if ( ! is_array( $sidebars ) ) {
+			return array();
+		}
+		unset( $sidebars['array_version'] );
+		return $sidebars;
+	}
+
+	/**
 	 * The sidebar map, with the bookkeeping keys removed.
 	 *
 	 * @since  0.0.34
 	 * @return array<string, array<int, string>>
 	 */
 	public static function placements(): array {
-		$raw = wp_get_sidebars_widgets();
+		$raw = self::stored_sidebars();
 		$out = array();
 
 		foreach ( (array) $raw as $sidebar => $widget_ids ) {
@@ -409,7 +426,7 @@ final class Widget_Repository {
 			return true;
 		}
 
-		$sidebars = wp_get_sidebars_widgets();
+		$sidebars = self::stored_sidebars();
 		$current  = array_values( array_filter( (array) ( $sidebars[ $sidebar_id ] ?? array() ), static fn( $id ): bool => $id !== $widget_id ) );
 		$position = max( 0, min( count( $current ), $position ) );
 
@@ -434,7 +451,7 @@ final class Widget_Repository {
 	 * @return void
 	 */
 	private static function normalise_placements(): void {
-		$sidebars = wp_get_sidebars_widgets();
+		$sidebars = self::stored_sidebars();
 
 		foreach ( $sidebars as $sidebar => $widget_ids ) {
 			if ( in_array( (string) $sidebar, self::NON_SIDEBAR_KEYS, true ) ) {
@@ -491,7 +508,7 @@ final class Widget_Repository {
 			);
 		}
 
-		$sidebars                = wp_get_sidebars_widgets();
+		$sidebars                = self::stored_sidebars();
 		$sidebars[ $sidebar_id ] = $wanted;
 
 		wp_set_sidebars_widgets( $sidebars );

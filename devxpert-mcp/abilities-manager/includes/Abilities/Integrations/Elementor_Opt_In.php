@@ -2,6 +2,26 @@
 /**
  * Elementor's own abilities — the switch that makes them exist.
  *
+ * Design notes follow the direct-access guard below.
+ *
+ * @license    GPL-2.0-or-later
+ * @package    Devxpert_Abilities_Manager
+ * @subpackage includes/Abilities/Integrations
+ * @since      0.0.42
+ */
+
+declare( strict_types = 1 );
+
+namespace Devxpert_Abilities_Manager\Includes\Abilities\Integrations;
+
+use Devxpert_Abilities_Manager\Includes\Modules\Library\Integrations\Devxpert_Integration_Ability_Base;
+use Devxpert_Abilities_Manager\Includes\Utilities\Devxpert_Ability_Group;
+
+defined( 'ABSPATH' ) || exit;
+
+/*
+ * Design notes.
+ *
  * Elementor 4.x ships an MCP module at `elementor/modules/mcp/` declaring 27 abilities of its own,
  * and registers none of them until a site setting says so. `modules/mcp/module.php:151`:
  *
@@ -48,21 +68,7 @@
  * Two of Elementor's 27 never register even with this on: `elementor/create-page` and
  * `elementor/update-page-settings` are names this plugin also declares, and we load first. See
  * issue #261 for that decision; it is not something this switch can fix.
- *
- * @license    GPL-2.0-or-later
- * @package    Devxpert_Abilities_Manager
- * @subpackage includes/Abilities/Integrations
- * @since      0.0.42
  */
-
-declare( strict_types = 1 );
-
-namespace Devxpert_Abilities_Manager\Includes\Abilities\Integrations;
-
-use Devxpert_Abilities_Manager\Includes\Modules\Library\Integrations\Devxpert_Integration_Ability_Base;
-use Devxpert_Abilities_Manager\Includes\Utilities\Devxpert_Ability_Group;
-
-defined( 'ABSPATH' ) || exit;
 
 /**
  * Registers Elementor's own MCP abilities, leaving its server switch to the site owner.

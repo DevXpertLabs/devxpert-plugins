@@ -332,7 +332,7 @@ class Update_Block_Pattern extends Ability_Definition {
 			'theme'      => basename( $child_dir ),
 			'path'       => $dest_file,
 			'slug'       => $parent_location['slug'],
-			'writable'   => is_writable( $dest_file ),
+			'writable'   => wp_is_writable( $dest_file ),
 		);
 	}
 
@@ -366,7 +366,7 @@ class Update_Block_Pattern extends Ability_Definition {
 
 		// File-based source (theme or plugin)
 		$abs = (string) $location['path'];
-		if ( ! is_writable( $abs ) ) {
+		if ( ! wp_is_writable( $abs ) ) {
 			return array(
 				'success'    => false,
 				'message'    => sprintf(
